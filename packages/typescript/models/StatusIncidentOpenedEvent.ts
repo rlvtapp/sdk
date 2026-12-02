@@ -8,6 +8,7 @@ export type StatusIncidentOpenedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -30,6 +31,7 @@ export type StatusIncidentOpenedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'status.incident.opened'
   version: 1
   webhook_id?: string

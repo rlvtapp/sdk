@@ -1263,13 +1263,17 @@ public sealed partial class PoolsterClient
         }
     }
     /// <summary>Invokes POST /webhooks/{id}/test.</summary>
-    public async Task<WebhookTestResponse> SendWebhookTestAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<WebhookTestResponse> SendWebhookTestAsync(string id, WebhookTest? body = default, CancellationToken cancellationToken = default)
     {
   
         var poolsterRequestPath = "/webhooks/{id}/test";
         poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
         var query = new List<KeyValuePair<string, string?>>();
         var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        if (body is not null)
+        {
+            request.Content = JsonContent.Create(body, options: JsonOptions);
+        }
         try
         {
         return await SendWithRetryAsync<WebhookTestResponse>(request, cancellationToken).ConfigureAwait(false);

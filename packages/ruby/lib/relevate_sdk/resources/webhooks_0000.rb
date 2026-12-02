@@ -41,8 +41,8 @@ module RelevateSdk
       @client.rotate_webhook_secret(id: id, request_options: request_options)
     end
 
-    def send_test(id:, request_options: nil)
-      @client.send_webhook_test(id: id, request_options: request_options)
+    def send_test(id:, body: nil, request_options: nil)
+      @client.send_webhook_test(id: id, body: body, request_options: request_options)
     end
 
   end

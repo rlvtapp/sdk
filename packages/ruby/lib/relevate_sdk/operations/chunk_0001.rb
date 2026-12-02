@@ -709,12 +709,12 @@ module RelevateSdk
     end
 
 
-    def send_webhook_test(id:, request_options: nil)
+    def send_webhook_test(id:, body: nil, request_options: nil)
       path = "/webhooks/{id}/test"
       path = path.gsub("{id}", CGI.escape(id.to_s).gsub("+", "%20"))
       query = {}
       headers = {}
-      result = request("POST", path, query: query, headers: headers, body: nil, response_schemas: ResponseShapes["operations"]["sendWebhookTest"], idempotency_header: nil, request_options: request_options, multipart: false)
+      result = request("POST", path, query: query, headers: headers, body: body, response_schemas: ResponseShapes["operations"]["sendWebhookTest"], idempotency_header: nil, request_options: request_options, multipart: false)
       result.is_a?(Hash) ? Models::WebhookTestResponse.from_hash(result) : result
     end
 

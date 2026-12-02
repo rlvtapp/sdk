@@ -497,7 +497,7 @@ defmodule RelevateSdk.API.Operations0006 do
     end
   end
 
-  @type send_webhook_test_option :: {:id, String.t()}
+  @type send_webhook_test_option :: {:id, String.t()} | {:body, RelevateSdk.Models.WebhookTest.t()}
   @spec send_webhook_test(Client.t(), [send_webhook_test_option()]) :: {:ok, RelevateSdk.Models.WebhookTestResponse.t()} | {:error, term()}
   def send_webhook_test(client, options \\ []) when is_list(options) do
     with {:ok, id} <- Client.required(options, :id) do
@@ -506,7 +506,7 @@ defmodule RelevateSdk.API.Operations0006 do
       query = []
       headers = []
       headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
-      case Client.request(client, :post, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.SendWebhookTestStatus401Error, 403 => RelevateSdk.Errors.SendWebhookTestStatus403Error, 404 => RelevateSdk.Errors.SendWebhookTestStatus404Error, 409 => RelevateSdk.Errors.SendWebhookTestStatus409Error, 413 => RelevateSdk.Errors.SendWebhookTestStatus413Error, 422 => RelevateSdk.Errors.SendWebhookTestStatus422Error, 503 => RelevateSdk.Errors.SendWebhookTestStatus503Error}, nil) do
+      case Client.request(client, :post, path, query, headers, Keyword.get(options, :body), :json, :json, %{401 => RelevateSdk.Errors.SendWebhookTestStatus401Error, 403 => RelevateSdk.Errors.SendWebhookTestStatus403Error, 404 => RelevateSdk.Errors.SendWebhookTestStatus404Error, 409 => RelevateSdk.Errors.SendWebhookTestStatus409Error, 413 => RelevateSdk.Errors.SendWebhookTestStatus413Error, 422 => RelevateSdk.Errors.SendWebhookTestStatus422Error, 503 => RelevateSdk.Errors.SendWebhookTestStatus503Error}, nil) do
         {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookTestResponse.from_map(map); other -> other end}
         {:error, %RelevateSdk.Errors.SendWebhookTestStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
         {:error, %RelevateSdk.Errors.SendWebhookTestStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}

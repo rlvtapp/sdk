@@ -5,6 +5,7 @@
  */
 
 import type { WebhookApiError } from '../WebhookApiError.js'
+import type { WebhookTest } from '../WebhookTest.js'
 import type { WebhookTestResponse } from '../WebhookTestResponse.js'
 
 export type SendWebhookTestPath = {
@@ -27,8 +28,10 @@ export type SendWebhookTestStatus422 = WebhookApiError
 
 export type SendWebhookTestStatus503 = WebhookApiError
 
+export type SendWebhookTestBody = WebhookTest
+
 export type SendWebhookTestOptions = {
-  body?: never
+  body: SendWebhookTestBody
   path: SendWebhookTestPath
   query?: never
   querystring?: never

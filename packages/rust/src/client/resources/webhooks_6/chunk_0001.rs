@@ -64,8 +64,8 @@ impl WebhooksClient<'_> {
     }
 
     /// Invokes POST /webhooks/{id}/test through this resource.
-    pub async fn send_test(&self, input: crate::client::operations::SendWebhookTestRequest) -> Result<crate::models::WebhookTestResponse, SendWebhookTestError> {
-        self.client.send_webhook_test(input).await
+    pub async fn send_test(&self, input: crate::client::operations::SendWebhookTestRequest, body: &crate::models::WebhookTest) -> Result<crate::models::WebhookTestResponse, SendWebhookTestError> {
+        self.client.send_webhook_test(input, body).await
     }
 
 }

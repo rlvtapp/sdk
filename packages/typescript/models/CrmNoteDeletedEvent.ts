@@ -8,6 +8,7 @@ export type CrmNoteDeletedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -29,6 +30,7 @@ export type CrmNoteDeletedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'crm.note.deleted'
   version: 1
   webhook_id?: string

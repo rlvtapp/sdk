@@ -2823,7 +2823,7 @@ Client.rotate_webhook_secret(self, *, id: str) -> WebhookSecretResponse
 `POST /webhooks/{id}/test`
 
 ```python
-Client.send_webhook_test(self, *, id: str) -> WebhookTestResponse
+Client.send_webhook_test(self, *, id: str, body: WebhookTest | None = None) -> WebhookTestResponse
 ```
 
 - Response `200`: Successful operation

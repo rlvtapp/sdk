@@ -23,6 +23,7 @@ final class EmailMessageBouncedEvent implements JsonSerializable
         public readonly int $version,
         public readonly string $workspaceId,
         public readonly ?string $installationId = null,
+        public readonly ?bool $test = null,
         public readonly ?string $webhookId = null,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
@@ -39,11 +40,12 @@ final class EmailMessageBouncedEvent implements JsonSerializable
             installationId: array_key_exists('installation_id', $data) && $data['installation_id'] !== null ? ($data['installation_id'] === null ? null : (string) $data['installation_id']) : null,
             occurredAt: (string) $data['occurred_at'],
             subjects: array_map(static fn (mixed $item): mixed => $item, $data['subjects']),
+            test: array_key_exists('test', $data) && $data['test'] !== null ? (bool) $data['test'] : null,
             type: (string) $data['type'],
             version: (int) $data['version'],
             webhookId: array_key_exists('webhook_id', $data) && $data['webhook_id'] !== null ? (string) $data['webhook_id'] : null,
             workspaceId: (string) $data['workspace_id'],
-            additionalProperties: array_diff_key($data, array_fill_keys(['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'type', 'version', 'webhook_id', 'workspace_id'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'test', 'type', 'version', 'webhook_id', 'workspace_id'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -53,7 +55,7 @@ final class EmailMessageBouncedEvent implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'type', 'version', 'webhook_id', 'workspace_id'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'test', 'type', 'version', 'webhook_id', 'workspace_id'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -63,7 +65,7 @@ final class EmailMessageBouncedEvent implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'type', 'version', 'webhook_id', 'workspace_id'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['actor', 'api_version', 'data', 'id', 'installation_id', 'occurred_at', 'subjects', 'test', 'type', 'version', 'webhook_id', 'workspace_id'], true));
         $value['actor'] = $this->actor;
         $value['api_version'] = $this->apiVersion;
         $value['data'] = $this->data;
@@ -71,6 +73,7 @@ final class EmailMessageBouncedEvent implements JsonSerializable
         if ($this->installationId !== null || in_array('installation_id', $this->poolsterPresentFields ?? [], true)) { $value['installation_id'] = $this->installationId; }
         $value['occurred_at'] = $this->occurredAt;
         $value['subjects'] = $this->subjects;
+        if ($this->test !== null || in_array('test', $this->poolsterPresentFields ?? [], true)) { $value['test'] = $this->test; }
         $value['type'] = $this->type;
         $value['version'] = $this->version;
         if ($this->webhookId !== null || in_array('webhook_id', $this->poolsterPresentFields ?? [], true)) { $value['webhook_id'] = $this->webhookId; }

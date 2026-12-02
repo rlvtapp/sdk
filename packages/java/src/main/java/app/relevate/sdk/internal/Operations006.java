@@ -137,7 +137,8 @@ public class Operations006 extends Operations005 {
 
     /** Inputs accepted by SendWebhookTest. */
     public record SendWebhookTestRequest(
-            String id
+            String id,
+            WebhookTest body
     ) {}
 
     /** Invokes POST /webhooks/{id}/test. */
@@ -149,7 +150,7 @@ public class Operations006 extends Operations005 {
         var query = new ArrayList<QueryParameter>();
         var headers = new java.util.LinkedHashMap<String, String>();
         if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("POST", path, query, headers, null, null);
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
         return decode(response, WebhookTestResponse.class);
         } catch (ApiException error) {
             throw mapSendWebhookTestError(error);

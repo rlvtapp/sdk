@@ -20,6 +20,7 @@ class ScheduleBookingHostNoShowEvent:
     version: int
     workspace_id: str
     installation_id: str | None | None = None
+    test: bool | None = None
     webhook_id: str | None = None
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
@@ -27,18 +28,19 @@ class ScheduleBookingHostNoShowEvent:
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "ScheduleBookingHostNoShowEvent":
         instance = cls(
-            actor=decode_model_value(value["actor"], ("object", {"id": None, "kind": None})),
+            actor=decode_model_value(value["actor"], ("object", {"id": None, "kind": None, "name": None})),
             api_version=value["api_version"],
             data=decode_model_value(value["data"], ("object", {"attendee_email": None, "attendee_name": None, "booking_id": None, "end_at": None, "event_title": None, "event_type_id": None, "host_name": None, "host_user_id": None, "location": None, "no_show": None, "round_robin_pool_id": None, "start_at": None, "time_zone": None})),
             id=value["id"],
             installation_id=value.get("installation_id"),
             occurred_at=value["occurred_at"],
             subjects=decode_model_value(value["subjects"], ("array", ("object", {"id": None, "kind": None}))),
+            test=value.get("test"),
             type=value["type"],
             version=value["version"],
             webhook_id=value.get("webhook_id"),
             workspace_id=value["workspace_id"],
-            additional_properties={key: item for key, item in value.items() if key not in ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

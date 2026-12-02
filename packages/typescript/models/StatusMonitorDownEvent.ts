@@ -8,6 +8,7 @@ export type StatusMonitorDownEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -30,6 +31,7 @@ export type StatusMonitorDownEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'status.monitor.down'
   version: 1
   webhook_id?: string

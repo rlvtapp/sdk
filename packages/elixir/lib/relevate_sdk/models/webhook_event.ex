@@ -5,7 +5,7 @@ defmodule RelevateSdk.Models.WebhookEvent do
   alias RelevateSdk.JSON
 
   @enforce_keys [:actor, :api_version, :data, :id, :occurred_at, :subjects, :type, :version, :workspace_id]
-  defstruct [:actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id, poolster_present_fields: nil, additional_properties: %{}]
+  defstruct [:actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     actor: map(),
@@ -15,6 +15,7 @@ defmodule RelevateSdk.Models.WebhookEvent do
     installation_id: String.t() | nil | nil,
     occurred_at: String.t(),
     subjects: [map()],
+    test: boolean() | nil,
     type: String.t(),
     version: integer(),
     webhook_id: String.t() | nil,
@@ -33,6 +34,7 @@ defmodule RelevateSdk.Models.WebhookEvent do
       {"installation_id", model.installation_id},
       {"occurred_at", model.occurred_at},
       {"subjects", model.subjects},
+      {"test", model.test},
       {"type", model.type},
       {"version", model.version},
       {"webhook_id", model.webhook_id},
@@ -40,14 +42,14 @@ defmodule RelevateSdk.Models.WebhookEvent do
     ]
     |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["actor", "api_version", "data", "id", "occurred_at", "subjects", "type", "version", "workspace_id"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -61,12 +63,13 @@ defmodule RelevateSdk.Models.WebhookEvent do
       installation_id: Map.get(map, "installation_id"),
       occurred_at: Map.get(map, "occurred_at"),
       subjects: case Map.get(map, "subjects") do nil -> nil; items when is_list(items) -> Enum.map(items, fn item -> item end); other -> other end,
+      test: Map.get(map, "test"),
       type: Map.get(map, "type"),
       version: Map.get(map, "version"),
       webhook_id: Map.get(map, "webhook_id"),
       workspace_id: Map.get(map, "workspace_id"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]),
+      additional_properties: Map.drop(map, ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]),
     }
   end
   def from_map(value), do: value

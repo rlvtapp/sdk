@@ -17,6 +17,8 @@ pub struct WebhookEvent {
     pub installation_id: Option<Option<String>>,
     pub occurred_at: String,
     pub subjects: Vec<serde_json::Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub test: Option<bool>,
     #[serde(rename = "type")]
     pub r#type: String,
     pub version: i64,

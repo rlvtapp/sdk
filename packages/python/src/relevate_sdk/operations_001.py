@@ -634,11 +634,11 @@ class Operations001:
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (RotateWebhookSecretStatus401Error, WebhookApiError), 403: (RotateWebhookSecretStatus403Error, WebhookApiError), 404: (RotateWebhookSecretStatus404Error, WebhookApiError), 409: (RotateWebhookSecretStatus409Error, WebhookApiError), 413: (RotateWebhookSecretStatus413Error, WebhookApiError), 422: (RotateWebhookSecretStatus422Error, WebhookApiError), 503: (RotateWebhookSecretStatus503Error, WebhookApiError)}, retryable=False, response_operation="rotateWebhookSecret")
         return WebhookSecretResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookSecretResponse, result)
 
-    def send_webhook_test(self, *, id: str) -> WebhookTestResponse:
+    def send_webhook_test(self, *, id: str, body: WebhookTest | None = None) -> WebhookTestResponse:
         _poolster_path = "/webhooks/{id}/test"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (SendWebhookTestStatus401Error, WebhookApiError), 403: (SendWebhookTestStatus403Error, WebhookApiError), 404: (SendWebhookTestStatus404Error, WebhookApiError), 409: (SendWebhookTestStatus409Error, WebhookApiError), 413: (SendWebhookTestStatus413Error, WebhookApiError), 422: (SendWebhookTestStatus422Error, WebhookApiError), 503: (SendWebhookTestStatus503Error, WebhookApiError)}, retryable=False, response_operation="sendWebhookTest")
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (SendWebhookTestStatus401Error, WebhookApiError), 403: (SendWebhookTestStatus403Error, WebhookApiError), 404: (SendWebhookTestStatus404Error, WebhookApiError), 409: (SendWebhookTestStatus409Error, WebhookApiError), 413: (SendWebhookTestStatus413Error, WebhookApiError), 422: (SendWebhookTestStatus422Error, WebhookApiError), 503: (SendWebhookTestStatus503Error, WebhookApiError)}, retryable=False, response_operation="sendWebhookTest")
         return WebhookTestResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookTestResponse, result)
 

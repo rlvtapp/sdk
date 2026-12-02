@@ -103,6 +103,8 @@ import type { WebhookResponse } from "../../models/WebhookResponse.js";
 export function createWebhookResponse(__depth = 0): WebhookResponse { return __poolsterFixtures.create("WebhookResponse", __depth) as WebhookResponse; }
 import type { WebhookSecretResponse } from "../../models/WebhookSecretResponse.js";
 export function createWebhookSecretResponse(__depth = 0): WebhookSecretResponse { return __poolsterFixtures.create("WebhookSecretResponse", __depth) as WebhookSecretResponse; }
+import type { WebhookTest } from "../../models/WebhookTest.js";
+export function createWebhookTest(__depth = 0): WebhookTest { return __poolsterFixtures.create("WebhookTest", __depth) as WebhookTest; }
 import type { WebhookTestResponse } from "../../models/WebhookTestResponse.js";
 export function createWebhookTestResponse(__depth = 0): WebhookTestResponse { return __poolsterFixtures.create("WebhookTestResponse", __depth) as WebhookTestResponse; }
 import type { WebhookUpdate } from "../../models/WebhookUpdate.js";
@@ -135,5 +137,3 @@ import type { CrmTaskCompletedEvent } from "../../models/CrmTaskCompletedEvent.j
 export function createCrmTaskCompletedEvent(__depth = 0): CrmTaskCompletedEvent { return __poolsterFixtures.create("CrmTaskCompletedEvent", __depth) as CrmTaskCompletedEvent; }
 import type { CrmTaskCreatedEvent } from "../../models/CrmTaskCreatedEvent.js";
 export function createCrmTaskCreatedEvent(__depth = 0): CrmTaskCreatedEvent { return __poolsterFixtures.create("CrmTaskCreatedEvent", __depth) as CrmTaskCreatedEvent; }
-import type { CrmTaskDeletedEvent } from "../../models/CrmTaskDeletedEvent.js";
-export function createCrmTaskDeletedEvent(__depth = 0): CrmTaskDeletedEvent { return __poolsterFixtures.create("CrmTaskDeletedEvent", __depth) as CrmTaskDeletedEvent; }

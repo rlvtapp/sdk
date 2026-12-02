@@ -58,6 +58,13 @@ public sealed record WebhookEvent
 
 }
 
+    [JsonPropertyName("test")]
+    public bool? Test {
+  get;
+  init;
+
+}
+
     [JsonPropertyName("type")]
     public required string Type {
   get;

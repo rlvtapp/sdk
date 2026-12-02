@@ -8,6 +8,7 @@ export type CrmTaskReopenedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -29,6 +30,7 @@ export type CrmTaskReopenedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'crm.task.reopened'
   version: 1
   webhook_id?: string

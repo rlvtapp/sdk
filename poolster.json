@@ -3,7 +3,7 @@
   "openapi": {
     "input": "./specs/openapi.json",
     "name": "Relevate",
-    "version": "0.3.0"
+    "version": "0.3.1"
   },
   "output": {
     "path": "./packages"
@@ -53,7 +53,7 @@
         "schema_version": 1,
         "language": "typescript",
         "name": "@relevate/sdk",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "build": [
           {
             "program": "npm",

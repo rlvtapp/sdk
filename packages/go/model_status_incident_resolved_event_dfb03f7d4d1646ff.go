@@ -14,6 +14,7 @@ type StatusIncidentResolvedEvent struct {
 	InstallationID *string `json:"installation_id,omitempty"`
 	OccurredAt string `json:"occurred_at"`
 	Subjects []map[string]any `json:"subjects"`
+	Test *bool `json:"test,omitempty"`
 	Type string `json:"type"`
 	Version int64 `json:"version"`
 	WebhookID *string `json:"webhook_id,omitempty"`
@@ -34,6 +35,7 @@ delete(fields,"id")
 delete(fields,"installation_id")
 delete(fields,"occurred_at")
 delete(fields,"subjects")
+delete(fields,"test")
 delete(fields,"type")
 delete(fields,"version")
 delete(fields,"webhook_id")

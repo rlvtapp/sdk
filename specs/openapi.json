@@ -9587,15 +9587,25 @@
       "WebhookEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -9635,6 +9645,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
           },
           "type": {
             "type": "string"
@@ -9760,6 +9774,22 @@
         ],
         "type": "object"
       },
+      "WebhookTest": {
+        "additionalProperties": false,
+        "description": "Leave the body out for a webhook.test ping. The event is marked \"test\": true, goes only to this webhook, is tried once and doesn't count toward it failing.",
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "description": "The event's data; its sample from the event catalogue when left out. Checked for the event's required fields and their types; at most 32 KB.",
+            "type": "object"
+          },
+          "event_type": {
+            "description": "One of the webhook's event types, or webhook.test (the default).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "WebhookTestResponse": {
         "properties": {
           "api_version": {
@@ -9875,15 +9905,25 @@
       "CrmListEntryAddedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -9979,6 +10019,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.list_entry.added",
             "type": "string"
@@ -10013,15 +10057,25 @@
       "CrmListEntryRemovedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10117,6 +10171,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.list_entry.removed",
             "type": "string"
@@ -10151,15 +10209,25 @@
       "CrmListEntryStageChangedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10261,6 +10329,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.list_entry.stage_changed",
             "type": "string"
@@ -10295,15 +10367,25 @@
       "CrmListEntryUpdatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10418,6 +10500,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.list_entry.updated",
             "type": "string"
@@ -10452,15 +10538,25 @@
       "CrmNoteCreatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10544,6 +10640,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.note.created",
             "type": "string"
@@ -10578,15 +10678,25 @@
       "CrmNoteDeletedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10676,6 +10786,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.note.deleted",
             "type": "string"
@@ -10710,15 +10824,25 @@
       "CrmNoteUpdatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10808,6 +10932,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.note.updated",
             "type": "string"
@@ -10842,15 +10970,25 @@
       "CrmRecordArchivedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -10924,6 +11062,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.record.archived",
             "type": "string"
@@ -10958,15 +11100,25 @@
       "CrmRecordCreatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11046,6 +11198,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.record.created",
             "type": "string"
@@ -11080,15 +11236,25 @@
       "CrmRecordFieldChangedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11194,6 +11360,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.record.field_changed",
             "type": "string"
@@ -11228,15 +11398,25 @@
       "CrmRecordMergedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11320,6 +11500,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.record.merged",
             "type": "string"
@@ -11354,15 +11538,25 @@
       "CrmRecordRestoredEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11436,6 +11630,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.record.restored",
             "type": "string"
@@ -11470,15 +11668,25 @@
       "CrmTaskCompletedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11564,6 +11772,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.task.completed",
             "type": "string"
@@ -11598,15 +11810,25 @@
       "CrmTaskCreatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11698,6 +11920,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.task.created",
             "type": "string"
@@ -11732,15 +11958,25 @@
       "CrmTaskDeletedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11826,6 +12062,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.task.deleted",
             "type": "string"
@@ -11860,15 +12100,25 @@
       "CrmTaskReopenedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -11960,6 +12210,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.task.reopened",
             "type": "string"
@@ -11994,15 +12248,25 @@
       "CrmTaskUpdatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12107,6 +12371,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "crm.task.updated",
             "type": "string"
@@ -12141,15 +12409,25 @@
       "EmailInboundReceivedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12230,6 +12508,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.inbound.received",
             "type": "string"
@@ -12264,15 +12546,25 @@
       "EmailMessageBouncedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12371,6 +12663,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.bounced",
             "type": "string"
@@ -12405,15 +12701,25 @@
       "EmailMessageClickedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12512,6 +12818,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.clicked",
             "type": "string"
@@ -12546,15 +12856,25 @@
       "EmailMessageComplainedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12652,6 +12972,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
           },
           "type": {
             "const": "email.message.complained",
@@ -12687,15 +13011,25 @@
       "EmailMessageDeferredEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12793,6 +13127,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
           },
           "type": {
             "const": "email.message.deferred",
@@ -12828,15 +13166,25 @@
       "EmailMessageDeliveredEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -12935,6 +13283,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.delivered",
             "type": "string"
@@ -12969,15 +13321,25 @@
       "EmailMessageOpenedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13073,6 +13435,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.opened",
             "type": "string"
@@ -13107,15 +13473,25 @@
       "EmailMessageQueuedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13208,6 +13584,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.queued",
             "type": "string"
@@ -13242,15 +13622,25 @@
       "EmailMessageSuppressedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13349,6 +13739,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "email.message.suppressed",
             "type": "string"
@@ -13383,15 +13777,25 @@
       "ScheduleBookingAttendeeNoShowEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13504,6 +13908,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "schedule.booking.attendee_no_show",
             "type": "string"
@@ -13538,15 +13946,25 @@
       "ScheduleBookingCancelledEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13660,6 +14078,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "schedule.booking.cancelled",
             "type": "string"
@@ -13694,15 +14116,25 @@
       "ScheduleBookingCreatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13807,6 +14239,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "schedule.booking.created",
             "type": "string"
@@ -13841,15 +14277,25 @@
       "ScheduleBookingHostNoShowEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -13962,6 +14408,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "schedule.booking.host_no_show",
             "type": "string"
@@ -13996,15 +14446,25 @@
       "ScheduleBookingRescheduledEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14117,6 +14577,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "schedule.booking.rescheduled",
             "type": "string"
@@ -14151,15 +14615,25 @@
       "StatusIncidentOpenedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14247,6 +14721,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.incident.opened",
             "type": "string"
@@ -14281,15 +14759,25 @@
       "StatusIncidentResolvedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14393,6 +14881,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.incident.resolved",
             "type": "string"
@@ -14427,15 +14919,25 @@
       "StatusIncidentUpdatedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14539,6 +15041,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.incident.updated",
             "type": "string"
@@ -14573,15 +15079,25 @@
       "StatusMaintenanceCompletedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14673,6 +15189,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.maintenance.completed",
             "type": "string"
@@ -14707,15 +15227,25 @@
       "StatusMaintenanceStartedEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14795,6 +15325,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.maintenance.started",
             "type": "string"
@@ -14829,15 +15363,25 @@
       "StatusMonitorDownEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -14925,6 +15469,10 @@
             },
             "type": "array"
           },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
+          },
           "type": {
             "const": "status.monitor.down",
             "type": "string"
@@ -14959,15 +15507,25 @@
       "StatusMonitorRecoveredEvent": {
         "properties": {
           "actor": {
+            "description": "Who did it.",
             "properties": {
               "id": {
+                "description": "The member's user id or the automation's id.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "kind": {
+                "description": "`member`, `automation`, `visitor` (someone outside, like a guest booking) or `system`.",
                 "type": "string"
+              },
+              "name": {
+                "description": "Workspace webhooks only: the member's or the automation's name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "type": "object"
@@ -15051,6 +15609,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "test": {
+            "description": "Present and true on a test event (Send test, Developer tools, the API): nothing happened.",
+            "type": "boolean"
           },
           "type": {
             "const": "status.monitor.recovered",
@@ -34413,6 +34975,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookTest"
+              }
+            }
+          },
+          "required": false
+        },
         "responses": {
           "200": {
             "content": {
@@ -34503,7 +35075,7 @@
             "xApiKey": []
           }
         ],
-        "summary": "Send a webhook.test event",
+        "summary": "Send a test event: webhook.test, or one of the webhook's events with its sample or your data",
         "tags": [
           "Webhooks"
         ]

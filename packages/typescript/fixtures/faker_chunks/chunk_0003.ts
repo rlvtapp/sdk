@@ -1,4 +1,6 @@
 import { __poolsterFixtures } from './runtime.js';
+import type { CrmTaskDeletedEvent } from "../../models/CrmTaskDeletedEvent.js";
+export function createCrmTaskDeletedEvent(__depth = 0): CrmTaskDeletedEvent { return __poolsterFixtures.create("CrmTaskDeletedEvent", __depth) as CrmTaskDeletedEvent; }
 import type { CrmTaskReopenedEvent } from "../../models/CrmTaskReopenedEvent.js";
 export function createCrmTaskReopenedEvent(__depth = 0): CrmTaskReopenedEvent { return __poolsterFixtures.create("CrmTaskReopenedEvent", __depth) as CrmTaskReopenedEvent; }
 import type { CrmTaskUpdatedEvent } from "../../models/CrmTaskUpdatedEvent.js";

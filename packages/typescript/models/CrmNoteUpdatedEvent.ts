@@ -8,6 +8,7 @@ export type CrmNoteUpdatedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -29,6 +30,7 @@ export type CrmNoteUpdatedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'crm.note.updated'
   version: 1
   webhook_id?: string

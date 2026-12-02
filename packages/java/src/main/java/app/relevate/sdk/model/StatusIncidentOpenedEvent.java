@@ -22,6 +22,8 @@ public record StatusIncidentOpenedEvent(
         @JsonProperty("installation_id") String installationId,
         @JsonProperty("occurred_at") String occurredAt,
         @JsonProperty("subjects") List<JsonNode> subjects,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("test") Boolean test,
         @JsonProperty("type") String type,
         @JsonProperty("version") Long version,
         @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -39,13 +41,14 @@ public record StatusIncidentOpenedEvent(
         if (additionalProperties.containsKey("installation_id")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("occurred_at")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("subjects")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("test")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("type")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("version")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("webhook_id")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("workspace_id")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public StatusIncidentOpenedEvent(JsonNode actor, String apiVersion, Map<String, JsonNode> data, String id, String installationId, String occurredAt, List<JsonNode> subjects, String type, Long version, String webhookId, String workspaceId) {
-  this(actor, apiVersion, data, id, installationId, occurredAt, subjects, type, version, webhookId, workspaceId, Map.of());
+    public StatusIncidentOpenedEvent(JsonNode actor, String apiVersion, Map<String, JsonNode> data, String id, String installationId, String occurredAt, List<JsonNode> subjects, Boolean test, String type, Long version, String webhookId, String workspaceId) {
+  this(actor, apiVersion, data, id, installationId, occurredAt, subjects, test, type, version, webhookId, workspaceId, Map.of());
 
 }
 }

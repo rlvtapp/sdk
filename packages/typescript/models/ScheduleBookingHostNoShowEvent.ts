@@ -8,6 +8,7 @@ export type ScheduleBookingHostNoShowEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -35,6 +36,7 @@ export type ScheduleBookingHostNoShowEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'schedule.booking.host_no_show'
   version: 1
   webhook_id?: string

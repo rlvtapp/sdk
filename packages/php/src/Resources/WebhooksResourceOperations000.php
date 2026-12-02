@@ -15,6 +15,7 @@ use Relevate\Sdk\Models\WebhookReplay;
 use Relevate\Sdk\Models\WebhookReplayResponse;
 use Relevate\Sdk\Models\WebhookResponse;
 use Relevate\Sdk\Models\WebhookSecretResponse;
+use Relevate\Sdk\Models\WebhookTest;
 use Relevate\Sdk\Models\WebhookTestResponse;
 use Relevate\Sdk\Models\WebhookUpdate;
 
@@ -68,9 +69,9 @@ trait WebhooksResourceOperations000
         return $this->client->rotateWebhookSecret($id);
     }
 
-    public function sendTest(string $id): WebhookTestResponse
+    public function sendTest(string $id, ?WebhookTest $body = null): WebhookTestResponse
     {
-        return $this->client->sendWebhookTest($id);
+        return $this->client->sendWebhookTest($id, $body);
     }
 
 }

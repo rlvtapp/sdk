@@ -15,6 +15,7 @@ import (
 // SendWebhookTestRequest contains the inputs for SendWebhookTest.
 type SendWebhookTestRequest struct {
 	ID string `json:"id,omitempty"`
+	Body *WebhookTest `json:"body,omitempty"`
 }
 
 // SendWebhookTestError401 is returned when SendWebhookTest responds with status 401.
@@ -140,7 +141,7 @@ func (client *Client) SendWebhookTest(ctx context.Context, input *SendWebhookTes
 	query := url.Values{}
 	headers := http.Header{}
 	path = strings.ReplaceAll(path, "{id}", url.PathEscape(fmt.Sprint(input.ID)))
-	var body any
+	body := input.Body
 	request, err := client.newRequest(ctx, "POST", path, query, headers, body)
 	if err != nil {
 		return nil, decodeSendWebhookTestError(err)

@@ -156,9 +156,9 @@ module RelevateSdk
     end
 
     class WebhookEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -166,6 +166,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -175,7 +176,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -183,7 +184,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -191,7 +192,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -199,6 +200,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -377,6 +379,40 @@ module RelevateSdk
       end
     end
 
+    class WebhookTest
+      attr_reader :data, :event_type
+      attr_reader :additional_properties
+      def initialize(data: nil, event_type: nil, additional_properties: {})
+        @data = data
+        @event_type = event_type
+        @additional_properties = additional_properties || {}
+      end
+
+      def self.from_hash(value)
+        return value unless value.is_a?(Hash)
+        instance = new(data: Models.decode_model_value(value["data"], ["object", {}]), event_type: Models.decode_model_value(value["event_type"], nil), additional_properties: value.reject { |key, _| ["data", "event_type"].include?(key) })
+        instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
+        instance
+      end
+
+      # Return a copy with explicit nulls present at these wire keys.
+      def with_present_fields(*names)
+        keys = names.map(&:to_s)
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["data", "event_type"]).empty?
+        copy = dup
+        copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
+        copy
+      end
+
+      def to_h
+        value = {}
+        value.merge!(additional_properties.reject { |key, _| ["data", "event_type"].include?(key) })
+        value["data"] = Models.to_wire(@data) unless @data.nil? && !(@__poolster_present_wire_fields || []).include?("data")
+        value["event_type"] = Models.to_wire(@event_type) unless @event_type.nil? && !(@__poolster_present_wire_fields || []).include?("event_type")
+        value
+      end
+    end
+
     class WebhookTestResponse
       attr_reader :api_version, :data
       attr_reader :additional_properties
@@ -452,9 +488,9 @@ module RelevateSdk
     end
 
     class CrmListEntryAddedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -462,6 +498,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -471,7 +508,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"added_by_user_id" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"added_by_user_id" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -479,7 +516,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -487,7 +524,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -495,6 +532,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -504,9 +542,9 @@ module RelevateSdk
     end
 
     class CrmListEntryRemovedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -514,6 +552,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -523,7 +562,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "removed_by_user_id" => nil, "stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "removed_by_user_id" => nil, "stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -531,7 +570,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -539,7 +578,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -547,6 +586,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -556,9 +596,9 @@ module RelevateSdk
     end
 
     class CrmListEntryStageChangedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -566,6 +606,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -575,7 +616,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "from_stage" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "stage_field" => nil, "to_stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "from_stage" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "stage_field" => nil, "to_stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -583,7 +624,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -591,7 +632,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -599,6 +640,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -608,9 +650,9 @@ module RelevateSdk
     end
 
     class CrmListEntryUpdatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -618,6 +660,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -627,7 +670,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "changed_fields" => nil, "changed_keys" => ["array", nil], "from_stage" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "to_stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "changed_fields" => nil, "changed_keys" => ["array", nil], "from_stage" => nil, "list_entry_id" => nil, "list_id" => nil, "list_name" => nil, "object_name" => nil, "properties" => ["object", {}], "record_id" => nil, "record_name" => nil, "to_stage" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -635,7 +678,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -643,7 +686,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -651,6 +694,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -660,9 +704,9 @@ module RelevateSdk
     end
 
     class CrmNoteCreatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -670,6 +714,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -679,7 +724,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -687,7 +732,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -695,7 +740,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -703,6 +748,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -712,9 +758,9 @@ module RelevateSdk
     end
 
     class CrmNoteDeletedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -722,6 +768,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -731,7 +778,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "deleted_by_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "deleted_by_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -739,7 +786,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -747,7 +794,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -755,6 +802,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -764,9 +812,9 @@ module RelevateSdk
     end
 
     class CrmNoteUpdatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -774,6 +822,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -783,7 +832,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "changed_by_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"author_user_id" => nil, "changed_by_user_id" => nil, "excerpt" => nil, "note_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -791,7 +840,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -799,7 +848,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -807,6 +856,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -816,9 +866,9 @@ module RelevateSdk
     end
 
     class CrmRecordArchivedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -826,6 +876,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -835,7 +886,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"archived_by_user_id" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"archived_by_user_id" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -843,7 +894,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -851,7 +902,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -859,6 +910,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -868,9 +920,9 @@ module RelevateSdk
     end
 
     class CrmRecordCreatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -878,6 +930,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -887,7 +940,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"created_by_user_id" => nil, "domain" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"created_by_user_id" => nil, "domain" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -895,7 +948,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -903,7 +956,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -911,6 +964,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -920,9 +974,9 @@ module RelevateSdk
     end
 
     class CrmRecordFieldChangedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -930,6 +984,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -939,7 +994,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "field_key" => nil, "field_name" => nil, "from_value" => nil, "list_id" => nil, "list_name" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "to_value" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"changed_by_user_id" => nil, "field_key" => nil, "field_name" => nil, "from_value" => nil, "list_id" => nil, "list_name" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "to_value" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -947,7 +1002,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -955,7 +1010,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -963,6 +1018,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -972,9 +1028,9 @@ module RelevateSdk
     end
 
     class CrmRecordMergedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -982,6 +1038,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -991,7 +1048,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"merged_by_user_id" => nil, "merged_record_id" => nil, "merged_record_name" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"merged_by_user_id" => nil, "merged_record_id" => nil, "merged_record_name" => nil, "object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -999,7 +1056,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1007,7 +1064,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1015,6 +1072,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1024,9 +1082,9 @@ module RelevateSdk
     end
 
     class CrmRecordRestoredEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1034,6 +1092,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1043,7 +1102,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "restored_by_user_id" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"object_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "restored_by_user_id" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1051,7 +1110,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1059,7 +1118,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1067,6 +1126,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1076,9 +1136,9 @@ module RelevateSdk
     end
 
     class CrmTaskCompletedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1086,6 +1146,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1095,7 +1156,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "completed_by_user_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "completed_by_user_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1103,7 +1164,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1111,7 +1172,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1119,6 +1180,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1128,9 +1190,9 @@ module RelevateSdk
     end
 
     class CrmTaskCreatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1138,6 +1200,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1147,7 +1210,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "created_by_user_id" => nil, "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "created_by_user_id" => nil, "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1155,7 +1218,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1163,7 +1226,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1171,6 +1234,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1180,9 +1244,9 @@ module RelevateSdk
     end
 
     class CrmTaskDeletedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1190,6 +1254,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1199,7 +1264,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "deleted_by_user_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "deleted_by_user_id" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1207,7 +1272,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1215,7 +1280,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1223,6 +1288,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1232,9 +1298,9 @@ module RelevateSdk
     end
 
     class CrmTaskReopenedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1242,6 +1308,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1251,7 +1318,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "reopened_by_user_id" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "reopened_by_user_id" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1259,7 +1326,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1267,7 +1334,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1275,6 +1342,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1284,9 +1352,9 @@ module RelevateSdk
     end
 
     class CrmTaskUpdatedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1294,6 +1362,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1303,7 +1372,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "changed_by_user_id" => nil, "changed_fields" => nil, "changed_keys" => ["array", nil], "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"assignee_user_id" => nil, "changed_by_user_id" => nil, "changed_fields" => nil, "changed_keys" => ["array", nil], "due_at" => nil, "object_name" => nil, "record_id" => nil, "record_name" => nil, "task_id" => nil, "title" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1311,7 +1380,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1319,7 +1388,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1327,6 +1396,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1336,9 +1406,9 @@ module RelevateSdk
     end
 
     class EmailInboundReceivedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1346,6 +1416,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1355,7 +1426,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"disposition" => nil, "inbound_message_id" => nil, "inbox_id" => nil, "malware_verdict" => nil, "project_id" => nil, "received_at" => nil, "spam_verdict" => nil, "thread_id" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"disposition" => nil, "inbound_message_id" => nil, "inbox_id" => nil, "malware_verdict" => nil, "project_id" => nil, "received_at" => nil, "spam_verdict" => nil, "thread_id" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1363,7 +1434,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1371,7 +1442,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1379,6 +1450,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1388,9 +1460,9 @@ module RelevateSdk
     end
 
     class EmailMessageBouncedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1398,6 +1470,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1407,7 +1480,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1415,7 +1488,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1423,7 +1496,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1431,6 +1504,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1440,9 +1514,9 @@ module RelevateSdk
     end
 
     class EmailMessageClickedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1450,6 +1524,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1459,7 +1534,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil], "url" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil], "url" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1467,7 +1542,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1475,7 +1550,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1483,6 +1558,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1492,9 +1568,9 @@ module RelevateSdk
     end
 
     class EmailMessageComplainedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1502,6 +1578,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1511,7 +1588,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1519,7 +1596,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1527,7 +1604,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1535,6 +1612,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1544,9 +1622,9 @@ module RelevateSdk
     end
 
     class EmailMessageDeferredEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1554,6 +1632,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1563,7 +1642,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1571,7 +1650,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1579,7 +1658,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1587,6 +1666,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1596,9 +1676,9 @@ module RelevateSdk
     end
 
     class EmailMessageDeliveredEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1606,6 +1686,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1615,7 +1696,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1623,7 +1704,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1631,7 +1712,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1639,6 +1720,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1648,9 +1730,9 @@ module RelevateSdk
     end
 
     class EmailMessageOpenedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1658,6 +1740,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1667,7 +1750,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1675,7 +1758,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1683,7 +1766,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1691,6 +1774,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1700,9 +1784,9 @@ module RelevateSdk
     end
 
     class EmailMessageQueuedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1710,6 +1794,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1719,7 +1804,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1727,7 +1812,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1735,7 +1820,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1743,6 +1828,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
@@ -1752,9 +1838,9 @@ module RelevateSdk
     end
 
     class EmailMessageSuppressedEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
+      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :test, :type, :version, :webhook_id, :workspace_id
       attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
+      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, test: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
         @actor = actor
         @api_version = api_version
         @data = data
@@ -1762,6 +1848,7 @@ module RelevateSdk
         @installation_id = installation_id
         @occurred_at = occurred_at
         @subjects = subjects
+        @test = test
         @type = type
         @version = version
         @webhook_id = webhook_id
@@ -1771,7 +1858,7 @@ module RelevateSdk
 
       def self.from_hash(value)
         return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil, "name" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"bounce_classification" => nil, "email_id" => nil, "project_id" => nil, "recipient_email" => nil, "recipient_send_id" => nil, "smtp_code" => nil, "source" => nil, "tags" => ["array", ["object", {"name" => nil, "value" => nil}]], "test_mode" => ["boolean", nil]}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), test: Models.decode_model_value(value["test"], ["boolean", nil]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
         instance
       end
@@ -1779,7 +1866,7 @@ module RelevateSdk
       # Return a copy with explicit nulls present at these wire keys.
       def with_present_fields(*names)
         keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
+        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"]).empty?
         copy = dup
         copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
         copy
@@ -1787,7 +1874,7 @@ module RelevateSdk
 
       def to_h
         value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
+        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "test", "type", "version", "webhook_id", "workspace_id"].include?(key) })
         value["actor"] = Models.to_wire(@actor)
         value["api_version"] = Models.to_wire(@api_version)
         value["data"] = Models.to_wire(@data)
@@ -1795,110 +1882,7 @@ module RelevateSdk
         value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
         value["occurred_at"] = Models.to_wire(@occurred_at)
         value["subjects"] = Models.to_wire(@subjects)
-        value["type"] = Models.to_wire(@type)
-        value["version"] = Models.to_wire(@version)
-        value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
-        value["workspace_id"] = Models.to_wire(@workspace_id)
-        value
-      end
-    end
-
-    class ScheduleBookingAttendeeNoShowEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
-      attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
-        @actor = actor
-        @api_version = api_version
-        @data = data
-        @id = id
-        @installation_id = installation_id
-        @occurred_at = occurred_at
-        @subjects = subjects
-        @type = type
-        @version = version
-        @webhook_id = webhook_id
-        @workspace_id = workspace_id
-        @additional_properties = additional_properties || {}
-      end
-
-      def self.from_hash(value)
-        return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"attendee_email" => nil, "attendee_name" => nil, "booking_id" => nil, "end_at" => nil, "event_title" => nil, "event_type_id" => nil, "host_name" => nil, "host_user_id" => nil, "location" => nil, "no_show" => nil, "round_robin_pool_id" => nil, "start_at" => nil, "time_zone" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
-        instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
-        instance
-      end
-
-      # Return a copy with explicit nulls present at these wire keys.
-      def with_present_fields(*names)
-        keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
-        copy = dup
-        copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
-        copy
-      end
-
-      def to_h
-        value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
-        value["actor"] = Models.to_wire(@actor)
-        value["api_version"] = Models.to_wire(@api_version)
-        value["data"] = Models.to_wire(@data)
-        value["id"] = Models.to_wire(@id)
-        value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
-        value["occurred_at"] = Models.to_wire(@occurred_at)
-        value["subjects"] = Models.to_wire(@subjects)
-        value["type"] = Models.to_wire(@type)
-        value["version"] = Models.to_wire(@version)
-        value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")
-        value["workspace_id"] = Models.to_wire(@workspace_id)
-        value
-      end
-    end
-
-    class ScheduleBookingCancelledEvent
-      attr_reader :actor, :api_version, :data, :id, :installation_id, :occurred_at, :subjects, :type, :version, :webhook_id, :workspace_id
-      attr_reader :additional_properties
-      def initialize(actor: nil, api_version: nil, data: nil, id: nil, installation_id: nil, occurred_at: nil, subjects: nil, type: nil, version: nil, webhook_id: nil, workspace_id: nil, additional_properties: {})
-        @actor = actor
-        @api_version = api_version
-        @data = data
-        @id = id
-        @installation_id = installation_id
-        @occurred_at = occurred_at
-        @subjects = subjects
-        @type = type
-        @version = version
-        @webhook_id = webhook_id
-        @workspace_id = workspace_id
-        @additional_properties = additional_properties || {}
-      end
-
-      def self.from_hash(value)
-        return value unless value.is_a?(Hash)
-        instance = new(actor: Models.decode_model_value(value["actor"], ["object", {"id" => nil, "kind" => nil}]), api_version: Models.decode_model_value(value["api_version"], nil), data: Models.decode_model_value(value["data"], ["object", {"attendee_email" => nil, "attendee_name" => nil, "booking_id" => nil, "cancelled_by" => nil, "end_at" => nil, "event_title" => nil, "event_type_id" => nil, "host_name" => nil, "host_user_id" => nil, "location" => nil, "round_robin_pool_id" => nil, "start_at" => nil, "time_zone" => nil}]), id: Models.decode_model_value(value["id"], nil), installation_id: Models.decode_model_value(value["installation_id"], nil), occurred_at: Models.decode_model_value(value["occurred_at"], nil), subjects: Models.decode_model_value(value["subjects"], ["array", ["object", {"id" => nil, "kind" => nil}]]), type: Models.decode_model_value(value["type"], nil), version: Models.decode_model_value(value["version"], nil), webhook_id: Models.decode_model_value(value["webhook_id"], nil), workspace_id: Models.decode_model_value(value["workspace_id"], nil), additional_properties: value.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
-        instance.instance_variable_set(:@__poolster_present_wire_fields, value.keys)
-        instance
-      end
-
-      # Return a copy with explicit nulls present at these wire keys.
-      def with_present_fields(*names)
-        keys = names.map(&:to_s)
-        raise ArgumentError, 'unknown model wire field' unless (keys - ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"]).empty?
-        copy = dup
-        copy.instance_variable_set(:@__poolster_present_wire_fields, ((@__poolster_present_wire_fields || []) + keys).uniq)
-        copy
-      end
-
-      def to_h
-        value = {}
-        value.merge!(additional_properties.reject { |key, _| ["actor", "api_version", "data", "id", "installation_id", "occurred_at", "subjects", "type", "version", "webhook_id", "workspace_id"].include?(key) })
-        value["actor"] = Models.to_wire(@actor)
-        value["api_version"] = Models.to_wire(@api_version)
-        value["data"] = Models.to_wire(@data)
-        value["id"] = Models.to_wire(@id)
-        value["installation_id"] = Models.to_wire(@installation_id) unless @installation_id.nil? && !(@__poolster_present_wire_fields || []).include?("installation_id")
-        value["occurred_at"] = Models.to_wire(@occurred_at)
-        value["subjects"] = Models.to_wire(@subjects)
+        value["test"] = Models.to_wire(@test) unless @test.nil? && !(@__poolster_present_wire_fields || []).include?("test")
         value["type"] = Models.to_wire(@type)
         value["version"] = Models.to_wire(@version)
         value["webhook_id"] = Models.to_wire(@webhook_id) unless @webhook_id.nil? && !(@__poolster_present_wire_fields || []).include?("webhook_id")

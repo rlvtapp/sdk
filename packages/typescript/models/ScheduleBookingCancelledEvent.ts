@@ -8,6 +8,7 @@ export type ScheduleBookingCancelledEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -35,6 +36,7 @@ export type ScheduleBookingCancelledEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'schedule.booking.cancelled'
   version: 1
   webhook_id?: string

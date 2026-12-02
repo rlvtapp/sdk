@@ -8,6 +8,7 @@ export type CrmRecordRestoredEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -26,6 +27,7 @@ export type CrmRecordRestoredEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'crm.record.restored'
   version: 1
   webhook_id?: string

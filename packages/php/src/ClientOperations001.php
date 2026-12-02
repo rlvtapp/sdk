@@ -82,6 +82,7 @@ use Relevate\Sdk\Models\WebhookReplay;
 use Relevate\Sdk\Models\WebhookReplayResponse;
 use Relevate\Sdk\Models\WebhookResponse;
 use Relevate\Sdk\Models\WebhookSecretResponse;
+use Relevate\Sdk\Models\WebhookTest;
 use Relevate\Sdk\Models\WebhookTestResponse;
 use Relevate\Sdk\Models\WebhookUpdate;
 
@@ -873,11 +874,11 @@ trait ClientOperations001
         return WebhookSecretResponse::fromArray($data);
     }
 
-    public function sendWebhookTest(string $id): WebhookTestResponse
+    public function sendWebhookTest(string $id, ?WebhookTest $body = null): WebhookTestResponse
     {
         $path = '/webhooks/{id}/test';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }

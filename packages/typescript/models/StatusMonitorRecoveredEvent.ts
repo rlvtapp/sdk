@@ -8,6 +8,7 @@ export type StatusMonitorRecoveredEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -30,6 +31,7 @@ export type StatusMonitorRecoveredEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'status.monitor.recovered'
   version: 1
   webhook_id?: string

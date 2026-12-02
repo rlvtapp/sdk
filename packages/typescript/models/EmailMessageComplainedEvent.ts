@@ -8,6 +8,7 @@ export type EmailMessageComplainedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -33,6 +34,7 @@ export type EmailMessageComplainedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'email.message.complained'
   version: 1
   webhook_id?: string

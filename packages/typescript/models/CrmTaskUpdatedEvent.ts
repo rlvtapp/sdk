@@ -8,6 +8,7 @@ export type CrmTaskUpdatedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -31,6 +32,7 @@ export type CrmTaskUpdatedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'crm.task.updated'
   version: 1
   webhook_id?: string

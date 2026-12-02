@@ -8,6 +8,7 @@ export type EmailMessageSuppressedEvent = {
   actor: {
   id?: string | null
   kind?: string
+  name?: string | null
   [key: string]: unknown
 }
   api_version: string
@@ -33,6 +34,7 @@ export type EmailMessageSuppressedEvent = {
   kind?: string
   [key: string]: unknown
 }[]
+  test?: boolean
   type: 'email.message.suppressed'
   version: 1
   webhook_id?: string

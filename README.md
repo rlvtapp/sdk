@@ -137,6 +137,10 @@ const secret = data.signing_secret // whsec_…, shown once: store it
 // What reached your server, and sending one again.
 const { data: deliveries } = await relevate.webhooks.listDeliveries({ path: { id: data.webhook.id } })
 await relevate.webhooks.replayDelivery({ path: { id: data.webhook.id, delivery_id: deliveries[0].id } })
+
+// A test of one of its events: the catalogue's sample, or your own data.
+// It's marked "test": true, goes only to this webhook and is tried once.
+await relevate.webhooks.sendTest({ path: { id: data.webhook.id }, body: { event_type: 'crm.record.created' } })
 ```
 
 Every webhook is signed as [Standard Webhooks](https://www.standardwebhooks.com)

@@ -38,6 +38,6 @@ class WebhooksResourcePart000:
     def rotate_secret(self, *, id: str) -> WebhookSecretResponse:
         return self._client.rotate_webhook_secret(id=id)
 
-    def send_test(self, *, id: str) -> WebhookTestResponse:
-        return self._client.send_webhook_test(id=id)
+    def send_test(self, *, id: str, body: WebhookTest | None = None) -> WebhookTestResponse:
+        return self._client.send_webhook_test(id=id, body=body)
 

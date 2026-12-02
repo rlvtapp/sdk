@@ -1222,7 +1222,7 @@ impl Client {
     }
 
     /// Invokes POST /webhooks/{id}/test.
-    pub async fn send_webhook_test(&self, input: crate::client::operations::SendWebhookTestRequest) -> Result<crate::models::WebhookTestResponse, SendWebhookTestError> {
+    pub async fn send_webhook_test(&self, input: crate::client::operations::SendWebhookTestRequest, body: &crate::models::WebhookTest) -> Result<crate::models::WebhookTestResponse, SendWebhookTestError> {
         let mut path = "/webhooks/{id}/test".to_owned();
         let query: Vec<(String, String)> = Vec::new();
         path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
@@ -1241,6 +1241,7 @@ impl Client {
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
             #[allow(unused_mut)]
             let mut request = request.build().map_err(SendWebhookTestError::Transport)?;
             if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(SendWebhookTestError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| SendWebhookTestError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }

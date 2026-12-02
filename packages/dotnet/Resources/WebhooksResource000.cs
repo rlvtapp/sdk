@@ -43,6 +43,6 @@ public sealed partial class WebhooksResource
     public Task<WebhookSecretResponse> RotateWebhookSecretAsync(string id, CancellationToken cancellationToken = default) => _client.RotateWebhookSecretAsync(id, cancellationToken);
 
     /// <summary>Invokes POST /webhooks/{id}/test.</summary>
-    public Task<WebhookTestResponse> SendWebhookTestAsync(string id, CancellationToken cancellationToken = default) => _client.SendWebhookTestAsync(id, cancellationToken);
+    public Task<WebhookTestResponse> SendWebhookTestAsync(string id, WebhookTest? body = default, CancellationToken cancellationToken = default) => _client.SendWebhookTestAsync(id, body, cancellationToken);
 
 }
