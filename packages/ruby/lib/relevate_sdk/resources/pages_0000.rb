@@ -5,35 +5,35 @@ module RelevateSdk
       @client = client
     end
 
-    def create_page(idempotency_key: nil, body:, request_options: nil)
+    def create(idempotency_key: nil, body:, request_options: nil)
       @client.create_page(idempotency_key: idempotency_key, body: body, request_options: request_options)
     end
 
-    def list_page_comments(block_id:, limit: nil, after: nil, request_options: nil)
+    def list_comments(block_id:, limit: nil, after: nil, request_options: nil)
       @client.list_page_comments(block_id: block_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def create_page_comment(idempotency_key: nil, body:, request_options: nil)
+    def create_comment(idempotency_key: nil, body:, request_options: nil)
       @client.create_page_comment(idempotency_key: idempotency_key, body: body, request_options: request_options)
     end
 
-    def search_pages(body:, request_options: nil)
+    def search(body:, request_options: nil)
       @client.search_pages(body: body, request_options: request_options)
     end
 
-    def get_page(page_id:, request_options: nil)
+    def get(page_id:, request_options: nil)
       @client.get_page(page_id: page_id, request_options: request_options)
     end
 
-    def update_page(page_id:, body:, request_options: nil)
+    def update(page_id:, body:, request_options: nil)
       @client.update_page(page_id: page_id, body: body, request_options: request_options)
     end
 
-    def get_page_markdown(page_id:, request_options: nil)
+    def get_markdown(page_id:, request_options: nil)
       @client.get_page_markdown(page_id: page_id, request_options: request_options)
     end
 
-    def move_page(page_id:, body:, request_options: nil)
+    def move(page_id:, body:, request_options: nil)
       @client.move_page(page_id: page_id, body: body, request_options: request_options)
     end
 

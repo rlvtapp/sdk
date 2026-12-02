@@ -8,6 +8,12 @@ defmodule RelevateSdk.Resources.Pages.Chunk0000 do
   @spec create_page(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def create_page(client, options \\ []), do: API.create_page(client, options)
 
+  @spec list_page_comments(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def list_page_comments(client, options \\ []), do: API.list_page_comments(client, options)
+
+  @spec create_page_comment(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def create_page_comment(client, options \\ []), do: API.create_page_comment(client, options)
+
   @spec search_pages(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def search_pages(client, options \\ []), do: API.search_pages(client, options)
 

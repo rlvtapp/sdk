@@ -24,13 +24,13 @@ func (service *BlocksService) Update(ctx context.Context, input *UpdateBlockRequ
 	return service.client.UpdateBlock(ctx, input)
 }
 
-// ListBlockChildren invokes ListBlockChildren through the Blocks namespace.
-func (service *BlocksService) ListBlockChildren(ctx context.Context, input *ListBlockChildrenRequest) (*map[string]any, error) {
+// ListChildren invokes ListBlockChildren through the Blocks namespace.
+func (service *BlocksService) ListChildren(ctx context.Context, input *ListBlockChildrenRequest) (*map[string]any, error) {
 	return service.client.ListBlockChildren(ctx, input)
 }
 
-// AppendBlockChildren invokes AppendBlockChildren through the Blocks namespace.
-func (service *BlocksService) AppendBlockChildren(ctx context.Context, input *AppendBlockChildrenRequest) (*map[string]any, error) {
+// AppendChildren invokes AppendBlockChildren through the Blocks namespace.
+func (service *BlocksService) AppendChildren(ctx context.Context, input *AppendBlockChildrenRequest) (*map[string]any, error) {
 	return service.client.AppendBlockChildren(ctx, input)
 }
 

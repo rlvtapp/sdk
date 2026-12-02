@@ -6,6 +6,8 @@ namespace Relevate\Sdk\Resources;
 
 use Relevate\Sdk\Client;
 use Relevate\Sdk\Models\PagesApiError;
+use Relevate\Sdk\Models\PagesComment;
+use Relevate\Sdk\Models\PagesCommentCreate;
 use Relevate\Sdk\Models\PagesPage;
 use Relevate\Sdk\Models\PagesPageCreate;
 use Relevate\Sdk\Models\PagesPageInfo;
@@ -24,6 +26,16 @@ trait PagesResourceOperations000
         return $this->client->createPage($body, $idempotencyKey);
     }
 
+    public function listComments(string $blockId, ?int $limit = null, ?string $after = null): array
+    {
+        return $this->client->listPageComments($blockId, $limit, $after);
+    }
+
+    public function createComment(PagesCommentCreate $body, ?string $idempotencyKey = null): array
+    {
+        return $this->client->createPageComment($body, $idempotencyKey);
+    }
+
     public function search(PagesSearchRequest $body): array
     {
         return $this->client->searchPages($body);
@@ -39,7 +51,7 @@ trait PagesResourceOperations000
         return $this->client->updatePage($pageId, $body);
     }
 
-    public function getPageMarkdown(string $pageId): array
+    public function getMarkdown(string $pageId): array
     {
         return $this->client->getPageMarkdown($pageId);
     }

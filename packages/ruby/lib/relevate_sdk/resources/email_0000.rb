@@ -5,131 +5,131 @@ module RelevateSdk
       @client = client
     end
 
-    def list_email_api_keys(request_options: nil)
+    def list_api_keys(request_options: nil)
       @client.list_email_api_keys(request_options: request_options)
     end
 
-    def create_email_api_key(body:, request_options: nil)
+    def create_api_key(body:, request_options: nil)
       @client.create_email_api_key(body: body, request_options: request_options)
     end
 
-    def revoke_email_api_key(id:, request_options: nil)
+    def revoke_api_key(id:, request_options: nil)
       @client.revoke_email_api_key(id: id, request_options: request_options)
     end
 
-    def get_email_attachment(attachment_id:, request_options: nil)
+    def get_attachment(attachment_id:, request_options: nil)
       @client.get_email_attachment(attachment_id: attachment_id, request_options: request_options)
     end
 
-    def check_email_auth(request_options: nil)
+    def check_auth(request_options: nil)
       @client.check_email_auth(request_options: request_options)
     end
 
-    def list_email_campaigns(status: nil, search: nil, limit: nil, offset: nil, request_options: nil)
+    def list_campaigns(status: nil, search: nil, limit: nil, offset: nil, request_options: nil)
       @client.list_email_campaigns(status: status, search: search, limit: limit, offset: offset, request_options: request_options)
     end
 
-    def create_email_campaign(body:, request_options: nil)
+    def create_campaign(body:, request_options: nil)
       @client.create_email_campaign(body: body, request_options: request_options)
     end
 
-    def list_email_campaign_options(request_options: nil)
+    def list_campaign_options(request_options: nil)
       @client.list_email_campaign_options(request_options: request_options)
     end
 
-    def get_email_campaign(campaign_id:, include_html: nil, request_options: nil)
+    def get_campaign(campaign_id:, include_html: nil, request_options: nil)
       @client.get_email_campaign(campaign_id: campaign_id, include_html: include_html, request_options: request_options)
     end
 
-    def update_email_campaign(campaign_id:, body:, request_options: nil)
+    def update_campaign(campaign_id:, body:, request_options: nil)
       @client.update_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
     end
 
-    def get_email_campaign_audience(campaign_id:, request_options: nil)
+    def get_campaign_audience(campaign_id:, request_options: nil)
       @client.get_email_campaign_audience(campaign_id: campaign_id, request_options: request_options)
     end
 
-    def cancel_email_campaign(campaign_id:, request_options: nil)
+    def cancel_campaign(campaign_id:, request_options: nil)
       @client.cancel_email_campaign(campaign_id: campaign_id, request_options: request_options)
     end
 
-    def duplicate_email_campaign(campaign_id:, body:, request_options: nil)
+    def duplicate_campaign(campaign_id:, body:, request_options: nil)
       @client.duplicate_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
     end
 
-    def resend_email_campaign(campaign_id:, body:, request_options: nil)
+    def resend_campaign(campaign_id:, body:, request_options: nil)
       @client.resend_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
     end
 
-    def request_email_campaign_review(campaign_id:, request_options: nil)
+    def request_campaign_review(campaign_id:, request_options: nil)
       @client.request_email_campaign_review(campaign_id: campaign_id, request_options: request_options)
     end
 
-    def schedule_email_campaign(campaign_id:, body:, request_options: nil)
+    def schedule_campaign(campaign_id:, body:, request_options: nil)
       @client.schedule_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
     end
 
-    def unschedule_email_campaign(campaign_id:, request_options: nil)
+    def unschedule_campaign(campaign_id:, request_options: nil)
       @client.unschedule_email_campaign(campaign_id: campaign_id, request_options: request_options)
     end
 
-    def list_email_contacts(limit: nil, request_options: nil)
+    def list_contacts(limit: nil, request_options: nil)
       @client.list_email_contacts(limit: limit, request_options: request_options)
     end
 
-    def create_email_contact(body:, request_options: nil)
+    def create_contact(body:, request_options: nil)
       @client.create_email_contact(body: body, request_options: request_options)
     end
 
-    def query_email_contacts(body:, request_options: nil)
+    def query_contacts(body:, request_options: nil)
       @client.query_email_contacts(body: body, request_options: request_options)
     end
 
-    def delete_email_contact(id:, request_options: nil)
+    def delete_contact(id:, request_options: nil)
       @client.delete_email_contact(id: id, request_options: request_options)
     end
 
-    def get_email_contact(id:, request_options: nil)
+    def get_contact(id:, request_options: nil)
       @client.get_email_contact(id: id, request_options: request_options)
     end
 
-    def update_email_contact(id:, body:, request_options: nil)
+    def update_contact(id:, body:, request_options: nil)
       @client.update_email_contact(id: id, body: body, request_options: request_options)
     end
 
-    def list_email_contact_topics(id:, request_options: nil)
+    def list_contact_topics(id:, request_options: nil)
       @client.list_email_contact_topics(id: id, request_options: request_options)
     end
 
-    def update_email_contact_topics(id:, body:, request_options: nil)
+    def update_contact_topics(id:, body:, request_options: nil)
       @client.update_email_contact_topics(id: id, body: body, request_options: request_options)
     end
 
-    def list_email_domains(limit: nil, request_options: nil)
+    def list_domains(limit: nil, request_options: nil)
       @client.list_email_domains(limit: limit, request_options: request_options)
     end
 
-    def create_email_domain(body:, request_options: nil)
+    def create_domain(body:, request_options: nil)
       @client.create_email_domain(body: body, request_options: request_options)
     end
 
-    def delete_email_domain(id:, request_options: nil)
+    def delete_domain(id:, request_options: nil)
       @client.delete_email_domain(id: id, request_options: request_options)
     end
 
-    def get_email_domain(id:, request_options: nil)
+    def get_domain(id:, request_options: nil)
       @client.get_email_domain(id: id, request_options: request_options)
     end
 
-    def verify_email_domain(id:, request_options: nil)
+    def verify_domain(id:, request_options: nil)
       @client.verify_email_domain(id: id, request_options: request_options)
     end
 
-    def send_email(idempotency_key: nil, body:, request_options: nil)
+    def send(idempotency_key: nil, body:, request_options: nil)
       @client.send_email(idempotency_key: idempotency_key, body: body, request_options: request_options)
     end
 
-    def send_email_batch(idempotency_key: nil, body:, request_options: nil)
+    def send_batch(idempotency_key: nil, body:, request_options: nil)
       @client.send_email_batch(idempotency_key: idempotency_key, body: body, request_options: request_options)
     end
 
@@ -137,195 +137,195 @@ module RelevateSdk
       @client.query_emails(body: body, request_options: request_options)
     end
 
-    def cancel_email(email_id:, request_options: nil)
+    def cancel(email_id:, request_options: nil)
       @client.cancel_email(email_id: email_id, request_options: request_options)
     end
 
-    def get_email(email_id:, request_options: nil)
+    def get(email_id:, request_options: nil)
       @client.get_email(email_id: email_id, request_options: request_options)
     end
 
-    def reschedule_email(email_id:, body:, request_options: nil)
+    def reschedule(email_id:, body:, request_options: nil)
       @client.reschedule_email(email_id: email_id, body: body, request_options: request_options)
     end
 
-    def list_email_events(email_id:, limit: nil, after: nil, request_options: nil)
+    def list_events(email_id:, limit: nil, after: nil, request_options: nil)
       @client.list_email_events(email_id: email_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def list_email_recipient_events(email_id:, recipient_send_id:, limit: nil, after: nil, request_options: nil)
+    def list_recipient_events(email_id:, recipient_send_id:, limit: nil, after: nil, request_options: nil)
       @client.list_email_recipient_events(email_id: email_id, recipient_send_id: recipient_send_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def track_email_event(body:, request_options: nil)
+    def track_event(body:, request_options: nil)
       @client.track_email_event(body: body, request_options: request_options)
     end
 
-    def list_email_inbound(limit: nil, request_options: nil)
+    def list_inbound(limit: nil, request_options: nil)
       @client.list_email_inbound(limit: limit, request_options: request_options)
     end
 
-    def get_email_inbound(message_id:, request_options: nil)
+    def get_inbound(message_id:, request_options: nil)
       @client.get_email_inbound(message_id: message_id, request_options: request_options)
     end
 
-    def forward_email_inbound(message_id:, body:, request_options: nil)
+    def forward_inbound(message_id:, body:, request_options: nil)
       @client.forward_email_inbound(message_id: message_id, body: body, request_options: request_options)
     end
 
-    def reply_to_email_inbound(message_id:, body:, request_options: nil)
+    def reply_to_inbound(message_id:, body:, request_options: nil)
       @client.reply_to_email_inbound(message_id: message_id, body: body, request_options: request_options)
     end
 
-    def list_email_inboxes(limit: nil, after: nil, reference: nil, request_options: nil)
+    def list_inboxes(limit: nil, after: nil, reference: nil, request_options: nil)
       @client.list_email_inboxes(limit: limit, after: after, reference: reference, request_options: request_options)
     end
 
-    def create_email_inbox(body:, request_options: nil)
+    def create_inbox(body:, request_options: nil)
       @client.create_email_inbox(body: body, request_options: request_options)
     end
 
-    def list_provided_email_domains(request_options: nil)
+    def list_provided_domains(request_options: nil)
       @client.list_provided_email_domains(request_options: request_options)
     end
 
-    def disable_email_inbox(inbox_id:, request_options: nil)
+    def disable_inbox(inbox_id:, request_options: nil)
       @client.disable_email_inbox(inbox_id: inbox_id, request_options: request_options)
     end
 
-    def get_email_inbox(inbox_id:, request_options: nil)
+    def get_inbox(inbox_id:, request_options: nil)
       @client.get_email_inbox(inbox_id: inbox_id, request_options: request_options)
     end
 
-    def add_email_inbox_alias(inbox_id:, body:, request_options: nil)
+    def add_inbox_alias(inbox_id:, body:, request_options: nil)
       @client.add_email_inbox_alias(inbox_id: inbox_id, body: body, request_options: request_options)
     end
 
-    def remove_email_inbox_alias(inbox_id:, alias_id:, request_options: nil)
+    def remove_inbox_alias(inbox_id:, alias_id:, request_options: nil)
       @client.remove_email_inbox_alias(inbox_id: inbox_id, alias_id: alias_id, request_options: request_options)
     end
 
-    def send_email_inbox_message(inbox_id:, body:, request_options: nil)
+    def send_inbox_message(inbox_id:, body:, request_options: nil)
       @client.send_email_inbox_message(inbox_id: inbox_id, body: body, request_options: request_options)
     end
 
-    def list_email_threads(inbox_id:, limit: nil, after: nil, status: nil, label: nil, assigned_agent: nil, assigned_user_id: nil, unassigned: nil, unread: nil, q: nil, request_options: nil)
+    def list_threads(inbox_id:, limit: nil, after: nil, status: nil, label: nil, assigned_agent: nil, assigned_user_id: nil, unassigned: nil, unread: nil, q: nil, request_options: nil)
       @client.list_email_threads(inbox_id: inbox_id, limit: limit, after: after, status: status, label: label, assigned_agent: assigned_agent, assigned_user_id: assigned_user_id, unassigned: unassigned, unread: unread, q: q, request_options: request_options)
     end
 
-    def list_email_labels(request_options: nil)
+    def list_labels(request_options: nil)
       @client.list_email_labels(request_options: request_options)
     end
 
-    def create_email_label(body:, request_options: nil)
+    def create_label(body:, request_options: nil)
       @client.create_email_label(body: body, request_options: request_options)
     end
 
-    def delete_email_label(label_id:, request_options: nil)
+    def delete_label(label_id:, request_options: nil)
       @client.delete_email_label(label_id: label_id, request_options: request_options)
     end
 
-    def list_email_segments(limit: nil, request_options: nil)
+    def list_segments(limit: nil, request_options: nil)
       @client.list_email_segments(limit: limit, request_options: request_options)
     end
 
-    def get_email_segment(id:, request_options: nil)
+    def get_segment(id:, request_options: nil)
       @client.get_email_segment(id: id, request_options: request_options)
     end
 
-    def list_email_sender_identities(limit: nil, request_options: nil)
+    def list_sender_identities(limit: nil, request_options: nil)
       @client.list_email_sender_identities(limit: limit, request_options: request_options)
     end
 
-    def get_email_sender_identity(id:, request_options: nil)
+    def get_sender_identity(id:, request_options: nil)
       @client.get_email_sender_identity(id: id, request_options: request_options)
     end
 
-    def list_email_suppressions(limit: nil, offset: nil, reason: nil, scope: nil, address: nil, status: nil, request_options: nil)
+    def list_suppressions(limit: nil, offset: nil, reason: nil, scope: nil, address: nil, status: nil, request_options: nil)
       @client.list_email_suppressions(limit: limit, offset: offset, reason: reason, scope: scope, address: address, status: status, request_options: request_options)
     end
 
-    def create_email_suppression(body:, request_options: nil)
+    def create_suppression(body:, request_options: nil)
       @client.create_email_suppression(body: body, request_options: request_options)
     end
 
-    def create_email_suppression_batch(body:, request_options: nil)
+    def create_suppression_batch(body:, request_options: nil)
       @client.create_email_suppression_batch(body: body, request_options: request_options)
     end
 
-    def delete_email_suppression(address:, request_options: nil)
+    def delete_suppression(address:, request_options: nil)
       @client.delete_email_suppression(address: address, request_options: request_options)
     end
 
-    def get_email_suppression(address:, request_options: nil)
+    def get_suppression(address:, request_options: nil)
       @client.get_email_suppression(address: address, request_options: request_options)
     end
 
-    def list_email_templates(request_options: nil)
+    def list_templates(request_options: nil)
       @client.list_email_templates(request_options: request_options)
     end
 
-    def create_email_template(body:, request_options: nil)
+    def create_template(body:, request_options: nil)
       @client.create_email_template(body: body, request_options: request_options)
     end
 
-    def delete_email_template(template:, request_options: nil)
+    def delete_template(template:, request_options: nil)
       @client.delete_email_template(template: template, request_options: request_options)
     end
 
-    def get_email_template(template:, version: nil, draft: nil, request_options: nil)
+    def get_template(template:, version: nil, draft: nil, request_options: nil)
       @client.get_email_template(template: template, version: version, draft: draft, request_options: request_options)
     end
 
-    def update_email_template(template:, body:, request_options: nil)
+    def update_template(template:, body:, request_options: nil)
       @client.update_email_template(template: template, body: body, request_options: request_options)
     end
 
-    def duplicate_email_template(template:, body: nil, request_options: nil)
+    def duplicate_template(template:, body: nil, request_options: nil)
       @client.duplicate_email_template(template: template, body: body, request_options: request_options)
     end
 
-    def publish_email_template(template:, request_options: nil)
+    def publish_template(template:, request_options: nil)
       @client.publish_email_template(template: template, request_options: request_options)
     end
 
-    def render_email_template(template:, body:, request_options: nil)
+    def render_template(template:, body:, request_options: nil)
       @client.render_email_template(template: template, body: body, request_options: request_options)
     end
 
-    def get_email_thread(thread_id:, limit: nil, before: nil, request_options: nil)
+    def get_thread(thread_id:, limit: nil, before: nil, request_options: nil)
       @client.get_email_thread(thread_id: thread_id, limit: limit, before: before, request_options: request_options)
     end
 
-    def update_email_thread(thread_id:, body:, request_options: nil)
+    def update_thread(thread_id:, body:, request_options: nil)
       @client.update_email_thread(thread_id: thread_id, body: body, request_options: request_options)
     end
 
-    def add_email_thread_note(thread_id:, body:, request_options: nil)
+    def add_thread_note(thread_id:, body:, request_options: nil)
       @client.add_email_thread_note(thread_id: thread_id, body: body, request_options: request_options)
     end
 
-    def mark_email_thread_read(thread_id:, request_options: nil)
+    def mark_thread_read(thread_id:, request_options: nil)
       @client.mark_email_thread_read(thread_id: thread_id, request_options: request_options)
     end
 
-    def list_email_topics(include_archived: nil, request_options: nil)
+    def list_topics(include_archived: nil, request_options: nil)
       @client.list_email_topics(include_archived: include_archived, request_options: request_options)
     end
 
-    def create_email_topic(body:, request_options: nil)
+    def create_topic(body:, request_options: nil)
       @client.create_email_topic(body: body, request_options: request_options)
     end
 
-    def get_email_topic(id:, request_options: nil)
+    def get_topic(id:, request_options: nil)
       @client.get_email_topic(id: id, request_options: request_options)
     end
 
-    def update_email_topic(id:, body:, request_options: nil)
+    def update_topic(id:, body:, request_options: nil)
       @client.update_email_topic(id: id, body: body, request_options: request_options)
     end
 
-    def get_email_usage(request_options: nil)
+    def get_usage(request_options: nil)
       @client.get_email_usage(request_options: request_options)
     end
 

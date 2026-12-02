@@ -33,7 +33,7 @@ try {
     import assert from 'node:assert/strict';
     import { Relevate } from '@relevate/sdk';
     const sdk = new Relevate({ baseUrl: 'https://example.com' });
-    assert.ok(sdk.crm && sdk.sends && sdk.contacts && sdk.templates);
+    assert.ok(sdk.crm.objects && sdk.email.sends && sdk.email.contacts && sdk.email.templates && sdk.webhooks.listDeliveries);
     let captured;
     const sending = new Relevate({ baseUrl: 'https://example.com', apiKey: 'test', retry: false,
       fetch: async (input, init) => {
@@ -42,7 +42,7 @@ try {
       }
     });
     const body = { to: 'member@example.com', template: { id: 'order-shipped', version: 1, variables: { order: { number: 'A-1', total: 42 } } } };
-    const result = await sending.sends.sendEmail({ body, headers: { 'Idempotency-Key': 'order-A-1' } });
+    const result = await sending.email.sends.send({ body, headers: { 'Idempotency-Key': 'order-A-1' } });
     assert.equal(captured.url, 'https://example.com/email/emails');
     assert.equal(captured.headers.get('Idempotency-Key'), 'order-A-1');
     assert.deepEqual(await captured.json(), body);

@@ -1,4 +1,6 @@
 export type * from './CreatePage.js'
+export type * from './ListPageComments.js'
+export type * from './CreatePageComment.js'
 export type * from './SearchPages.js'
 export type * from './GetPage.js'
 export type * from './UpdatePage.js'

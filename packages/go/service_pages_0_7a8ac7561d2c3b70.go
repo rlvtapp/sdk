@@ -14,6 +14,16 @@ func (service *PagesService) Create(ctx context.Context, input *CreatePageReques
 	return service.client.CreatePage(ctx, input)
 }
 
+// ListComments invokes ListPageComments through the Pages namespace.
+func (service *PagesService) ListComments(ctx context.Context, input *ListPageCommentsRequest) (*map[string]any, error) {
+	return service.client.ListPageComments(ctx, input)
+}
+
+// CreateComment invokes CreatePageComment through the Pages namespace.
+func (service *PagesService) CreateComment(ctx context.Context, input *CreatePageCommentRequest) (*map[string]any, error) {
+	return service.client.CreatePageComment(ctx, input)
+}
+
 // Search invokes SearchPages through the Pages namespace.
 func (service *PagesService) Search(ctx context.Context, input *SearchPagesRequest) (*map[string]any, error) {
 	return service.client.SearchPages(ctx, input)
@@ -29,8 +39,8 @@ func (service *PagesService) Update(ctx context.Context, input *UpdatePageReques
 	return service.client.UpdatePage(ctx, input)
 }
 
-// GetPageMarkdown invokes GetPageMarkdown through the Pages namespace.
-func (service *PagesService) GetPageMarkdown(ctx context.Context, input *GetPageMarkdownRequest) (*map[string]any, error) {
+// GetMarkdown invokes GetPageMarkdown through the Pages namespace.
+func (service *PagesService) GetMarkdown(ctx context.Context, input *GetPageMarkdownRequest) (*map[string]any, error) {
 	return service.client.GetPageMarkdown(ctx, input)
 }
 

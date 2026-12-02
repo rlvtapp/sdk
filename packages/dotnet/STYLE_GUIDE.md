@@ -21,7 +21,7 @@ Use resource properties to make a larger API easier to navigate. Poolster uses t
 using Poolster.RelevateSdk;
 
 var client = new PoolsterClient(httpClient, options);
-await client.APIKeys.DeleteBlockAsync(/* typed arguments */);
+await client.Blocks.DeleteBlockAsync(/* typed arguments */);
 ```
 
 ## Pagination

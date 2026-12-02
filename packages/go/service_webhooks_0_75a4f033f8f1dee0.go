@@ -34,28 +34,28 @@ func (service *WebhooksService) Update(ctx context.Context, input *UpdateWebhook
 	return service.client.UpdateWebhook(ctx, input)
 }
 
-// ListWebhookDeliveries invokes ListWebhookDeliveries through the Webhooks namespace.
-func (service *WebhooksService) ListWebhookDeliveries(ctx context.Context, input *ListWebhookDeliveriesRequest) (*WebhookDeliveryListResponse, error) {
+// ListDeliveries invokes ListWebhookDeliveries through the Webhooks namespace.
+func (service *WebhooksService) ListDeliveries(ctx context.Context, input *ListWebhookDeliveriesRequest) (*WebhookDeliveryListResponse, error) {
 	return service.client.ListWebhookDeliveries(ctx, input)
 }
 
-// ReplayWebhookDelivery invokes ReplayWebhookDelivery through the Webhooks namespace.
-func (service *WebhooksService) ReplayWebhookDelivery(ctx context.Context, input *ReplayWebhookDeliveryRequest) (*WebhookDeliveryResponse, error) {
+// ReplayDelivery invokes ReplayWebhookDelivery through the Webhooks namespace.
+func (service *WebhooksService) ReplayDelivery(ctx context.Context, input *ReplayWebhookDeliveryRequest) (*WebhookDeliveryResponse, error) {
 	return service.client.ReplayWebhookDelivery(ctx, input)
 }
 
-// ReplayFailedWebhookDeliveries invokes ReplayFailedWebhookDeliveries through the Webhooks namespace.
-func (service *WebhooksService) ReplayFailedWebhookDeliveries(ctx context.Context, input *ReplayFailedWebhookDeliveriesRequest) (*WebhookReplayResponse, error) {
+// ReplayFailedDeliveries invokes ReplayFailedWebhookDeliveries through the Webhooks namespace.
+func (service *WebhooksService) ReplayFailedDeliveries(ctx context.Context, input *ReplayFailedWebhookDeliveriesRequest) (*WebhookReplayResponse, error) {
 	return service.client.ReplayFailedWebhookDeliveries(ctx, input)
 }
 
-// RotateWebhookSecret invokes RotateWebhookSecret through the Webhooks namespace.
-func (service *WebhooksService) RotateWebhookSecret(ctx context.Context, input *RotateWebhookSecretRequest) (*WebhookSecretResponse, error) {
+// RotateSecret invokes RotateWebhookSecret through the Webhooks namespace.
+func (service *WebhooksService) RotateSecret(ctx context.Context, input *RotateWebhookSecretRequest) (*WebhookSecretResponse, error) {
 	return service.client.RotateWebhookSecret(ctx, input)
 }
 
-// SendWebhookTest invokes SendWebhookTest through the Webhooks namespace.
-func (service *WebhooksService) SendWebhookTest(ctx context.Context, input *SendWebhookTestRequest) (*WebhookTestResponse, error) {
+// SendTest invokes SendWebhookTest through the Webhooks namespace.
+func (service *WebhooksService) SendTest(ctx context.Context, input *SendWebhookTestRequest) (*WebhookTestResponse, error) {
 	return service.client.SendWebhookTest(ctx, input)
 }
 

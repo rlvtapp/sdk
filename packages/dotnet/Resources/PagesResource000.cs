@@ -18,6 +18,12 @@ public sealed partial class PagesResource
     /// <summary>Invokes POST /pages.</summary>
     public Task<JsonElement> CreatePageAsync(PagesPageCreate body, string? idempotencyKey = default, CancellationToken cancellationToken = default) => _client.CreatePageAsync(body, idempotencyKey, cancellationToken);
 
+    /// <summary>Invokes GET /pages/comments.</summary>
+    public Task<JsonElement> ListPageCommentsAsync(string blockId, long? limit = default, string? after = default, CancellationToken cancellationToken = default) => _client.ListPageCommentsAsync(blockId, limit, after, cancellationToken);
+
+    /// <summary>Invokes POST /pages/comments.</summary>
+    public Task<JsonElement> CreatePageCommentAsync(PagesCommentCreate body, string? idempotencyKey = default, CancellationToken cancellationToken = default) => _client.CreatePageCommentAsync(body, idempotencyKey, cancellationToken);
+
     /// <summary>Invokes POST /pages/search.</summary>
     public Task<JsonElement> SearchPagesAsync(PagesSearchRequest body, CancellationToken cancellationToken = default) => _client.SearchPagesAsync(body, cancellationToken);
 

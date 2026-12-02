@@ -25,6 +25,16 @@ public class PagesResourcePart000 {
         return client.createPage(input);
     }
 
+    public JsonNode listComments(Client.ListPageCommentsRequest input) {
+  
+        return client.listPageComments(input);
+    }
+
+    public JsonNode createComment(Client.CreatePageCommentRequest input) {
+  
+        return client.createPageComment(input);
+    }
+
     public JsonNode search(Client.SearchPagesRequest input) {
   
         return client.searchPages(input);
@@ -40,7 +50,7 @@ public class PagesResourcePart000 {
         return client.updatePage(input);
     }
 
-    public JsonNode getPageMarkdown(Client.GetPageMarkdownRequest input) {
+    public JsonNode getMarkdown(Client.GetPageMarkdownRequest input) {
   
         return client.getPageMarkdown(input);
     }

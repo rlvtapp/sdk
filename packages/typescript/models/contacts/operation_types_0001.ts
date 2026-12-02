@@ -1,8 +1,0 @@
-export type * from './ListEmailContacts.js'
-export type * from './CreateEmailContact.js'
-export type * from './QueryEmailContacts.js'
-export type * from './DeleteEmailContact.js'
-export type * from './GetEmailContact.js'
-export type * from './UpdateEmailContact.js'
-export type * from './ListEmailSegments.js'
-export type * from './GetEmailSegment.js'

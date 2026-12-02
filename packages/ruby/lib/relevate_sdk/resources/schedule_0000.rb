@@ -5,111 +5,111 @@ module RelevateSdk
       @client = client
     end
 
-    def list_schedule_bookings(host_id: nil, period: nil, state: nil, limit: nil, after: nil, request_options: nil)
+    def list_bookings(host_id: nil, period: nil, state: nil, limit: nil, after: nil, request_options: nil)
       @client.list_schedule_bookings(host_id: host_id, period: period, state: state, limit: limit, after: after, request_options: request_options)
     end
 
-    def get_schedule_booking(id:, request_options: nil)
+    def get_booking(id:, request_options: nil)
       @client.get_schedule_booking(id: id, request_options: request_options)
     end
 
-    def mark_schedule_booking_attendance(id:, body:, request_options: nil)
+    def mark_booking_attendance(id:, body:, request_options: nil)
       @client.mark_schedule_booking_attendance(id: id, body: body, request_options: request_options)
     end
 
-    def cancel_schedule_booking(id:, body:, request_options: nil)
+    def cancel_booking(id:, body:, request_options: nil)
       @client.cancel_schedule_booking(id: id, body: body, request_options: request_options)
     end
 
-    def create_schedule_booking_management_link(id:, request_options: nil)
+    def create_booking_management_link(id:, request_options: nil)
       @client.create_schedule_booking_management_link(id: id, request_options: request_options)
     end
 
-    def list_schedule_event_types(host_id: nil, limit: nil, after: nil, request_options: nil)
+    def list_event_types(host_id: nil, limit: nil, after: nil, request_options: nil)
       @client.list_schedule_event_types(host_id: host_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def create_schedule_event_type(body:, request_options: nil)
+    def create_event_type(body:, request_options: nil)
       @client.create_schedule_event_type(body: body, request_options: request_options)
     end
 
-    def get_schedule_event_type(id:, request_options: nil)
+    def get_event_type(id:, request_options: nil)
       @client.get_schedule_event_type(id: id, request_options: request_options)
     end
 
-    def replace_schedule_event_type(id:, body:, request_options: nil)
+    def replace_event_type(id:, body:, request_options: nil)
       @client.replace_schedule_event_type(id: id, body: body, request_options: request_options)
     end
 
-    def list_schedule_private_links(id:, request_options: nil)
+    def list_private_links(id:, request_options: nil)
       @client.list_schedule_private_links(id: id, request_options: request_options)
     end
 
-    def issue_schedule_private_link(id:, body:, request_options: nil)
+    def issue_private_link(id:, body:, request_options: nil)
       @client.issue_schedule_private_link(id: id, body: body, request_options: request_options)
     end
 
-    def revoke_schedule_private_link(id:, link_id:, request_options: nil)
+    def revoke_private_link(id:, link_id:, request_options: nil)
       @client.revoke_schedule_private_link(id: id, link_id: link_id, request_options: request_options)
     end
 
-    def get_schedule_host(actor:, request_options: nil)
+    def get_host(actor:, request_options: nil)
       @client.get_schedule_host(actor: actor, request_options: request_options)
     end
 
-    def get_schedule_host_booking_limits(actor:, request_options: nil)
+    def get_host_booking_limits(actor:, request_options: nil)
       @client.get_schedule_host_booking_limits(actor: actor, request_options: request_options)
     end
 
-    def update_schedule_host_booking_limits(actor:, body:, request_options: nil)
+    def update_host_booking_limits(actor:, body:, request_options: nil)
       @client.update_schedule_host_booking_limits(actor: actor, body: body, request_options: request_options)
     end
 
-    def get_schedule_host_insights(actor:, from:, to:, request_options: nil)
+    def get_host_insights(actor:, from:, to:, request_options: nil)
       @client.get_schedule_host_insights(actor: actor, from: from, to: to, request_options: request_options)
     end
 
-    def export_schedule_host_insights_csv(actor:, from:, to:, request_options: nil)
+    def export_host_insights_csv(actor:, from:, to:, request_options: nil)
       @client.export_schedule_host_insights_csv(actor: actor, from: from, to: to, request_options: request_options)
     end
 
-    def list_schedule_notification_history(booking_id:, request_options: nil)
+    def list_notification_history(booking_id:, request_options: nil)
       @client.list_schedule_notification_history(booking_id: booking_id, request_options: request_options)
     end
 
-    def list_schedule_notification_senders(request_options: nil)
+    def list_notification_senders(request_options: nil)
       @client.list_schedule_notification_senders(request_options: request_options)
     end
 
-    def get_schedule_notification_settings(request_options: nil)
+    def get_notification_settings(request_options: nil)
       @client.get_schedule_notification_settings(request_options: request_options)
     end
 
-    def save_schedule_notification_settings(body:, request_options: nil)
+    def save_notification_settings(body:, request_options: nil)
       @client.save_schedule_notification_settings(body: body, request_options: request_options)
     end
 
-    def list_schedule_schedules(host_id: nil, limit: nil, after: nil, request_options: nil)
+    def list_schedules(host_id: nil, limit: nil, after: nil, request_options: nil)
       @client.list_schedule_schedules(host_id: host_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def create_schedule_availability(body:, request_options: nil)
+    def create_availability(body:, request_options: nil)
       @client.create_schedule_availability(body: body, request_options: request_options)
     end
 
-    def delete_schedule_availability(id:, body:, request_options: nil)
+    def delete_availability(id:, body:, request_options: nil)
       @client.delete_schedule_availability(id: id, body: body, request_options: request_options)
     end
 
-    def get_schedule_availability(id:, request_options: nil)
+    def get_availability(id:, request_options: nil)
       @client.get_schedule_availability(id: id, request_options: request_options)
     end
 
-    def replace_schedule_availability(id:, body:, request_options: nil)
+    def replace_availability(id:, body:, request_options: nil)
       @client.replace_schedule_availability(id: id, body: body, request_options: request_options)
     end
 
-    def diagnose_schedule_slot(body:, request_options: nil)
+    def diagnose_slot(body:, request_options: nil)
       @client.diagnose_schedule_slot(body: body, request_options: request_options)
     end
 

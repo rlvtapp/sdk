@@ -11,7 +11,7 @@ export class PagesClientOperations0001 {
   readonly search: typeof searchPages
   readonly get: typeof getPage
   readonly update: typeof updatePage
-  readonly getPageMarkdown: typeof getPageMarkdown
+  readonly getMarkdown: typeof getPageMarkdown
   readonly move: typeof movePage
 
   constructor(client: ClientInstance) {
@@ -19,7 +19,7 @@ export class PagesClientOperations0001 {
     this.search = ((options: Parameters<typeof searchPages>[0]) => searchPages({ ...options, client })) as typeof searchPages
     this.get = ((options: Parameters<typeof getPage>[0]) => getPage({ ...options, client })) as typeof getPage
     this.update = ((options: Parameters<typeof updatePage>[0]) => updatePage({ ...options, client })) as typeof updatePage
-    this.getPageMarkdown = ((options: Parameters<typeof getPageMarkdown>[0]) => getPageMarkdown({ ...options, client })) as typeof getPageMarkdown
+    this.getMarkdown = ((options: Parameters<typeof getPageMarkdown>[0]) => getPageMarkdown({ ...options, client })) as typeof getPageMarkdown
     this.move = ((options: Parameters<typeof movePage>[0]) => movePage({ ...options, client })) as typeof movePage
   }
 }

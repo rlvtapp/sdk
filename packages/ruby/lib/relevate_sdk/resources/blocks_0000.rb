@@ -5,23 +5,23 @@ module RelevateSdk
       @client = client
     end
 
-    def delete_block(block_id:, request_options: nil)
+    def delete(block_id:, request_options: nil)
       @client.delete_block(block_id: block_id, request_options: request_options)
     end
 
-    def get_block(block_id:, request_options: nil)
+    def get(block_id:, request_options: nil)
       @client.get_block(block_id: block_id, request_options: request_options)
     end
 
-    def update_block(block_id:, body:, request_options: nil)
+    def update(block_id:, body:, request_options: nil)
       @client.update_block(block_id: block_id, body: body, request_options: request_options)
     end
 
-    def list_block_children(block_id:, limit: nil, after: nil, request_options: nil)
+    def list_children(block_id:, limit: nil, after: nil, request_options: nil)
       @client.list_block_children(block_id: block_id, limit: limit, after: after, request_options: request_options)
     end
 
-    def append_block_children(block_id:, idempotency_key: nil, body:, request_options: nil)
+    def append_children(block_id:, idempotency_key: nil, body:, request_options: nil)
       @client.append_block_children(block_id: block_id, idempotency_key: idempotency_key, body: body, request_options: request_options)
     end
 

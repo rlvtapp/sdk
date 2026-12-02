@@ -19,43 +19,19 @@ final class Client
     private readonly StreamFactoryInterface $streamFactory;
     use ClientOperations000;
     use ClientOperations001;
-    private ?\Relevate\Sdk\Resources\APIKeysResource $aPIKeysResource = null;
     private ?\Relevate\Sdk\Resources\BlocksResource $blocksResource = null;
-    private ?\Relevate\Sdk\Resources\CRMResource $cRMResource = null;
-    private ?\Relevate\Sdk\Resources\CampaignsResource $campaignsResource = null;
-    private ?\Relevate\Sdk\Resources\CommentsResource $commentsResource = null;
-    private ?\Relevate\Sdk\Resources\ConfigurationResource $configurationResource = null;
-    private ?\Relevate\Sdk\Resources\ContactsResource $contactsResource = null;
-    private ?\Relevate\Sdk\Resources\EventsResource $eventsResource = null;
-    private ?\Relevate\Sdk\Resources\InboundResource $inboundResource = null;
-    private ?\Relevate\Sdk\Resources\InboxesResource $inboxesResource = null;
+    private ?\Relevate\Sdk\Resources\CrmResource $crmResource = null;
+    private ?\Relevate\Sdk\Resources\EmailResource $emailResource = null;
     private ?\Relevate\Sdk\Resources\PagesResource $pagesResource = null;
     private ?\Relevate\Sdk\Resources\ScheduleResource $scheduleResource = null;
-    private ?\Relevate\Sdk\Resources\SendsResource $sendsResource = null;
-    private ?\Relevate\Sdk\Resources\SuppressionsResource $suppressionsResource = null;
-    private ?\Relevate\Sdk\Resources\TemplatesResource $templatesResource = null;
-    private ?\Relevate\Sdk\Resources\TopicsResource $topicsResource = null;
-    private ?\Relevate\Sdk\Resources\UsageResource $usageResource = null;
     private ?\Relevate\Sdk\Resources\WebhooksResource $webhooksResource = null;
     public function __clone(): void
     {
-        $this->aPIKeysResource = null;
         $this->blocksResource = null;
-        $this->cRMResource = null;
-        $this->campaignsResource = null;
-        $this->commentsResource = null;
-        $this->configurationResource = null;
-        $this->contactsResource = null;
-        $this->eventsResource = null;
-        $this->inboundResource = null;
-        $this->inboxesResource = null;
+        $this->crmResource = null;
+        $this->emailResource = null;
         $this->pagesResource = null;
         $this->scheduleResource = null;
-        $this->sendsResource = null;
-        $this->suppressionsResource = null;
-        $this->templatesResource = null;
-        $this->topicsResource = null;
-        $this->usageResource = null;
         $this->webhooksResource = null;
     }
 
@@ -111,54 +87,19 @@ final class Client
     private ?ClientInterface $callHttpClient = null;
     private readonly string $baseUrl;
 
-    public function aPIKeys(): \Relevate\Sdk\Resources\APIKeysResource
-    {
-        return $this->aPIKeysResource ??= new \Relevate\Sdk\Resources\APIKeysResource($this);
-    }
-
     public function blocks(): \Relevate\Sdk\Resources\BlocksResource
     {
         return $this->blocksResource ??= new \Relevate\Sdk\Resources\BlocksResource($this);
     }
 
-    public function cRM(): \Relevate\Sdk\Resources\CRMResource
+    public function crm(): \Relevate\Sdk\Resources\CrmResource
     {
-        return $this->cRMResource ??= new \Relevate\Sdk\Resources\CRMResource($this);
+        return $this->crmResource ??= new \Relevate\Sdk\Resources\CrmResource($this);
     }
 
-    public function campaigns(): \Relevate\Sdk\Resources\CampaignsResource
+    public function email(): \Relevate\Sdk\Resources\EmailResource
     {
-        return $this->campaignsResource ??= new \Relevate\Sdk\Resources\CampaignsResource($this);
-    }
-
-    public function comments(): \Relevate\Sdk\Resources\CommentsResource
-    {
-        return $this->commentsResource ??= new \Relevate\Sdk\Resources\CommentsResource($this);
-    }
-
-    public function configuration(): \Relevate\Sdk\Resources\ConfigurationResource
-    {
-        return $this->configurationResource ??= new \Relevate\Sdk\Resources\ConfigurationResource($this);
-    }
-
-    public function contacts(): \Relevate\Sdk\Resources\ContactsResource
-    {
-        return $this->contactsResource ??= new \Relevate\Sdk\Resources\ContactsResource($this);
-    }
-
-    public function events(): \Relevate\Sdk\Resources\EventsResource
-    {
-        return $this->eventsResource ??= new \Relevate\Sdk\Resources\EventsResource($this);
-    }
-
-    public function inbound(): \Relevate\Sdk\Resources\InboundResource
-    {
-        return $this->inboundResource ??= new \Relevate\Sdk\Resources\InboundResource($this);
-    }
-
-    public function inboxes(): \Relevate\Sdk\Resources\InboxesResource
-    {
-        return $this->inboxesResource ??= new \Relevate\Sdk\Resources\InboxesResource($this);
+        return $this->emailResource ??= new \Relevate\Sdk\Resources\EmailResource($this);
     }
 
     public function pages(): \Relevate\Sdk\Resources\PagesResource
@@ -169,31 +110,6 @@ final class Client
     public function schedule(): \Relevate\Sdk\Resources\ScheduleResource
     {
         return $this->scheduleResource ??= new \Relevate\Sdk\Resources\ScheduleResource($this);
-    }
-
-    public function sends(): \Relevate\Sdk\Resources\SendsResource
-    {
-        return $this->sendsResource ??= new \Relevate\Sdk\Resources\SendsResource($this);
-    }
-
-    public function suppressions(): \Relevate\Sdk\Resources\SuppressionsResource
-    {
-        return $this->suppressionsResource ??= new \Relevate\Sdk\Resources\SuppressionsResource($this);
-    }
-
-    public function templates(): \Relevate\Sdk\Resources\TemplatesResource
-    {
-        return $this->templatesResource ??= new \Relevate\Sdk\Resources\TemplatesResource($this);
-    }
-
-    public function topics(): \Relevate\Sdk\Resources\TopicsResource
-    {
-        return $this->topicsResource ??= new \Relevate\Sdk\Resources\TopicsResource($this);
-    }
-
-    public function usage(): \Relevate\Sdk\Resources\UsageResource
-    {
-        return $this->usageResource ??= new \Relevate\Sdk\Resources\UsageResource($this);
     }
 
     public function webhooks(): \Relevate\Sdk\Resources\WebhooksResource

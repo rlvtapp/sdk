@@ -48,27 +48,27 @@ trait WebhooksResourceOperations000
         return $this->client->updateWebhook($id, $body);
     }
 
-    public function listWebhookDeliveries(string $id, ?int $limit = null, ?string $before = null): WebhookDeliveryListResponse
+    public function listDeliveries(string $id, ?int $limit = null, ?string $before = null): WebhookDeliveryListResponse
     {
         return $this->client->listWebhookDeliveries($id, $limit, $before);
     }
 
-    public function replayWebhookDelivery(string $id, string $deliveryId): WebhookDeliveryResponse
+    public function replayDelivery(string $id, string $deliveryId): WebhookDeliveryResponse
     {
         return $this->client->replayWebhookDelivery($id, $deliveryId);
     }
 
-    public function replayFailedWebhookDeliveries(string $id, ?WebhookReplay $body = null): WebhookReplayResponse
+    public function replayFailedDeliveries(string $id, ?WebhookReplay $body = null): WebhookReplayResponse
     {
         return $this->client->replayFailedWebhookDeliveries($id, $body);
     }
 
-    public function rotateWebhookSecret(string $id): WebhookSecretResponse
+    public function rotateSecret(string $id): WebhookSecretResponse
     {
         return $this->client->rotateWebhookSecret($id);
     }
 
-    public function sendWebhookTest(string $id): WebhookTestResponse
+    public function sendTest(string $id): WebhookTestResponse
     {
         return $this->client->sendWebhookTest($id);
     }

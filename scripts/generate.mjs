@@ -44,7 +44,7 @@ try {
 }
 
 if (process.argv.includes('--ci')) {
-  const args = ['sdk', 'init', '--root', 'packages', '--config', 'poolster.json', '--repository', 'rlvtapp/sdk', '--poolster-version', '0.5.0-alpha.4'];
+  const args = ['sdk', 'init', '--root', 'packages', '--config', 'poolster.json', '--repository', 'rlvtapp/sdk', '--poolster-version', '0.5.2'];
   if (process.argv.includes('--dry-run')) args.push('--dry-run');
   const result = spawnSync(process.execPath, [path.join(root, 'node_modules/poolster/bin/poolster.cjs'), ...args], { cwd: root, stdio: 'inherit' });
   if (result.error || result.status !== 0) throw Error('CI/CD scaffolding failed');

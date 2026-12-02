@@ -1,8 +1,0 @@
-export { sendEmail } from './sendEmail.js'
-export { sendEmailBatch } from './sendEmailBatch.js'
-export { queryEmails } from './queryEmails.js'
-export { cancelEmail } from './cancelEmail.js'
-export { getEmail } from './getEmail.js'
-export { rescheduleEmail } from './rescheduleEmail.js'
-export { listEmailEvents } from './listEmailEvents.js'
-export { listEmailRecipientEvents } from './listEmailRecipientEvents.js'

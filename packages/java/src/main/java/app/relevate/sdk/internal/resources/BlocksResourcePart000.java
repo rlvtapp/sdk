@@ -35,12 +35,12 @@ public class BlocksResourcePart000 {
         return client.updateBlock(input);
     }
 
-    public JsonNode listBlockChildren(Client.ListBlockChildrenRequest input) {
+    public JsonNode listChildren(Client.ListBlockChildrenRequest input) {
   
         return client.listBlockChildren(input);
     }
 
-    public JsonNode appendBlockChildren(Client.AppendBlockChildrenRequest input) {
+    public JsonNode appendChildren(Client.AppendBlockChildrenRequest input) {
   
         return client.appendBlockChildren(input);
     }

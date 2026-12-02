@@ -5,43 +5,43 @@ module RelevateSdk
       @client = client
     end
 
-    def list_webhooks(request_options: nil)
+    def list(request_options: nil)
       @client.list_webhooks(request_options: request_options)
     end
 
-    def create_webhook(body:, request_options: nil)
+    def create(body:, request_options: nil)
       @client.create_webhook(body: body, request_options: request_options)
     end
 
-    def delete_webhook(id:, request_options: nil)
+    def delete(id:, request_options: nil)
       @client.delete_webhook(id: id, request_options: request_options)
     end
 
-    def get_webhook(id:, request_options: nil)
+    def get(id:, request_options: nil)
       @client.get_webhook(id: id, request_options: request_options)
     end
 
-    def update_webhook(id:, body:, request_options: nil)
+    def update(id:, body:, request_options: nil)
       @client.update_webhook(id: id, body: body, request_options: request_options)
     end
 
-    def list_webhook_deliveries(id:, limit: nil, before: nil, request_options: nil)
+    def list_deliveries(id:, limit: nil, before: nil, request_options: nil)
       @client.list_webhook_deliveries(id: id, limit: limit, before: before, request_options: request_options)
     end
 
-    def replay_webhook_delivery(id:, delivery_id:, request_options: nil)
+    def replay_delivery(id:, delivery_id:, request_options: nil)
       @client.replay_webhook_delivery(id: id, delivery_id: delivery_id, request_options: request_options)
     end
 
-    def replay_failed_webhook_deliveries(id:, body: nil, request_options: nil)
+    def replay_failed_deliveries(id:, body: nil, request_options: nil)
       @client.replay_failed_webhook_deliveries(id: id, body: body, request_options: request_options)
     end
 
-    def rotate_webhook_secret(id:, request_options: nil)
+    def rotate_secret(id:, request_options: nil)
       @client.rotate_webhook_secret(id: id, request_options: request_options)
     end
 
-    def send_webhook_test(id:, request_options: nil)
+    def send_test(id:, request_options: nil)
       @client.send_webhook_test(id: id, request_options: request_options)
     end
 

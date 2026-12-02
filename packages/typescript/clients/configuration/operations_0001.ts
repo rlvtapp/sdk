@@ -1,8 +1,0 @@
-export { checkEmailAuth } from './checkEmailAuth.js'
-export { listEmailDomains } from './listEmailDomains.js'
-export { createEmailDomain } from './createEmailDomain.js'
-export { deleteEmailDomain } from './deleteEmailDomain.js'
-export { getEmailDomain } from './getEmailDomain.js'
-export { verifyEmailDomain } from './verifyEmailDomain.js'
-export { listEmailSenderIdentities } from './listEmailSenderIdentities.js'
-export { getEmailSenderIdentity } from './getEmailSenderIdentity.js'

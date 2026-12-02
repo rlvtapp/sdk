@@ -14,7 +14,7 @@ const client = new Relevate({
   apiKey: process.env.API_KEY,
 });
 
-const response = await client.crm.listCrmLists({});
+const response = await client.crm.listLists({});
 console.log(response);
 ```
 

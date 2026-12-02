@@ -6,6 +6,8 @@ defmodule RelevateSdk.Resources.Pages do
 
   alias RelevateSdk.Resources.Pages.Chunk0000
   def create_page(client, options \\ []), do: Chunk0000.create_page(client, options)
+  def list_page_comments(client, options \\ []), do: Chunk0000.list_page_comments(client, options)
+  def create_page_comment(client, options \\ []), do: Chunk0000.create_page_comment(client, options)
   def search_pages(client, options \\ []), do: Chunk0000.search_pages(client, options)
   def get_page(client, options \\ []), do: Chunk0000.get_page(client, options)
   def update_page(client, options \\ []), do: Chunk0000.update_page(client, options)

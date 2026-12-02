@@ -25,7 +25,7 @@ const relevate = new Relevate({
   apiKey: process.env.RELEVATE_API_KEY, // sent as `Authorization: Bearer …`
 })
 
-const email = await relevate.sends.sendEmail({
+const email = await relevate.email.sends.send({
   headers: { 'Idempotency-Key': 'welcome-42' },
   body: {
     from: 'Acme <hello@acme.com>',
@@ -51,15 +51,16 @@ workspace's webhooks. Keys are made in **Workspace settings → API keys**; see
 
 ## What's in it
 
-Resources follow the API reference's sections:
+Calls are grouped by product, then by the API reference's sections:
+`relevate.<product>.<section>.<action>()`.
 
-| Product | Resources | For example |
+| Product | Sections | For example |
 | --- | --- | --- |
-| Email | `sends`, `templates`, `contacts`, `topics`, `campaigns`, `inboxes`, `inbound`, `suppressions`, `configuration` (domains, senders), `events`, `usage`, `apiKeys` | `sends.sendEmail`, `templates.renderEmail`, `campaigns.scheduleEmail`, `inboxes.replyToEmailInbound` |
-| CRM | `crm` | `crm.listCrmRecords`, `crm.upsertCrmRecord`, `crm.createCrmListEntry`, `crm.createCrmTask` |
-| Schedule | `schedule` | `schedule.listScheduleBookings`, `schedule.cancelScheduleBooking`, `schedule.issueSchedulePrivateLink` |
-| Pages | `pages`, `blocks`, `comments` | `pages.create`, `pages.search`, `pages.getPageMarkdown`, `blocks.appendBlockChildren` |
-| Webhooks | `webhooks` | `webhooks.create`, `webhooks.listWebhookDeliveries`, `webhooks.replayWebhookDelivery` |
+| `email` | `sends`, `templates`, `contacts`, `topics`, `campaigns`, `inboxes`, `inbound`, `suppressions`, `configuration` (domains, senders), `events`, `usage`, `apiKeys` | `email.sends.send`, `email.templates.render`, `email.campaigns.schedule`, `email.inboxes.replyToInbound` |
+| `crm` | `objects`, `records`, `lists`, `notes`, `tasks` | `crm.objects.listRecords`, `crm.objects.upsertRecord`, `crm.lists.createEntry`, `crm.records.createTask` |
+| `schedule` | `bookings`, `eventTypes`, `hosts`, `schedules`, `slots`, notifications | `schedule.bookings.list`, `schedule.bookings.cancel`, `schedule.eventTypes.issuePrivateLink` |
+| `pages`, `blocks` | `pages.comments` | `pages.create`, `pages.search`, `pages.getMarkdown`, `pages.comments.list`, `blocks.appendChildren` |
+| `webhooks` | | `webhooks.create`, `webhooks.listDeliveries`, `webhooks.replayDelivery`, `webhooks.rotateSecret` |
 
 Every endpoint is in the [API reference](https://relevate.app/docs/api-reference).
 
@@ -67,7 +68,7 @@ Every endpoint is in the [API reference](https://relevate.app/docs/api-reference
 
 ```ts
 // A published template, by id or alias, with nested variables.
-await relevate.sends.sendEmail({
+await relevate.email.sends.send({
   headers: { 'Idempotency-Key': 'order-A-1' },
   body: {
     to: 'customer@example.com',
@@ -78,12 +79,12 @@ await relevate.sends.sendEmail({
 // Campaigns (a key with the marketing scope): a draft from a published
 // marketing template, sent for review. A teammate approves it in Relevate;
 // then it can be sent or scheduled.
-const { data: campaign } = await relevate.campaigns.createEmail({
+const { data: campaign } = await relevate.email.campaigns.create({
   body: { name: 'December newsletter', template_id: 'newsletter', topic_id: 'topic_…', audience: { type: 'all_eligible' } },
 })
-await relevate.campaigns.requestEmailCampaignReview({ path: { campaign_id: campaign.id } })
+await relevate.email.campaigns.requestReview({ path: { campaign_id: campaign.id } })
 // Once approved:
-await relevate.campaigns.scheduleEmail({ path: { campaign_id: campaign.id }, body: { at: '2026-12-10T09:00:00Z' } })
+await relevate.email.campaigns.schedule({ path: { campaign_id: campaign.id }, body: { at: '2026-12-10T09:00:00Z' } })
 ```
 
 The template sets the subject; pass `from` when it has no sender, and leave
@@ -92,7 +93,7 @@ out inline `subject`, `html` and `text`.
 ### CRM
 
 ```ts
-const company = await relevate.crm.createCrmRecord({
+const company = await relevate.crm.objects.createRecord({
   path: { object: 'companies' },
   body: { display_name: 'Northwind', values: { domain: 'northwind.example' } },
 })
@@ -101,7 +102,7 @@ const company = await relevate.crm.createCrmRecord({
 ### Schedule
 
 ```ts
-const upcoming = await relevate.schedule.listScheduleBookings({
+const upcoming = await relevate.schedule.bookings.list({
   query: { period: 'upcoming', limit: 20 },
 })
 ```
@@ -115,7 +116,7 @@ const { data: page } = await relevate.pages.create({
   headers: { 'Idempotency-Key': 'release-notes-12' },
   body: { parent: { type: 'workspace', workspace: true }, markdown: '# Release notes\n\nWhat changed this week.' },
 })
-const markdown = await relevate.pages.getPageMarkdown({ path: { page_id: page.id } })
+const markdown = await relevate.pages.getMarkdown({ path: { page_id: page.id } })
 ```
 
 ## Webhooks
@@ -134,8 +135,8 @@ const { data } = await relevate.webhooks.create({
 const secret = data.signing_secret // whsec_…, shown once: store it
 
 // What reached your server, and sending one again.
-const { data: deliveries } = await relevate.webhooks.listWebhookDeliveries({ path: { id: data.webhook.id } })
-await relevate.webhooks.replayWebhookDelivery({ path: { id: data.webhook.id, delivery_id: deliveries[0].id } })
+const { data: deliveries } = await relevate.webhooks.listDeliveries({ path: { id: data.webhook.id } })
+await relevate.webhooks.replayDelivery({ path: { id: data.webhook.id, delivery_id: deliveries[0].id } })
 ```
 
 Every webhook is signed as [Standard Webhooks](https://www.standardwebhooks.com)
@@ -170,14 +171,16 @@ standard base64.
 
 ## Other languages
 
-Every language has the same resources, the event models and a verifier:
+Every language has the same operations, the event models and a verifier.
+TypeScript nests sections (`relevate.email.sends.send`); the others group by
+product (`client.email.send`):
 
 ```python
 from relevate_sdk import Client
 from relevate_sdk.webhooks import verify_webhook
 
 client = Client("https://api.relevate.app", api_key=os.environ["RELEVATE_API_KEY"])
-client.sends.send_email(idempotency_key="welcome-42", body={"to": "customer@example.com", "template": {"id": "welcome"}})
+client.email.send(idempotency_key="welcome-42", body={"to": "customer@example.com", "template": {"id": "welcome"}})
 
 event = verify_webhook(raw_body, request.headers, [os.environ["RELEVATE_WEBHOOK_SECRET"]])
 ```
@@ -200,12 +203,18 @@ Each package's README and STYLE_GUIDE describe its native API.
 
 0.3.0 follows the API as it is now:
 
+- **Names**: calls are grouped by product, then section, with short names:
+  `relevate.sends.sendEmail` is `relevate.email.sends.send`,
+  `relevate.crm.createCrmRecord` is `relevate.crm.objects.createRecord`,
+  `relevate.webhooks.listWebhookDeliveries` is `relevate.webhooks.listDeliveries`.
+  The standalone functions (`sendEmail`, `createCrmRecord`) keep their names.
+
 - **Webhooks** are one workspace resource, `client.webhooks`, for every
   product. The Email and Schedule webhook operations (`listEmailWebhooks`,
   `createScheduleWebhook`, their deliveries, replay and secret rotation) are
   gone; webhooks you had keep working and are listed there.
 - **New**: Email campaigns (`campaigns`), topics (`topics`), inbox aliases
-  (`inboxes.addEmailInboxAlias`), Pages (`pages`, `blocks`, `comments`), the
+  (`email.inboxes.addAlias`), Pages (`pages`, `blocks`, `pages.comments`), the
   event models and webhook verifiers.
 - **Schedule**: the public booking operations (`createScheduleBooking`,
   `listScheduleSlots`, `rescheduleScheduleBooking`, booking pages and feedback)
@@ -226,7 +235,7 @@ npm run check:typescript
 `poolster.json` generates all nine languages from `specs/openapi.json`, with no
 product filters. Every SDK contains all 173 operations (CRM, Email, Schedule,
 Webhooks and Pages) plus the 38 webhook event models and a webhook verifier. Poolster
-0.5.0-alpha.4 is pinned in the root lockfile; TypeScript 5.9.3 is pinned in the repository development dependencies.
+0.5.2 is pinned in the root lockfile; TypeScript 5.9.3 is pinned in the repository development dependencies.
 
 ## API source
 
@@ -247,7 +256,7 @@ snapshot so generation does not depend on a changing live API.
 ## Generated output and validation
 
 Commit generated code for review. `scripts/generate.mjs` generates in a clean
-staging directory using Poolster 0.5.0-alpha.4, then applies the maintained npm
+staging directory using Poolster 0.5.2, then applies the maintained npm
 manifest overlay from `scripts/typescript-package.json` and the hand-written
 TypeScript module from `scripts/typescript-custom.ts` (`custom/index.ts`). Do not edit generated
 packages directly. Generation bookkeeping under `packages/.poolster` records

@@ -76,60 +76,24 @@ public sealed partial class PoolsterClient
         _retry = options.Retry ?? new PoolsterRetryOptions();
         if (_retry.MaxAttempts < 1) throw new ArgumentOutOfRangeException(nameof(options.Retry), "MaxAttempts must be at least 1.");
         _hooks = options.Hooks;
-        APIKeys = new APIKeysResource(this);
         Blocks = new BlocksResource(this);
-        CRM = new CRMResource(this);
-        Campaigns = new CampaignsResource(this);
-        Comments = new CommentsResource(this);
-        Configuration = new ConfigurationResource(this);
-        Contacts = new ContactsResource(this);
-        Events = new EventsResource(this);
-        Inbound = new InboundResource(this);
-        Inboxes = new InboxesResource(this);
+        Crm = new CrmResource(this);
+        Email = new EmailResource(this);
         Pages = new PagesResource(this);
         Schedule = new ScheduleResource(this);
-        Sends = new SendsResource(this);
-        Suppressions = new SuppressionsResource(this);
-        Templates = new TemplatesResource(this);
-        Topics = new TopicsResource(this);
-        Usage = new UsageResource(this);
         Webhooks = new WebhooksResource(this);
     }
 
-    /// <summary>Operations in the APIKeys resource.</summary>
-    public APIKeysResource APIKeys { get; }
     /// <summary>Operations in the Blocks resource.</summary>
     public BlocksResource Blocks { get; }
-    /// <summary>Operations in the CRM resource.</summary>
-    public CRMResource CRM { get; }
-    /// <summary>Operations in the Campaigns resource.</summary>
-    public CampaignsResource Campaigns { get; }
-    /// <summary>Operations in the Comments resource.</summary>
-    public CommentsResource Comments { get; }
-    /// <summary>Operations in the Configuration resource.</summary>
-    public ConfigurationResource Configuration { get; }
-    /// <summary>Operations in the Contacts resource.</summary>
-    public ContactsResource Contacts { get; }
-    /// <summary>Operations in the Events resource.</summary>
-    public EventsResource Events { get; }
-    /// <summary>Operations in the Inbound resource.</summary>
-    public InboundResource Inbound { get; }
-    /// <summary>Operations in the Inboxes resource.</summary>
-    public InboxesResource Inboxes { get; }
+    /// <summary>Operations in the Crm resource.</summary>
+    public CrmResource Crm { get; }
+    /// <summary>Operations in the Email resource.</summary>
+    public EmailResource Email { get; }
     /// <summary>Operations in the Pages resource.</summary>
     public PagesResource Pages { get; }
     /// <summary>Operations in the Schedule resource.</summary>
     public ScheduleResource Schedule { get; }
-    /// <summary>Operations in the Sends resource.</summary>
-    public SendsResource Sends { get; }
-    /// <summary>Operations in the Suppressions resource.</summary>
-    public SuppressionsResource Suppressions { get; }
-    /// <summary>Operations in the Templates resource.</summary>
-    public TemplatesResource Templates { get; }
-    /// <summary>Operations in the Topics resource.</summary>
-    public TopicsResource Topics { get; }
-    /// <summary>Operations in the Usage resource.</summary>
-    public UsageResource Usage { get; }
     /// <summary>Operations in the Webhooks resource.</summary>
     public WebhooksResource Webhooks { get; }
 

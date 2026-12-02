@@ -22,7 +22,7 @@ try {
   for (const framework of ['react', 'vue', '@tanstack/react-query', '@tanstack/vue-query']) {
     assert.equal(existsSync(path.join(stage, 'node_modules', framework)), false, `${framework} must stay optional`);
   }
-  run(process.execPath, ['--input-type=module', '-e', "import { Relevate } from '@relevate/sdk'; const sdk = new Relevate({baseUrl:'https://example.com'}); if (!sdk.crm || !sdk.sends || !sdk.contacts) throw Error('Missing SDK resources');"], stage);
+  run(process.execPath, ['--input-type=module', '-e', "import { Relevate } from '@relevate/sdk'; const sdk = new Relevate({baseUrl:'https://example.com'}); if (!sdk.crm?.objects || !sdk.email?.sends || !sdk.email?.contacts) throw Error('Missing SDK resources');"], stage);
   console.log(`Packed ${packed.name}@${packed.version}: fresh npm install and core import passed without framework dependencies.`);
 } finally {
   rmSync(stage, { recursive: true, force: true });

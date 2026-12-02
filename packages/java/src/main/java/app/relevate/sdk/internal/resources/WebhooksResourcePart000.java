@@ -45,27 +45,27 @@ public class WebhooksResourcePart000 {
         return client.updateWebhook(input);
     }
 
-    public WebhookDeliveryListResponse listWebhookDeliveries(Client.ListWebhookDeliveriesRequest input) {
+    public WebhookDeliveryListResponse listDeliveries(Client.ListWebhookDeliveriesRequest input) {
   
         return client.listWebhookDeliveries(input);
     }
 
-    public WebhookDeliveryResponse replayWebhookDelivery(Client.ReplayWebhookDeliveryRequest input) {
+    public WebhookDeliveryResponse replayDelivery(Client.ReplayWebhookDeliveryRequest input) {
   
         return client.replayWebhookDelivery(input);
     }
 
-    public WebhookReplayResponse replayFailedWebhookDeliveries(Client.ReplayFailedWebhookDeliveriesRequest input) {
+    public WebhookReplayResponse replayFailedDeliveries(Client.ReplayFailedWebhookDeliveriesRequest input) {
   
         return client.replayFailedWebhookDeliveries(input);
     }
 
-    public WebhookSecretResponse rotateWebhookSecret(Client.RotateWebhookSecretRequest input) {
+    public WebhookSecretResponse rotateSecret(Client.RotateWebhookSecretRequest input) {
   
         return client.rotateWebhookSecret(input);
     }
 
-    public WebhookTestResponse sendWebhookTest(Client.SendWebhookTestRequest input) {
+    public WebhookTestResponse sendTest(Client.SendWebhookTestRequest input) {
   
         return client.sendWebhookTest(input);
     }

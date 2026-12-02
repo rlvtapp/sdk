@@ -7,13 +7,13 @@ namespace Poolster.RelevateSdk;
 
 // Resource facades delegate to PoolsterClient so configuration stays centralized.
 
-/// <summary>Typed operations for the CRM resource.</summary>
-public sealed partial class CRMResource
+/// <summary>Typed operations for the Crm resource.</summary>
+public sealed partial class CrmResource
 {
   
     private readonly PoolsterClient _client;
 
-    internal CRMResource(PoolsterClient client) => _client = client;
+    internal CrmResource(PoolsterClient client) => _client = client;
 
     /// <summary>Invokes GET /crm/lists.</summary>
     public Task<CrmListsPage> ListCrmListsAsync(long? limit = default, string? after = default, string? objectId = default, CancellationToken cancellationToken = default) => _client.ListCrmListsAsync(limit, after, objectId, cancellationToken);

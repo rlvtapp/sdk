@@ -16,12 +16,12 @@ use Relevate\Sdk\Models\ScheduleAvailabilityUpdate;
 /** Bounded resource facade slice; composed into ScheduleResource. */
 trait ScheduleResourceOperations001
 {
-    public function replaceScheduleAvailability(string $id, ScheduleAvailabilityUpdate $body): ScheduleAvailabilityItem
+    public function replaceAvailability(string $id, ScheduleAvailabilityUpdate $body): ScheduleAvailabilityItem
     {
         return $this->client->replaceScheduleAvailability($id, $body);
     }
 
-    public function diagnoseScheduleSlot(ScheduleAvailabilityDiagnosticInput $body): ScheduleAvailabilityDiagnosticResponse
+    public function diagnoseSlot(ScheduleAvailabilityDiagnosticInput $body): ScheduleAvailabilityDiagnosticResponse
     {
         return $this->client->diagnoseScheduleSlot($body);
     }

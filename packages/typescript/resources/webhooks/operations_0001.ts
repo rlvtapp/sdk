@@ -16,11 +16,11 @@ export class WebhooksClientOperations0001 {
   readonly delete: typeof deleteWebhook
   readonly get: typeof getWebhook
   readonly update: typeof updateWebhook
-  readonly listWebhookDeliveries: typeof listWebhookDeliveries
-  readonly replayWebhookDelivery: typeof replayWebhookDelivery
-  readonly replayFailedWebhookDeliveries: typeof replayFailedWebhookDeliveries
-  readonly rotateWebhookSecret: typeof rotateWebhookSecret
-  readonly sendWebhookTest: typeof sendWebhookTest
+  readonly listDeliveries: typeof listWebhookDeliveries
+  readonly replayDelivery: typeof replayWebhookDelivery
+  readonly replayFailedDeliveries: typeof replayFailedWebhookDeliveries
+  readonly rotateSecret: typeof rotateWebhookSecret
+  readonly sendTest: typeof sendWebhookTest
 
   constructor(client: ClientInstance) {
     this.list = ((options: Parameters<typeof listWebhooks>[0]) => listWebhooks({ ...options, client })) as typeof listWebhooks
@@ -28,10 +28,10 @@ export class WebhooksClientOperations0001 {
     this.delete = ((options: Parameters<typeof deleteWebhook>[0]) => deleteWebhook({ ...options, client })) as typeof deleteWebhook
     this.get = ((options: Parameters<typeof getWebhook>[0]) => getWebhook({ ...options, client })) as typeof getWebhook
     this.update = ((options: Parameters<typeof updateWebhook>[0]) => updateWebhook({ ...options, client })) as typeof updateWebhook
-    this.listWebhookDeliveries = ((options: Parameters<typeof listWebhookDeliveries>[0]) => listWebhookDeliveries({ ...options, client })) as typeof listWebhookDeliveries
-    this.replayWebhookDelivery = ((options: Parameters<typeof replayWebhookDelivery>[0]) => replayWebhookDelivery({ ...options, client })) as typeof replayWebhookDelivery
-    this.replayFailedWebhookDeliveries = ((options: Parameters<typeof replayFailedWebhookDeliveries>[0]) => replayFailedWebhookDeliveries({ ...options, client })) as typeof replayFailedWebhookDeliveries
-    this.rotateWebhookSecret = ((options: Parameters<typeof rotateWebhookSecret>[0]) => rotateWebhookSecret({ ...options, client })) as typeof rotateWebhookSecret
-    this.sendWebhookTest = ((options: Parameters<typeof sendWebhookTest>[0]) => sendWebhookTest({ ...options, client })) as typeof sendWebhookTest
+    this.listDeliveries = ((options: Parameters<typeof listWebhookDeliveries>[0]) => listWebhookDeliveries({ ...options, client })) as typeof listWebhookDeliveries
+    this.replayDelivery = ((options: Parameters<typeof replayWebhookDelivery>[0]) => replayWebhookDelivery({ ...options, client })) as typeof replayWebhookDelivery
+    this.replayFailedDeliveries = ((options: Parameters<typeof replayFailedWebhookDeliveries>[0]) => replayFailedWebhookDeliveries({ ...options, client })) as typeof replayFailedWebhookDeliveries
+    this.rotateSecret = ((options: Parameters<typeof rotateWebhookSecret>[0]) => rotateWebhookSecret({ ...options, client })) as typeof rotateWebhookSecret
+    this.sendTest = ((options: Parameters<typeof sendWebhookTest>[0]) => sendWebhookTest({ ...options, client })) as typeof sendWebhookTest
   }
 }

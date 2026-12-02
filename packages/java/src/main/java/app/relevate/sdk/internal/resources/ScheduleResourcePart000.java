@@ -20,137 +20,137 @@ public class ScheduleResourcePart000 {
 
     protected ScheduleResourcePart000(Client client) { this.client = client; }
 
-    public ScheduleHostBookingList listScheduleBookings(Client.ListScheduleBookingsRequest input) {
+    public ScheduleHostBookingList listBookings(Client.ListScheduleBookingsRequest input) {
   
         return client.listScheduleBookings(input);
     }
 
-    public ScheduleHostBookingDetail getScheduleBooking(Client.GetScheduleBookingRequest input) {
+    public ScheduleHostBookingDetail getBooking(Client.GetScheduleBookingRequest input) {
   
         return client.getScheduleBooking(input);
     }
 
-    public ScheduleHostAttendanceResult markScheduleBookingAttendance(Client.MarkScheduleBookingAttendanceRequest input) {
+    public ScheduleHostAttendanceResult markBookingAttendance(Client.MarkScheduleBookingAttendanceRequest input) {
   
         return client.markScheduleBookingAttendance(input);
     }
 
-    public ScheduleHostCancelResult cancelScheduleBooking(Client.CancelScheduleBookingRequest input) {
+    public ScheduleHostCancelResult cancelBooking(Client.CancelScheduleBookingRequest input) {
   
         return client.cancelScheduleBooking(input);
     }
 
-    public ScheduleHostManagementLink createScheduleBookingManagementLink(Client.CreateScheduleBookingManagementLinkRequest input) {
+    public ScheduleHostManagementLink createBookingManagementLink(Client.CreateScheduleBookingManagementLinkRequest input) {
   
         return client.createScheduleBookingManagementLink(input);
     }
 
-    public ScheduleEventTypeList listScheduleEventTypes(Client.ListScheduleEventTypesRequest input) {
+    public ScheduleEventTypeList listEventTypes(Client.ListScheduleEventTypesRequest input) {
   
         return client.listScheduleEventTypes(input);
     }
 
-    public ScheduleEventTypeItem createScheduleEventType(Client.CreateScheduleEventTypeRequest input) {
+    public ScheduleEventTypeItem createEventType(Client.CreateScheduleEventTypeRequest input) {
   
         return client.createScheduleEventType(input);
     }
 
-    public ScheduleEventTypeItem getScheduleEventType(Client.GetScheduleEventTypeRequest input) {
+    public ScheduleEventTypeItem getEventType(Client.GetScheduleEventTypeRequest input) {
   
         return client.getScheduleEventType(input);
     }
 
-    public ScheduleEventTypeItem replaceScheduleEventType(Client.ReplaceScheduleEventTypeRequest input) {
+    public ScheduleEventTypeItem replaceEventType(Client.ReplaceScheduleEventTypeRequest input) {
   
         return client.replaceScheduleEventType(input);
     }
 
-    public SchedulePrivateLinkList listSchedulePrivateLinks(Client.ListSchedulePrivateLinksRequest input) {
+    public SchedulePrivateLinkList listPrivateLinks(Client.ListSchedulePrivateLinksRequest input) {
   
         return client.listSchedulePrivateLinks(input);
     }
 
-    public SchedulePrivateLinkIssued issueSchedulePrivateLink(Client.IssueSchedulePrivateLinkRequest input) {
+    public SchedulePrivateLinkIssued issuePrivateLink(Client.IssueSchedulePrivateLinkRequest input) {
   
         return client.issueSchedulePrivateLink(input);
     }
 
-    public SchedulePrivateLinkRevoked revokeSchedulePrivateLink(Client.RevokeSchedulePrivateLinkRequest input) {
+    public SchedulePrivateLinkRevoked revokePrivateLink(Client.RevokeSchedulePrivateLinkRequest input) {
   
         return client.revokeSchedulePrivateLink(input);
     }
 
-    public ScheduleConfigurationResponse getScheduleHost(Client.GetScheduleHostRequest input) {
+    public ScheduleConfigurationResponse getHost(Client.GetScheduleHostRequest input) {
   
         return client.getScheduleHost(input);
     }
 
-    public ScheduleHostCapacityPolicyRead getScheduleHostBookingLimits(Client.GetScheduleHostBookingLimitsRequest input) {
+    public ScheduleHostCapacityPolicyRead getHostBookingLimits(Client.GetScheduleHostBookingLimitsRequest input) {
   
         return client.getScheduleHostBookingLimits(input);
     }
 
-    public ScheduleHostCapacityPolicyResponse updateScheduleHostBookingLimits(Client.UpdateScheduleHostBookingLimitsRequest input) {
+    public ScheduleHostCapacityPolicyResponse updateHostBookingLimits(Client.UpdateScheduleHostBookingLimitsRequest input) {
   
         return client.updateScheduleHostBookingLimits(input);
     }
 
-    public ScheduleInsightReport getScheduleHostInsights(Client.GetScheduleHostInsightsRequest input) {
+    public ScheduleInsightReport getHostInsights(Client.GetScheduleHostInsightsRequest input) {
   
         return client.getScheduleHostInsights(input);
     }
 
-    public byte[] exportScheduleHostInsightsCsv(Client.ExportScheduleHostInsightsCsvRequest input) {
+    public byte[] exportHostInsightsCsv(Client.ExportScheduleHostInsightsCsvRequest input) {
   
         return client.exportScheduleHostInsightsCsv(input);
     }
 
-    public ScheduleNotificationHistoryResponse listScheduleNotificationHistory(Client.ListScheduleNotificationHistoryRequest input) {
+    public ScheduleNotificationHistoryResponse listNotificationHistory(Client.ListScheduleNotificationHistoryRequest input) {
   
         return client.listScheduleNotificationHistory(input);
     }
 
-    public ScheduleNotificationSenderListResponse listScheduleNotificationSenders() {
+    public ScheduleNotificationSenderListResponse listNotificationSenders() {
   
         return client.listScheduleNotificationSenders();
     }
 
-    public ScheduleNotificationSettingsResponse getScheduleNotificationSettings() {
+    public ScheduleNotificationSettingsResponse getNotificationSettings() {
   
         return client.getScheduleNotificationSettings();
     }
 
-    public ScheduleNotificationSettingsResponse saveScheduleNotificationSettings(Client.SaveScheduleNotificationSettingsRequest input) {
+    public ScheduleNotificationSettingsResponse saveNotificationSettings(Client.SaveScheduleNotificationSettingsRequest input) {
   
         return client.saveScheduleNotificationSettings(input);
     }
 
-    public ScheduleAvailabilityList listScheduleSchedules(Client.ListScheduleSchedulesRequest input) {
+    public ScheduleAvailabilityList listSchedules(Client.ListScheduleSchedulesRequest input) {
   
         return client.listScheduleSchedules(input);
     }
 
-    public ScheduleAvailabilityItem createScheduleAvailability(Client.CreateScheduleAvailabilityRequest input) {
+    public ScheduleAvailabilityItem createAvailability(Client.CreateScheduleAvailabilityRequest input) {
   
         return client.createScheduleAvailability(input);
     }
 
-    public ScheduleDeleteResult deleteScheduleAvailability(Client.DeleteScheduleAvailabilityRequest input) {
+    public ScheduleDeleteResult deleteAvailability(Client.DeleteScheduleAvailabilityRequest input) {
   
         return client.deleteScheduleAvailability(input);
     }
 
-    public ScheduleAvailabilityItem getScheduleAvailability(Client.GetScheduleAvailabilityRequest input) {
+    public ScheduleAvailabilityItem getAvailability(Client.GetScheduleAvailabilityRequest input) {
   
         return client.getScheduleAvailability(input);
     }
 
-    public ScheduleAvailabilityItem replaceScheduleAvailability(Client.ReplaceScheduleAvailabilityRequest input) {
+    public ScheduleAvailabilityItem replaceAvailability(Client.ReplaceScheduleAvailabilityRequest input) {
   
         return client.replaceScheduleAvailability(input);
     }
 
-    public ScheduleAvailabilityDiagnosticResponse diagnoseScheduleSlot(Client.DiagnoseScheduleSlotRequest input) {
+    public ScheduleAvailabilityDiagnosticResponse diagnoseSlot(Client.DiagnoseScheduleSlotRequest input) {
   
         return client.diagnoseScheduleSlot(input);
     }

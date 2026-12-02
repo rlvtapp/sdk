@@ -41,127 +41,127 @@ use Relevate\Sdk\Models\SchedulePrivateLinkRevoked;
 /** Bounded resource facade slice; composed into ScheduleResource. */
 trait ScheduleResourceOperations000
 {
-    public function listScheduleBookings(?string $hostId = null, ?string $period = null, ?string $state = null, ?int $limit = null, ?string $after = null): ScheduleHostBookingList
+    public function listBookings(?string $hostId = null, ?string $period = null, ?string $state = null, ?int $limit = null, ?string $after = null): ScheduleHostBookingList
     {
         return $this->client->listScheduleBookings($hostId, $period, $state, $limit, $after);
     }
 
-    public function getScheduleBooking(string $id): ScheduleHostBookingDetail
+    public function getBooking(string $id): ScheduleHostBookingDetail
     {
         return $this->client->getScheduleBooking($id);
     }
 
-    public function markScheduleBookingAttendance(string $id, ScheduleHostAttendanceInput $body): ScheduleHostAttendanceResult
+    public function markBookingAttendance(string $id, ScheduleHostAttendanceInput $body): ScheduleHostAttendanceResult
     {
         return $this->client->markScheduleBookingAttendance($id, $body);
     }
 
-    public function cancelScheduleBooking(string $id, ScheduleHostCancelInput $body): ScheduleHostCancelResult
+    public function cancelBooking(string $id, ScheduleHostCancelInput $body): ScheduleHostCancelResult
     {
         return $this->client->cancelScheduleBooking($id, $body);
     }
 
-    public function createScheduleBookingManagementLink(string $id): ScheduleHostManagementLink
+    public function createBookingManagementLink(string $id): ScheduleHostManagementLink
     {
         return $this->client->createScheduleBookingManagementLink($id);
     }
 
-    public function listScheduleEventTypes(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleEventTypeList
+    public function listEventTypes(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleEventTypeList
     {
         return $this->client->listScheduleEventTypes($hostId, $limit, $after);
     }
 
-    public function createScheduleEventType(ScheduleEventTypeCreate $body): ScheduleEventTypeItem
+    public function createEventType(ScheduleEventTypeCreate $body): ScheduleEventTypeItem
     {
         return $this->client->createScheduleEventType($body);
     }
 
-    public function getScheduleEventType(string $id): ScheduleEventTypeItem
+    public function getEventType(string $id): ScheduleEventTypeItem
     {
         return $this->client->getScheduleEventType($id);
     }
 
-    public function replaceScheduleEventType(string $id, ScheduleEventTypeUpdate $body): ScheduleEventTypeItem
+    public function replaceEventType(string $id, ScheduleEventTypeUpdate $body): ScheduleEventTypeItem
     {
         return $this->client->replaceScheduleEventType($id, $body);
     }
 
-    public function listSchedulePrivateLinks(string $id): SchedulePrivateLinkList
+    public function listPrivateLinks(string $id): SchedulePrivateLinkList
     {
         return $this->client->listSchedulePrivateLinks($id);
     }
 
-    public function issueSchedulePrivateLink(string $id, SchedulePrivateLinkIssue $body): SchedulePrivateLinkIssued
+    public function issuePrivateLink(string $id, SchedulePrivateLinkIssue $body): SchedulePrivateLinkIssued
     {
         return $this->client->issueSchedulePrivateLink($id, $body);
     }
 
-    public function revokeSchedulePrivateLink(string $id, string $linkId): SchedulePrivateLinkRevoked
+    public function revokePrivateLink(string $id, string $linkId): SchedulePrivateLinkRevoked
     {
         return $this->client->revokeSchedulePrivateLink($id, $linkId);
     }
 
-    public function getScheduleHost(string $actor): ScheduleConfigurationResponse
+    public function getHost(string $actor): ScheduleConfigurationResponse
     {
         return $this->client->getScheduleHost($actor);
     }
 
-    public function getScheduleHostBookingLimits(string $actor): ScheduleHostCapacityPolicyRead
+    public function getHostBookingLimits(string $actor): ScheduleHostCapacityPolicyRead
     {
         return $this->client->getScheduleHostBookingLimits($actor);
     }
 
-    public function updateScheduleHostBookingLimits(string $actor, ScheduleHostCapacityPolicyInput $body): ScheduleHostCapacityPolicyResponse
+    public function updateHostBookingLimits(string $actor, ScheduleHostCapacityPolicyInput $body): ScheduleHostCapacityPolicyResponse
     {
         return $this->client->updateScheduleHostBookingLimits($actor, $body);
     }
 
-    public function getScheduleHostInsights(string $actor, string $from, string $to): ScheduleInsightReport
+    public function getHostInsights(string $actor, string $from, string $to): ScheduleInsightReport
     {
         return $this->client->getScheduleHostInsights($actor, $from, $to);
     }
 
-    public function exportScheduleHostInsightsCsv(string $actor, string $from, string $to): string
+    public function exportHostInsightsCsv(string $actor, string $from, string $to): string
     {
         return $this->client->exportScheduleHostInsightsCsv($actor, $from, $to);
     }
 
-    public function listScheduleNotificationHistory(string $bookingId): ScheduleNotificationHistoryResponse
+    public function listNotificationHistory(string $bookingId): ScheduleNotificationHistoryResponse
     {
         return $this->client->listScheduleNotificationHistory($bookingId);
     }
 
-    public function listScheduleNotificationSenders(): ScheduleNotificationSenderListResponse
+    public function listNotificationSenders(): ScheduleNotificationSenderListResponse
     {
         return $this->client->listScheduleNotificationSenders();
     }
 
-    public function getScheduleNotificationSettings(): ScheduleNotificationSettingsResponse
+    public function getNotificationSettings(): ScheduleNotificationSettingsResponse
     {
         return $this->client->getScheduleNotificationSettings();
     }
 
-    public function saveScheduleNotificationSettings(ScheduleNotificationSettingsInput $body): ScheduleNotificationSettingsResponse
+    public function saveNotificationSettings(ScheduleNotificationSettingsInput $body): ScheduleNotificationSettingsResponse
     {
         return $this->client->saveScheduleNotificationSettings($body);
     }
 
-    public function listScheduleSchedules(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleAvailabilityList
+    public function listSchedules(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleAvailabilityList
     {
         return $this->client->listScheduleSchedules($hostId, $limit, $after);
     }
 
-    public function createScheduleAvailability(ScheduleAvailabilityCreate $body): ScheduleAvailabilityItem
+    public function createAvailability(ScheduleAvailabilityCreate $body): ScheduleAvailabilityItem
     {
         return $this->client->createScheduleAvailability($body);
     }
 
-    public function deleteScheduleAvailability(string $id, ScheduleAvailabilityDelete $body): ScheduleDeleteResult
+    public function deleteAvailability(string $id, ScheduleAvailabilityDelete $body): ScheduleDeleteResult
     {
         return $this->client->deleteScheduleAvailability($id, $body);
     }
 
-    public function getScheduleAvailability(string $id): ScheduleAvailabilityItem
+    public function getAvailability(string $id): ScheduleAvailabilityItem
     {
         return $this->client->getScheduleAvailability($id);
     }

@@ -19,16 +19,16 @@ server.listen({ onUnhandledRequest: 'error' });
 server.use(http.get('*/crm/objects', () => HttpResponse.json({ data: [{ id: 'object-test', name: 'Test', slug: 'test' }] })));
 try {
   const sdk = new Relevate({ baseUrl: 'http://mock.example', apiKey: 'test', retry: false });
-  const objects = await sdk.crm.listCrmObjects({});
+  const objects = await sdk.crm.objects.list({});
   assert.ok(Array.isArray(objects.data));
-  const sends = await sdk.sends.sendEmail({ body: { to: 'member@example.com', template: { id: 'order-shipped', variables: { order: { number: 'A-1', total: 42 } } } } });
+  const sends = await sdk.email.sends.send({ body: { to: 'member@example.com', template: { id: 'order-shipped', variables: { order: { number: 'A-1', total: 42 } } } } });
   assert.equal(typeof sends.id, 'string');
   const response = await fetch('http://mock.example/email/emails', { method: 'POST' });
   assert.equal(response.status, 202);
   server.use(http.get('*/crm/objects', () => HttpResponse.json({ code: 'rate_limited', message: 'Try later' }, { status: 429 })));
-  await assert.rejects(sdk.crm.listCrmObjects({}), error => error.status === 429);
+  await assert.rejects(sdk.crm.objects.list({}), error => error.status === 429);
   server.resetHandlers();
-  assert.deepEqual(await sdk.crm.listCrmObjects({}), {});
+  assert.deepEqual(await sdk.crm.objects.list({}), {});
 } finally {
   server.close();
 }
@@ -51,8 +51,8 @@ try {
   }
   assert.ok(ready, 'Native mock did not start');
   const sdk = new Relevate({ baseUrl: origin, apiKey: 'test', retry: false });
-  assert.ok(Array.isArray((await sdk.crm.listCrmObjects({})).data));
-  assert.equal(typeof (await sdk.sends.sendEmail({ body: { to: 'member@example.com', template: { id: 'order-shipped', variables: { order: { number: 'A-1', total: 42 } } } } })).id, 'string');
+  assert.ok(Array.isArray((await sdk.crm.objects.list({})).data));
+  assert.equal(typeof (await sdk.email.sends.send({ body: { to: 'member@example.com', template: { id: 'order-shipped', variables: { order: { number: 'A-1', total: 42 } } } } })).id, 'string');
   const log = await (await fetch(origin + '/_poolster/requests')).json();
   assert.match(JSON.stringify(log), /listCrmObjects/);
 } finally {

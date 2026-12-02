@@ -9,7 +9,8 @@
     "path": "./packages"
   },
   "defaults": {
-    "client_style": "namespaced"
+    "client_style": "namespaced",
+    "grouping": "nested"
   },
   "packages": [
     {

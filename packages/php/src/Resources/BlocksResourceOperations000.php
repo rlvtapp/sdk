@@ -31,12 +31,12 @@ trait BlocksResourceOperations000
         return $this->client->updateBlock($blockId, $body);
     }
 
-    public function listBlockChildren(string $blockId, ?int $limit = null, ?string $after = null): array
+    public function listChildren(string $blockId, ?int $limit = null, ?string $after = null): array
     {
         return $this->client->listBlockChildren($blockId, $limit, $after);
     }
 
-    public function appendBlockChildren(string $blockId, PagesBlockChildrenAppend $body, ?string $idempotencyKey = null): array
+    public function appendChildren(string $blockId, PagesBlockChildrenAppend $body, ?string $idempotencyKey = null): array
     {
         return $this->client->appendBlockChildren($blockId, $body, $idempotencyKey);
     }

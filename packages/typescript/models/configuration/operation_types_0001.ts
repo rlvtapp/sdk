@@ -1,8 +1,0 @@
-export type * from './CheckEmailAuth.js'
-export type * from './ListEmailDomains.js'
-export type * from './CreateEmailDomain.js'
-export type * from './DeleteEmailDomain.js'
-export type * from './GetEmailDomain.js'
-export type * from './VerifyEmailDomain.js'
-export type * from './ListEmailSenderIdentities.js'
-export type * from './GetEmailSenderIdentity.js'

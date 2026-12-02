@@ -16226,7 +16226,7 @@
         ],
         "summary": "List CRM lists",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "post": {
@@ -16345,7 +16345,7 @@
         ],
         "summary": "Create a CRM list",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -16465,7 +16465,7 @@
         ],
         "summary": "Delete a list and its entries",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "get": {
@@ -16583,7 +16583,7 @@
         ],
         "summary": "Get a CRM list and its attributes",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "patch": {
@@ -16711,7 +16711,7 @@
         ],
         "summary": "Update list name or description",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -16830,7 +16830,7 @@
         ],
         "summary": "listCrmListAttributes",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "post": {
@@ -16957,7 +16957,7 @@
         ],
         "summary": "createCrmListAttribute",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -17084,7 +17084,7 @@
         ],
         "summary": "deleteCrmListAttribute",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "patch": {
@@ -17219,7 +17219,7 @@
         ],
         "summary": "updateCrmListAttribute",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -17357,7 +17357,7 @@
         ],
         "summary": "List entries with computed values",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "post": {
@@ -17485,7 +17485,7 @@
         ],
         "summary": "Add an active record to a list",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -17613,7 +17613,7 @@
         ],
         "summary": "Remove a list entry",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "get": {
@@ -17739,7 +17739,7 @@
         ],
         "summary": "Get a list entry",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       },
       "patch": {
@@ -17875,7 +17875,7 @@
         ],
         "summary": "Update an active record's list values",
         "tags": [
-          "CRM"
+          "Lists"
         ]
       }
     },
@@ -18006,7 +18006,7 @@
         ],
         "summary": "Soft delete a note",
         "tags": [
-          "CRM"
+          "Notes"
         ]
       },
       "get": {
@@ -18135,7 +18135,7 @@
         ],
         "summary": "Get a note and resolved mention records",
         "tags": [
-          "CRM"
+          "Notes"
         ]
       },
       "patch": {
@@ -18274,7 +18274,7 @@
         ],
         "summary": "Patch note content or title",
         "tags": [
-          "CRM"
+          "Notes"
         ]
       }
     },
@@ -18424,7 +18424,7 @@
         ],
         "summary": "List enabled CRM objects",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "post": {
@@ -18542,7 +18542,7 @@
         ],
         "summary": "createCrmObject",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -18671,7 +18671,7 @@
         ],
         "summary": "deleteCrmObject",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "get": {
@@ -18803,7 +18803,7 @@
         ],
         "summary": "Get an object definition, including disabled objects",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "patch": {
@@ -18930,7 +18930,7 @@
         ],
         "summary": "updateCrmObject",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -19049,7 +19049,7 @@
         ],
         "summary": "listCrmObjectAttributes",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "post": {
@@ -19176,7 +19176,7 @@
         ],
         "summary": "createCrmObjectAttribute",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -19303,7 +19303,7 @@
         ],
         "summary": "deleteCrmObjectAttribute",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "patch": {
@@ -19438,7 +19438,7 @@
         ],
         "summary": "updateCrmObjectAttribute",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -19557,7 +19557,7 @@
         ],
         "summary": "previewCrmObjectDeletion",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -19701,7 +19701,7 @@
         ],
         "summary": "Inspect bounded workspace-scoped record quality without modifying data",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -19877,7 +19877,7 @@
         ],
         "summary": "List records in an enabled object",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       },
       "post": {
@@ -20004,7 +20004,7 @@
         ],
         "summary": "Create a record",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -20143,7 +20143,7 @@
         ],
         "summary": "Create or update a record by its unique external ID",
         "tags": [
-          "CRM"
+          "Objects"
         ]
       }
     },
@@ -20262,7 +20262,7 @@
         ],
         "summary": "Archive a record and preserve its external identity",
         "tags": [
-          "CRM"
+          "Records"
         ]
       },
       "get": {
@@ -20379,7 +20379,7 @@
         ],
         "summary": "Get a record, including archived records",
         "tags": [
-          "CRM"
+          "Records"
         ]
       },
       "patch": {
@@ -20506,7 +20506,7 @@
         ],
         "summary": "Patch a record using typed attribute keys",
         "tags": [
-          "CRM"
+          "Records"
         ]
       }
     },
@@ -20662,7 +20662,7 @@
         ],
         "summary": "Read the persistent activity timeline",
         "tags": [
-          "CRM"
+          "Records"
         ]
       }
     },
@@ -20818,7 +20818,7 @@
         ],
         "summary": "List active notes",
         "tags": [
-          "CRM"
+          "Records"
         ]
       },
       "post": {
@@ -20957,7 +20957,7 @@
         ],
         "summary": "Create a plain or rich document note",
         "tags": [
-          "CRM"
+          "Records"
         ]
       }
     },
@@ -21113,7 +21113,7 @@
         ],
         "summary": "List record tasks",
         "tags": [
-          "CRM"
+          "Records"
         ]
       },
       "post": {
@@ -21252,7 +21252,7 @@
         ],
         "summary": "Create a scheduled task",
         "tags": [
-          "CRM"
+          "Records"
         ]
       }
     },
@@ -21383,7 +21383,7 @@
         ],
         "summary": "Delete a task and retain activity history",
         "tags": [
-          "CRM"
+          "Tasks"
         ]
       },
       "get": {
@@ -21512,7 +21512,7 @@
         ],
         "summary": "Get a task",
         "tags": [
-          "CRM"
+          "Tasks"
         ]
       },
       "patch": {
@@ -21651,7 +21651,7 @@
         ],
         "summary": "Patch, complete, reopen, assign or reschedule a task",
         "tags": [
-          "CRM"
+          "Tasks"
         ]
       }
     },
@@ -30157,7 +30157,7 @@
         ],
         "summary": "List bookings, every host's or one host's",
         "tags": [
-          "Schedule"
+          "Bookings"
         ]
       }
     },
@@ -30287,7 +30287,7 @@
         ],
         "summary": "Read a booking",
         "tags": [
-          "Schedule"
+          "Bookings"
         ]
       }
     },
@@ -30427,7 +30427,7 @@
         ],
         "summary": "Record a booking's attendance",
         "tags": [
-          "Schedule"
+          "Bookings"
         ]
       }
     },
@@ -30567,7 +30567,7 @@
         ],
         "summary": "Cancel a booking as its host",
         "tags": [
-          "Schedule"
+          "Bookings"
         ]
       }
     },
@@ -30697,7 +30697,7 @@
         ],
         "summary": "Issue or retrieve a booking management link",
         "tags": [
-          "Schedule"
+          "Bookings"
         ]
       }
     },
@@ -30848,7 +30848,7 @@
         ],
         "summary": "List event types, every host's or one host's",
         "tags": [
-          "Schedule"
+          "Event types"
         ]
       },
       "post": {
@@ -30977,7 +30977,7 @@
         ],
         "summary": "Create an event type for host_id",
         "tags": [
-          "Schedule"
+          "Event types"
         ]
       }
     },
@@ -31107,7 +31107,7 @@
         ],
         "summary": "Read one event type",
         "tags": [
-          "Schedule"
+          "Event types"
         ]
       },
       "put": {
@@ -31245,7 +31245,7 @@
         ],
         "summary": "Replace or archive an event type using its current revision",
         "tags": [
-          "Schedule"
+          "Event types"
         ]
       }
     },
@@ -31376,7 +31376,7 @@
         ],
         "summary": "List private invitation metadata",
         "tags": [
-          "Schedule"
+          "Event types"
         ],
         "x-required-schedule-action": "booking_read"
       },
@@ -31516,7 +31516,7 @@
         ],
         "summary": "Issue a private invitation",
         "tags": [
-          "Schedule"
+          "Event types"
         ],
         "x-required-schedule-action": "booking_write"
       }
@@ -31656,7 +31656,7 @@
         ],
         "summary": "Revoke a private invitation",
         "tags": [
-          "Schedule"
+          "Event types"
         ],
         "x-required-schedule-action": "booking_write"
       }
@@ -31788,7 +31788,7 @@
         ],
         "summary": "Read a host's Schedule configuration",
         "tags": [
-          "Schedule"
+          "Hosts"
         ]
       }
     },
@@ -31919,7 +31919,7 @@
         ],
         "summary": "Read host-wide booking limits",
         "tags": [
-          "Schedule"
+          "Hosts"
         ]
       },
       "put": {
@@ -32058,7 +32058,7 @@
         ],
         "summary": "Save host-wide booking limits using the current revision",
         "tags": [
-          "Schedule"
+          "Hosts"
         ]
       }
     },
@@ -32128,7 +32128,7 @@
         ],
         "summary": "Read a host's aggregate Schedule report",
         "tags": [
-          "Schedule"
+          "Hosts"
         ]
       }
     },
@@ -32198,7 +32198,7 @@
         ],
         "summary": "Export the same host aggregate report as CSV",
         "tags": [
-          "Schedule"
+          "Hosts"
         ]
       }
     },
@@ -32250,7 +32250,7 @@
         ],
         "summary": "Read a booking's operational email timeline",
         "tags": [
-          "Schedule"
+          "Notification history"
         ]
       }
     },
@@ -32350,7 +32350,7 @@
         ],
         "summary": "List eligible Email senders for Schedule",
         "tags": [
-          "Schedule"
+          "Notification senders"
         ]
       }
     },
@@ -32450,7 +32450,7 @@
         ],
         "summary": "Read operational notification settings",
         "tags": [
-          "Schedule"
+          "Notification settings"
         ]
       },
       "put": {
@@ -32558,7 +32558,7 @@
         ],
         "summary": "Configure operational notifications",
         "tags": [
-          "Schedule"
+          "Notification settings"
         ]
       }
     },
@@ -32709,7 +32709,7 @@
         ],
         "summary": "List availability schedules, every host's or one host's",
         "tags": [
-          "Schedule"
+          "Schedules"
         ]
       },
       "post": {
@@ -32838,7 +32838,7 @@
         ],
         "summary": "Create working hours and date overrides for host_id",
         "tags": [
-          "Schedule"
+          "Schedules"
         ]
       }
     },
@@ -32978,7 +32978,7 @@
         ],
         "summary": "Delete an unreferenced nondefault schedule using its revision",
         "tags": [
-          "Schedule"
+          "Schedules"
         ]
       },
       "get": {
@@ -33106,7 +33106,7 @@
         ],
         "summary": "Read one availability schedule",
         "tags": [
-          "Schedule"
+          "Schedules"
         ]
       },
       "put": {
@@ -33244,7 +33244,7 @@
         ],
         "summary": "Replace a schedule using its current revision",
         "tags": [
-          "Schedule"
+          "Schedules"
         ]
       }
     },
@@ -33375,7 +33375,7 @@
         ],
         "summary": "Explain why an event type's UTC start may be unavailable",
         "tags": [
-          "Schedule"
+          "Slots"
         ]
       }
     },
@@ -34510,6 +34510,12 @@
       }
     }
   },
+  "servers": [
+    {
+      "description": "Relevate API",
+      "url": "https://api.relevate.app"
+    }
+  ],
   "tags": [
     {
       "description": "Create, inspect, cancel and query email sends.",

@@ -1,8 +1,0 @@
-export { listEmailContacts } from './listEmailContacts.js'
-export { createEmailContact } from './createEmailContact.js'
-export { queryEmailContacts } from './queryEmailContacts.js'
-export { deleteEmailContact } from './deleteEmailContact.js'
-export { getEmailContact } from './getEmailContact.js'
-export { updateEmailContact } from './updateEmailContact.js'
-export { listEmailSegments } from './listEmailSegments.js'
-export { getEmailSegment } from './getEmailSegment.js'

@@ -9,138 +9,138 @@ import (
 // ScheduleService groups Schedule operations.
 type ScheduleService struct { client *Client }
 
-// ListScheduleBookings invokes ListScheduleBookings through the Schedule namespace.
-func (service *ScheduleService) ListScheduleBookings(ctx context.Context, input *ListScheduleBookingsRequest) (*ScheduleHostBookingList, error) {
+// ListBookings invokes ListScheduleBookings through the Schedule namespace.
+func (service *ScheduleService) ListBookings(ctx context.Context, input *ListScheduleBookingsRequest) (*ScheduleHostBookingList, error) {
 	return service.client.ListScheduleBookings(ctx, input)
 }
 
-// GetScheduleBooking invokes GetScheduleBooking through the Schedule namespace.
-func (service *ScheduleService) GetScheduleBooking(ctx context.Context, input *GetScheduleBookingRequest) (*ScheduleHostBookingDetail, error) {
+// GetBooking invokes GetScheduleBooking through the Schedule namespace.
+func (service *ScheduleService) GetBooking(ctx context.Context, input *GetScheduleBookingRequest) (*ScheduleHostBookingDetail, error) {
 	return service.client.GetScheduleBooking(ctx, input)
 }
 
-// MarkScheduleBookingAttendance invokes MarkScheduleBookingAttendance through the Schedule namespace.
-func (service *ScheduleService) MarkScheduleBookingAttendance(ctx context.Context, input *MarkScheduleBookingAttendanceRequest) (*ScheduleHostAttendanceResult, error) {
+// MarkBookingAttendance invokes MarkScheduleBookingAttendance through the Schedule namespace.
+func (service *ScheduleService) MarkBookingAttendance(ctx context.Context, input *MarkScheduleBookingAttendanceRequest) (*ScheduleHostAttendanceResult, error) {
 	return service.client.MarkScheduleBookingAttendance(ctx, input)
 }
 
-// CancelScheduleBooking invokes CancelScheduleBooking through the Schedule namespace.
-func (service *ScheduleService) CancelScheduleBooking(ctx context.Context, input *CancelScheduleBookingRequest) (*ScheduleHostCancelResult, error) {
+// CancelBooking invokes CancelScheduleBooking through the Schedule namespace.
+func (service *ScheduleService) CancelBooking(ctx context.Context, input *CancelScheduleBookingRequest) (*ScheduleHostCancelResult, error) {
 	return service.client.CancelScheduleBooking(ctx, input)
 }
 
-// CreateScheduleBookingManagementLink invokes CreateScheduleBookingManagementLink through the Schedule namespace.
-func (service *ScheduleService) CreateScheduleBookingManagementLink(ctx context.Context, input *CreateScheduleBookingManagementLinkRequest) (*ScheduleHostManagementLink, error) {
+// CreateBookingManagementLink invokes CreateScheduleBookingManagementLink through the Schedule namespace.
+func (service *ScheduleService) CreateBookingManagementLink(ctx context.Context, input *CreateScheduleBookingManagementLinkRequest) (*ScheduleHostManagementLink, error) {
 	return service.client.CreateScheduleBookingManagementLink(ctx, input)
 }
 
-// ListScheduleEventTypes invokes ListScheduleEventTypes through the Schedule namespace.
-func (service *ScheduleService) ListScheduleEventTypes(ctx context.Context, input *ListScheduleEventTypesRequest) (*ScheduleEventTypeList, error) {
+// ListEventTypes invokes ListScheduleEventTypes through the Schedule namespace.
+func (service *ScheduleService) ListEventTypes(ctx context.Context, input *ListScheduleEventTypesRequest) (*ScheduleEventTypeList, error) {
 	return service.client.ListScheduleEventTypes(ctx, input)
 }
 
-// CreateScheduleEventType invokes CreateScheduleEventType through the Schedule namespace.
-func (service *ScheduleService) CreateScheduleEventType(ctx context.Context, input *CreateScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
+// CreateEventType invokes CreateScheduleEventType through the Schedule namespace.
+func (service *ScheduleService) CreateEventType(ctx context.Context, input *CreateScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
 	return service.client.CreateScheduleEventType(ctx, input)
 }
 
-// GetScheduleEventType invokes GetScheduleEventType through the Schedule namespace.
-func (service *ScheduleService) GetScheduleEventType(ctx context.Context, input *GetScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
+// GetEventType invokes GetScheduleEventType through the Schedule namespace.
+func (service *ScheduleService) GetEventType(ctx context.Context, input *GetScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
 	return service.client.GetScheduleEventType(ctx, input)
 }
 
-// ReplaceScheduleEventType invokes ReplaceScheduleEventType through the Schedule namespace.
-func (service *ScheduleService) ReplaceScheduleEventType(ctx context.Context, input *ReplaceScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
+// ReplaceEventType invokes ReplaceScheduleEventType through the Schedule namespace.
+func (service *ScheduleService) ReplaceEventType(ctx context.Context, input *ReplaceScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
 	return service.client.ReplaceScheduleEventType(ctx, input)
 }
 
-// ListSchedulePrivateLinks invokes ListSchedulePrivateLinks through the Schedule namespace.
-func (service *ScheduleService) ListSchedulePrivateLinks(ctx context.Context, input *ListSchedulePrivateLinksRequest) (*SchedulePrivateLinkList, error) {
+// ListPrivateLinks invokes ListSchedulePrivateLinks through the Schedule namespace.
+func (service *ScheduleService) ListPrivateLinks(ctx context.Context, input *ListSchedulePrivateLinksRequest) (*SchedulePrivateLinkList, error) {
 	return service.client.ListSchedulePrivateLinks(ctx, input)
 }
 
-// IssueSchedulePrivateLink invokes IssueSchedulePrivateLink through the Schedule namespace.
-func (service *ScheduleService) IssueSchedulePrivateLink(ctx context.Context, input *IssueSchedulePrivateLinkRequest) (*SchedulePrivateLinkIssued, error) {
+// IssuePrivateLink invokes IssueSchedulePrivateLink through the Schedule namespace.
+func (service *ScheduleService) IssuePrivateLink(ctx context.Context, input *IssueSchedulePrivateLinkRequest) (*SchedulePrivateLinkIssued, error) {
 	return service.client.IssueSchedulePrivateLink(ctx, input)
 }
 
-// RevokeSchedulePrivateLink invokes RevokeSchedulePrivateLink through the Schedule namespace.
-func (service *ScheduleService) RevokeSchedulePrivateLink(ctx context.Context, input *RevokeSchedulePrivateLinkRequest) (*SchedulePrivateLinkRevoked, error) {
+// RevokePrivateLink invokes RevokeSchedulePrivateLink through the Schedule namespace.
+func (service *ScheduleService) RevokePrivateLink(ctx context.Context, input *RevokeSchedulePrivateLinkRequest) (*SchedulePrivateLinkRevoked, error) {
 	return service.client.RevokeSchedulePrivateLink(ctx, input)
 }
 
-// GetScheduleHost invokes GetScheduleHost through the Schedule namespace.
-func (service *ScheduleService) GetScheduleHost(ctx context.Context, input *GetScheduleHostRequest) (*ScheduleConfigurationResponse, error) {
+// GetHost invokes GetScheduleHost through the Schedule namespace.
+func (service *ScheduleService) GetHost(ctx context.Context, input *GetScheduleHostRequest) (*ScheduleConfigurationResponse, error) {
 	return service.client.GetScheduleHost(ctx, input)
 }
 
-// GetScheduleHostBookingLimits invokes GetScheduleHostBookingLimits through the Schedule namespace.
-func (service *ScheduleService) GetScheduleHostBookingLimits(ctx context.Context, input *GetScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicyRead, error) {
+// GetHostBookingLimits invokes GetScheduleHostBookingLimits through the Schedule namespace.
+func (service *ScheduleService) GetHostBookingLimits(ctx context.Context, input *GetScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicyRead, error) {
 	return service.client.GetScheduleHostBookingLimits(ctx, input)
 }
 
-// UpdateScheduleHostBookingLimits invokes UpdateScheduleHostBookingLimits through the Schedule namespace.
-func (service *ScheduleService) UpdateScheduleHostBookingLimits(ctx context.Context, input *UpdateScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicyResponse, error) {
+// UpdateHostBookingLimits invokes UpdateScheduleHostBookingLimits through the Schedule namespace.
+func (service *ScheduleService) UpdateHostBookingLimits(ctx context.Context, input *UpdateScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicyResponse, error) {
 	return service.client.UpdateScheduleHostBookingLimits(ctx, input)
 }
 
-// GetScheduleHostInsights invokes GetScheduleHostInsights through the Schedule namespace.
-func (service *ScheduleService) GetScheduleHostInsights(ctx context.Context, input *GetScheduleHostInsightsRequest) (*ScheduleInsightReport, error) {
+// GetHostInsights invokes GetScheduleHostInsights through the Schedule namespace.
+func (service *ScheduleService) GetHostInsights(ctx context.Context, input *GetScheduleHostInsightsRequest) (*ScheduleInsightReport, error) {
 	return service.client.GetScheduleHostInsights(ctx, input)
 }
 
-// ExportScheduleHostInsightsCsv invokes ExportScheduleHostInsightsCsv through the Schedule namespace.
-func (service *ScheduleService) ExportScheduleHostInsightsCsv(ctx context.Context, input *ExportScheduleHostInsightsCsvRequest) (string, error) {
+// ExportHostInsightsCsv invokes ExportScheduleHostInsightsCsv through the Schedule namespace.
+func (service *ScheduleService) ExportHostInsightsCsv(ctx context.Context, input *ExportScheduleHostInsightsCsvRequest) (string, error) {
 	return service.client.ExportScheduleHostInsightsCsv(ctx, input)
 }
 
-// ListScheduleNotificationHistory invokes ListScheduleNotificationHistory through the Schedule namespace.
-func (service *ScheduleService) ListScheduleNotificationHistory(ctx context.Context, input *ListScheduleNotificationHistoryRequest) (*ScheduleNotificationHistoryResponse, error) {
+// ListNotificationHistory invokes ListScheduleNotificationHistory through the Schedule namespace.
+func (service *ScheduleService) ListNotificationHistory(ctx context.Context, input *ListScheduleNotificationHistoryRequest) (*ScheduleNotificationHistoryResponse, error) {
 	return service.client.ListScheduleNotificationHistory(ctx, input)
 }
 
-// ListScheduleNotificationSenders invokes ListScheduleNotificationSenders through the Schedule namespace.
-func (service *ScheduleService) ListScheduleNotificationSenders(ctx context.Context) (*ScheduleNotificationSenderListResponse, error) {
+// ListNotificationSenders invokes ListScheduleNotificationSenders through the Schedule namespace.
+func (service *ScheduleService) ListNotificationSenders(ctx context.Context) (*ScheduleNotificationSenderListResponse, error) {
 	return service.client.ListScheduleNotificationSenders(ctx)
 }
 
-// GetScheduleNotificationSettings invokes GetScheduleNotificationSettings through the Schedule namespace.
-func (service *ScheduleService) GetScheduleNotificationSettings(ctx context.Context) (*ScheduleNotificationSettingsResponse, error) {
+// GetNotificationSettings invokes GetScheduleNotificationSettings through the Schedule namespace.
+func (service *ScheduleService) GetNotificationSettings(ctx context.Context) (*ScheduleNotificationSettingsResponse, error) {
 	return service.client.GetScheduleNotificationSettings(ctx)
 }
 
-// SaveScheduleNotificationSettings invokes SaveScheduleNotificationSettings through the Schedule namespace.
-func (service *ScheduleService) SaveScheduleNotificationSettings(ctx context.Context, input *SaveScheduleNotificationSettingsRequest) (*ScheduleNotificationSettingsResponse, error) {
+// SaveNotificationSettings invokes SaveScheduleNotificationSettings through the Schedule namespace.
+func (service *ScheduleService) SaveNotificationSettings(ctx context.Context, input *SaveScheduleNotificationSettingsRequest) (*ScheduleNotificationSettingsResponse, error) {
 	return service.client.SaveScheduleNotificationSettings(ctx, input)
 }
 
-// ListScheduleSchedules invokes ListScheduleSchedules through the Schedule namespace.
-func (service *ScheduleService) ListScheduleSchedules(ctx context.Context, input *ListScheduleSchedulesRequest) (*ScheduleAvailabilityList, error) {
+// ListSchedules invokes ListScheduleSchedules through the Schedule namespace.
+func (service *ScheduleService) ListSchedules(ctx context.Context, input *ListScheduleSchedulesRequest) (*ScheduleAvailabilityList, error) {
 	return service.client.ListScheduleSchedules(ctx, input)
 }
 
-// CreateScheduleAvailability invokes CreateScheduleAvailability through the Schedule namespace.
-func (service *ScheduleService) CreateScheduleAvailability(ctx context.Context, input *CreateScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
+// CreateAvailability invokes CreateScheduleAvailability through the Schedule namespace.
+func (service *ScheduleService) CreateAvailability(ctx context.Context, input *CreateScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
 	return service.client.CreateScheduleAvailability(ctx, input)
 }
 
-// DeleteScheduleAvailability invokes DeleteScheduleAvailability through the Schedule namespace.
-func (service *ScheduleService) DeleteScheduleAvailability(ctx context.Context, input *DeleteScheduleAvailabilityRequest) (*ScheduleDeleteResult, error) {
+// DeleteAvailability invokes DeleteScheduleAvailability through the Schedule namespace.
+func (service *ScheduleService) DeleteAvailability(ctx context.Context, input *DeleteScheduleAvailabilityRequest) (*ScheduleDeleteResult, error) {
 	return service.client.DeleteScheduleAvailability(ctx, input)
 }
 
-// GetScheduleAvailability invokes GetScheduleAvailability through the Schedule namespace.
-func (service *ScheduleService) GetScheduleAvailability(ctx context.Context, input *GetScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
+// GetAvailability invokes GetScheduleAvailability through the Schedule namespace.
+func (service *ScheduleService) GetAvailability(ctx context.Context, input *GetScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
 	return service.client.GetScheduleAvailability(ctx, input)
 }
 
-// ReplaceScheduleAvailability invokes ReplaceScheduleAvailability through the Schedule namespace.
-func (service *ScheduleService) ReplaceScheduleAvailability(ctx context.Context, input *ReplaceScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
+// ReplaceAvailability invokes ReplaceScheduleAvailability through the Schedule namespace.
+func (service *ScheduleService) ReplaceAvailability(ctx context.Context, input *ReplaceScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
 	return service.client.ReplaceScheduleAvailability(ctx, input)
 }
 
-// DiagnoseScheduleSlot invokes DiagnoseScheduleSlot through the Schedule namespace.
-func (service *ScheduleService) DiagnoseScheduleSlot(ctx context.Context, input *DiagnoseScheduleSlotRequest) (*ScheduleAvailabilityDiagnosticResponse, error) {
+// DiagnoseSlot invokes DiagnoseScheduleSlot through the Schedule namespace.
+func (service *ScheduleService) DiagnoseSlot(ctx context.Context, input *DiagnoseScheduleSlotRequest) (*ScheduleAvailabilityDiagnosticResponse, error) {
 	return service.client.DiagnoseScheduleSlot(ctx, input)
 }
 

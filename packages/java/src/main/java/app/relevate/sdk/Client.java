@@ -5,52 +5,22 @@ package app.relevate.sdk;
 
 /** Public API facade. Operations are inherited from bounded internal partitions. */
 public final class Client extends app.relevate.sdk.internal.Operations006 {
-      private final APIKeysResource aPIKeysResource;
-    private final BlocksResource blocksResource;
-    private final CRMResource cRMResource;
-    private final CampaignsResource campaignsResource;
-    private final CommentsResource commentsResource;
-    private final ConfigurationResource configurationResource;
-    private final ContactsResource contactsResource;
-    private final EventsResource eventsResource;
-    private final InboundResource inboundResource;
-    private final InboxesResource inboxesResource;
+      private final BlocksResource blocksResource;
+    private final CrmResource crmResource;
+    private final EmailResource emailResource;
     private final PagesResource pagesResource;
     private final ScheduleResource scheduleResource;
-    private final SendsResource sendsResource;
-    private final SuppressionsResource suppressionsResource;
-    private final TemplatesResource templatesResource;
-    private final TopicsResource topicsResource;
-    private final UsageResource usageResource;
     private final WebhooksResource webhooksResource;
 
     public Client(ClientConfig config) {
         super(config);
-        this.aPIKeysResource = new APIKeysResource(this);
         this.blocksResource = new BlocksResource(this);
-        this.cRMResource = new CRMResource(this);
-        this.campaignsResource = new CampaignsResource(this);
-        this.commentsResource = new CommentsResource(this);
-        this.configurationResource = new ConfigurationResource(this);
-        this.contactsResource = new ContactsResource(this);
-        this.eventsResource = new EventsResource(this);
-        this.inboundResource = new InboundResource(this);
-        this.inboxesResource = new InboxesResource(this);
+        this.crmResource = new CrmResource(this);
+        this.emailResource = new EmailResource(this);
         this.pagesResource = new PagesResource(this);
         this.scheduleResource = new ScheduleResource(this);
-        this.sendsResource = new SendsResource(this);
-        this.suppressionsResource = new SuppressionsResource(this);
-        this.templatesResource = new TemplatesResource(this);
-        this.topicsResource = new TopicsResource(this);
-        this.usageResource = new UsageResource(this);
         this.webhooksResource = new WebhooksResource(this);
     }
-
-    public APIKeysResource aPIKeys() {
-  return aPIKeysResource;
-
-}
-
 
     public BlocksResource blocks() {
   return blocksResource;
@@ -58,50 +28,14 @@ public final class Client extends app.relevate.sdk.internal.Operations006 {
 }
 
 
-    public CRMResource cRM() {
-  return cRMResource;
+    public CrmResource crm() {
+  return crmResource;
 
 }
 
 
-    public CampaignsResource campaigns() {
-  return campaignsResource;
-
-}
-
-
-    public CommentsResource comments() {
-  return commentsResource;
-
-}
-
-
-    public ConfigurationResource configuration() {
-  return configurationResource;
-
-}
-
-
-    public ContactsResource contacts() {
-  return contactsResource;
-
-}
-
-
-    public EventsResource events() {
-  return eventsResource;
-
-}
-
-
-    public InboundResource inbound() {
-  return inboundResource;
-
-}
-
-
-    public InboxesResource inboxes() {
-  return inboxesResource;
+    public EmailResource email() {
+  return emailResource;
 
 }
 
@@ -114,36 +48,6 @@ public final class Client extends app.relevate.sdk.internal.Operations006 {
 
     public ScheduleResource schedule() {
   return scheduleResource;
-
-}
-
-
-    public SendsResource sends() {
-  return sendsResource;
-
-}
-
-
-    public SuppressionsResource suppressions() {
-  return suppressionsResource;
-
-}
-
-
-    public TemplatesResource templates() {
-  return templatesResource;
-
-}
-
-
-    public TopicsResource topics() {
-  return topicsResource;
-
-}
-
-
-    public UsageResource usage() {
-  return usageResource;
 
 }
 

@@ -12,7 +12,7 @@ Use it from an async context:
 use relevate_sdk::*;
 
 let client = Client::new("https://api.example.com");
-let response = client.crm().list_crm_lists(ListCrmListsRequest::default()).await?;
+let response = client.crm().list_lists(ListCrmListsRequest::default()).await?;
 println!("{response:?}");
 ```
 

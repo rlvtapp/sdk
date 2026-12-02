@@ -1,4 +1,6 @@
 export { createPage } from './createPage.js'
+export { listPageComments } from './listPageComments.js'
+export { createPageComment } from './createPageComment.js'
 export { searchPages } from './searchPages.js'
 export { getPage } from './getPage.js'
 export { updatePage } from './updatePage.js'
