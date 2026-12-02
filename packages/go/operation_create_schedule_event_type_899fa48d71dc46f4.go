@@ -161,7 +161,7 @@ func decodeCreateScheduleEventTypeError(requestError error) error {
 }
 
 // CreateScheduleEventType invokes POST /schedule/event-types.
-func (client *Client) CreateScheduleEventType(ctx context.Context, input *CreateScheduleEventTypeRequest) (*ScheduleSaveResult, error) {
+func (client *Client) CreateScheduleEventType(ctx context.Context, input *CreateScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
 	if input == nil {
 		input = &CreateScheduleEventTypeRequest{}
 	}
@@ -173,7 +173,7 @@ func (client *Client) CreateScheduleEventType(ctx context.Context, input *Create
 	if err != nil {
 		return nil, decodeCreateScheduleEventTypeError(err)
 	}
-	var response ScheduleSaveResult
+	var response ScheduleEventTypeItem
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeCreateScheduleEventTypeError(err)
 	}

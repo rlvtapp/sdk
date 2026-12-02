@@ -13,15 +13,16 @@ final class WebhookDelivery implements JsonSerializable
     private ?array $poolsterPresentFields = null;
 
     public function __construct(
-        public readonly int $attemptCount,
+        public readonly int $attempts,
         public readonly string $createdAt,
         public readonly string $eventId,
         public readonly string $eventType,
         public readonly string $id,
-        public readonly mixed $payload,
+        public readonly int $replayCount,
         public readonly string $state,
-        public readonly ?string $lastAttemptAt = null,
+        public readonly ?string $completedAt = null,
         public readonly ?string $lastError = null,
+        public readonly ?int $lastResponseStatus = null,
         public readonly ?string $nextAttemptAt = null,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
@@ -31,17 +32,18 @@ final class WebhookDelivery implements JsonSerializable
     public static function fromArray(array $data): self
     {
         $instance = new self(
-            attemptCount: (int) $data['attempt_count'],
+            attempts: (int) $data['attempts'],
+            completedAt: array_key_exists('completed_at', $data) && $data['completed_at'] !== null ? ($data['completed_at'] === null ? null : (string) $data['completed_at']) : null,
             createdAt: (string) $data['created_at'],
             eventId: (string) $data['event_id'],
             eventType: (string) $data['event_type'],
             id: (string) $data['id'],
-            lastAttemptAt: array_key_exists('last_attempt_at', $data) && $data['last_attempt_at'] !== null ? ($data['last_attempt_at'] === null ? null : (string) $data['last_attempt_at']) : null,
             lastError: array_key_exists('last_error', $data) && $data['last_error'] !== null ? ($data['last_error'] === null ? null : (string) $data['last_error']) : null,
+            lastResponseStatus: array_key_exists('last_response_status', $data) && $data['last_response_status'] !== null ? ($data['last_response_status'] === null ? null : (int) $data['last_response_status']) : null,
             nextAttemptAt: array_key_exists('next_attempt_at', $data) && $data['next_attempt_at'] !== null ? ($data['next_attempt_at'] === null ? null : (string) $data['next_attempt_at']) : null,
-            payload: $data['payload'],
+            replayCount: (int) $data['replay_count'],
             state: (string) $data['state'],
-            additionalProperties: array_diff_key($data, array_fill_keys(['attempt_count', 'created_at', 'event_id', 'event_type', 'id', 'last_attempt_at', 'last_error', 'next_attempt_at', 'payload', 'state'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['attempts', 'completed_at', 'created_at', 'event_id', 'event_type', 'id', 'last_error', 'last_response_status', 'next_attempt_at', 'replay_count', 'state'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -51,7 +53,7 @@ final class WebhookDelivery implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['attempt_count', 'created_at', 'event_id', 'event_type', 'id', 'last_attempt_at', 'last_error', 'next_attempt_at', 'payload', 'state'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['attempts', 'completed_at', 'created_at', 'event_id', 'event_type', 'id', 'last_error', 'last_response_status', 'next_attempt_at', 'replay_count', 'state'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -61,16 +63,17 @@ final class WebhookDelivery implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['attempt_count', 'created_at', 'event_id', 'event_type', 'id', 'last_attempt_at', 'last_error', 'next_attempt_at', 'payload', 'state'], true));
-        $value['attempt_count'] = $this->attemptCount;
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['attempts', 'completed_at', 'created_at', 'event_id', 'event_type', 'id', 'last_error', 'last_response_status', 'next_attempt_at', 'replay_count', 'state'], true));
+        $value['attempts'] = $this->attempts;
+        if ($this->completedAt !== null || in_array('completed_at', $this->poolsterPresentFields ?? [], true)) { $value['completed_at'] = $this->completedAt; }
         $value['created_at'] = $this->createdAt;
         $value['event_id'] = $this->eventId;
         $value['event_type'] = $this->eventType;
         $value['id'] = $this->id;
-        if ($this->lastAttemptAt !== null || in_array('last_attempt_at', $this->poolsterPresentFields ?? [], true)) { $value['last_attempt_at'] = $this->lastAttemptAt; }
         if ($this->lastError !== null || in_array('last_error', $this->poolsterPresentFields ?? [], true)) { $value['last_error'] = $this->lastError; }
+        if ($this->lastResponseStatus !== null || in_array('last_response_status', $this->poolsterPresentFields ?? [], true)) { $value['last_response_status'] = $this->lastResponseStatus; }
         if ($this->nextAttemptAt !== null || in_array('next_attempt_at', $this->poolsterPresentFields ?? [], true)) { $value['next_attempt_at'] = $this->nextAttemptAt; }
-        $value['payload'] = $this->payload;
+        $value['replay_count'] = $this->replayCount;
         $value['state'] = $this->state;
         return (object) $value;
     }

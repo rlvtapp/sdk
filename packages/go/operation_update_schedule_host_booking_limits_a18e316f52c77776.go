@@ -163,7 +163,7 @@ func decodeUpdateScheduleHostBookingLimitsError(requestError error) error {
 }
 
 // UpdateScheduleHostBookingLimits invokes PUT /schedule/hosts/{actor}/booking-limits.
-func (client *Client) UpdateScheduleHostBookingLimits(ctx context.Context, input *UpdateScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicy, error) {
+func (client *Client) UpdateScheduleHostBookingLimits(ctx context.Context, input *UpdateScheduleHostBookingLimitsRequest) (*ScheduleHostCapacityPolicyResponse, error) {
 	if input == nil {
 		input = &UpdateScheduleHostBookingLimitsRequest{}
 	}
@@ -176,7 +176,7 @@ func (client *Client) UpdateScheduleHostBookingLimits(ctx context.Context, input
 	if err != nil {
 		return nil, decodeUpdateScheduleHostBookingLimitsError(err)
 	}
-	var response ScheduleHostCapacityPolicy
+	var response ScheduleHostCapacityPolicyResponse
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeUpdateScheduleHostBookingLimitsError(err)
 	}

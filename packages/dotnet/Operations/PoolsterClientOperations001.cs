@@ -16,7 +16,790 @@ namespace Poolster.RelevateSdk;
 
 public sealed partial class PoolsterClient
 {
-      /// <summary>Invokes GET /email/emails/{email_id}/recipients/{recipient_send_id}/events.</summary>
+      /// <summary>Invokes POST /email/campaigns/{campaign_id}/duplicate.</summary>
+    public async Task<JsonElement> DuplicateEmailCampaignAsync(string campaignId, EmailCampaignDuplicate body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/campaigns/{campaign_id}/duplicate";
+        poolsterRequestPath = poolsterRequestPath.Replace("{campaign_id}", Uri.EscapeDataString(ParameterString(campaignId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapDuplicateEmailCampaignError(error);
+        }
+    }
+
+
+    private static ApiException MapDuplicateEmailCampaignError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new DuplicateEmailCampaignStatus400Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 401: return new DuplicateEmailCampaignStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new DuplicateEmailCampaignStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new DuplicateEmailCampaignStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new DuplicateEmailCampaignStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new DuplicateEmailCampaignStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new DuplicateEmailCampaignStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new DuplicateEmailCampaignStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/campaigns/{campaign_id}/resend.</summary>
+    public async Task<JsonElement> ResendEmailCampaignAsync(string campaignId, EmailCampaignResend body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/campaigns/{campaign_id}/resend";
+        poolsterRequestPath = poolsterRequestPath.Replace("{campaign_id}", Uri.EscapeDataString(ParameterString(campaignId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapResendEmailCampaignError(error);
+        }
+    }
+
+
+    private static ApiException MapResendEmailCampaignError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new ResendEmailCampaignStatus400Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 401: return new ResendEmailCampaignStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new ResendEmailCampaignStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new ResendEmailCampaignStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new ResendEmailCampaignStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new ResendEmailCampaignStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new ResendEmailCampaignStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ResendEmailCampaignStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/campaigns/{campaign_id}/review.</summary>
+    public async Task<JsonElement> RequestEmailCampaignReviewAsync(string campaignId, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/campaigns/{campaign_id}/review";
+        poolsterRequestPath = poolsterRequestPath.Replace("{campaign_id}", Uri.EscapeDataString(ParameterString(campaignId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapRequestEmailCampaignReviewError(error);
+        }
+    }
+
+
+    private static ApiException MapRequestEmailCampaignReviewError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new RequestEmailCampaignReviewStatus400Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 401: return new RequestEmailCampaignReviewStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new RequestEmailCampaignReviewStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new RequestEmailCampaignReviewStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new RequestEmailCampaignReviewStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new RequestEmailCampaignReviewStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new RequestEmailCampaignReviewStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new RequestEmailCampaignReviewStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/campaigns/{campaign_id}/schedule.</summary>
+    public async Task<JsonElement> ScheduleEmailCampaignAsync(string campaignId, EmailCampaignSchedule body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/campaigns/{campaign_id}/schedule";
+        poolsterRequestPath = poolsterRequestPath.Replace("{campaign_id}", Uri.EscapeDataString(ParameterString(campaignId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapScheduleEmailCampaignError(error);
+        }
+    }
+
+
+    private static ApiException MapScheduleEmailCampaignError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new ScheduleEmailCampaignStatus400Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 401: return new ScheduleEmailCampaignStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new ScheduleEmailCampaignStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new ScheduleEmailCampaignStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new ScheduleEmailCampaignStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new ScheduleEmailCampaignStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new ScheduleEmailCampaignStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ScheduleEmailCampaignStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/campaigns/{campaign_id}/unschedule.</summary>
+    public async Task<JsonElement> UnscheduleEmailCampaignAsync(string campaignId, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/campaigns/{campaign_id}/unschedule";
+        poolsterRequestPath = poolsterRequestPath.Replace("{campaign_id}", Uri.EscapeDataString(ParameterString(campaignId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapUnscheduleEmailCampaignError(error);
+        }
+    }
+
+
+    private static ApiException MapUnscheduleEmailCampaignError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new UnscheduleEmailCampaignStatus400Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 401: return new UnscheduleEmailCampaignStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new UnscheduleEmailCampaignStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new UnscheduleEmailCampaignStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new UnscheduleEmailCampaignStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new UnscheduleEmailCampaignStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new UnscheduleEmailCampaignStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new UnscheduleEmailCampaignStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/contacts.</summary>
+    public async Task<ContactListResponse> ListEmailContactsAsync(long? limit = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts";
+        var query = new List<KeyValuePair<string, string?>>();
+        query.Add(new KeyValuePair<string, string?>("limit", limit is null ? null : ParameterString(limit)));
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<ContactListResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListEmailContactsError(error);
+        }
+    }
+
+
+    private static ApiException MapListEmailContactsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new ListEmailContactsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ListEmailContactsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/contacts.</summary>
+    public async Task<ContactResponse> CreateEmailContactAsync(CreateContact body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<ContactResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapCreateEmailContactError(error);
+        }
+    }
+
+
+    private static ApiException MapCreateEmailContactError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new CreateEmailContactStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new CreateEmailContactStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new CreateEmailContactStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new CreateEmailContactStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new CreateEmailContactStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/contacts/query.</summary>
+    public async Task<ContactQueryResponse> QueryEmailContactsAsync(ContactQuery body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/query";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<ContactQueryResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapQueryEmailContactsError(error);
+        }
+    }
+
+
+    private static ApiException MapQueryEmailContactsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new QueryEmailContactsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new QueryEmailContactsStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new QueryEmailContactsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes DELETE /email/contacts/{id}.</summary>
+    public async Task DeleteEmailContactAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
+        try
+        {
+        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapDeleteEmailContactError(error);
+        }
+    }
+
+
+    private static ApiException MapDeleteEmailContactError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new DeleteEmailContactStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new DeleteEmailContactStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new DeleteEmailContactStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/contacts/{id}.</summary>
+    public async Task<ContactResponse> GetEmailContactAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<ContactResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapGetEmailContactError(error);
+        }
+    }
+
+
+    private static ApiException MapGetEmailContactError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new GetEmailContactStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new GetEmailContactStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new GetEmailContactStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes PATCH /email/contacts/{id}.</summary>
+    public async Task<ContactResponse> UpdateEmailContactAsync(string id, UpdateContact body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Patch, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<ContactResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapUpdateEmailContactError(error);
+        }
+    }
+
+
+    private static ApiException MapUpdateEmailContactError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new UpdateEmailContactStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new UpdateEmailContactStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new UpdateEmailContactStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new UpdateEmailContactStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new UpdateEmailContactStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new UpdateEmailContactStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/contacts/{id}/topics.</summary>
+    public async Task<ContactTopicListResponse> ListEmailContactTopicsAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/{id}/topics";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<ContactTopicListResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListEmailContactTopicsError(error);
+        }
+    }
+
+
+    private static ApiException MapListEmailContactTopicsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new ListEmailContactTopicsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new ListEmailContactTopicsStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ListEmailContactTopicsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes PATCH /email/contacts/{id}/topics.</summary>
+    public async Task<ContactTopicListResponse> UpdateEmailContactTopicsAsync(string id, UpdateContactTopics body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/contacts/{id}/topics";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Patch, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<ContactTopicListResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapUpdateEmailContactTopicsError(error);
+        }
+    }
+
+
+    private static ApiException MapUpdateEmailContactTopicsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new UpdateEmailContactTopicsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new UpdateEmailContactTopicsStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new UpdateEmailContactTopicsStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new UpdateEmailContactTopicsStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new UpdateEmailContactTopicsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/domains.</summary>
+    public async Task<DomainListResponse> ListEmailDomainsAsync(long? limit = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/domains";
+        var query = new List<KeyValuePair<string, string?>>();
+        query.Add(new KeyValuePair<string, string?>("limit", limit is null ? null : ParameterString(limit)));
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<DomainListResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListEmailDomainsError(error);
+        }
+    }
+
+
+    private static ApiException MapListEmailDomainsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new ListEmailDomainsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ListEmailDomainsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/domains.</summary>
+    public async Task<DomainSetupResponse> CreateEmailDomainAsync(CreateDomainRequest body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/domains";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<DomainSetupResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapCreateEmailDomainError(error);
+        }
+    }
+
+
+    private static ApiException MapCreateEmailDomainError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new CreateEmailDomainStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new CreateEmailDomainStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new CreateEmailDomainStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new CreateEmailDomainStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new CreateEmailDomainStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes DELETE /email/domains/{id}.</summary>
+    public async Task<DeletedDomainResponse> DeleteEmailDomainAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/domains/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<DeletedDomainResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapDeleteEmailDomainError(error);
+        }
+    }
+
+
+    private static ApiException MapDeleteEmailDomainError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new DeleteEmailDomainStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new DeleteEmailDomainStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new DeleteEmailDomainStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new DeleteEmailDomainStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new DeleteEmailDomainStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/domains/{id}.</summary>
+    public async Task<DomainResponse> GetEmailDomainAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/domains/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<DomainResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapGetEmailDomainError(error);
+        }
+    }
+
+
+    private static ApiException MapGetEmailDomainError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new GetEmailDomainStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new GetEmailDomainStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new GetEmailDomainStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/domains/{id}/verify.</summary>
+    public async Task<DomainSetupResponse> VerifyEmailDomainAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/domains/{id}/verify";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<DomainSetupResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapVerifyEmailDomainError(error);
+        }
+    }
+
+
+    private static ApiException MapVerifyEmailDomainError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new VerifyEmailDomainStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new VerifyEmailDomainStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new VerifyEmailDomainStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new VerifyEmailDomainStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new VerifyEmailDomainStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new VerifyEmailDomainStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/emails.</summary>
+    public async Task<SendResponse> SendEmailAsync(SendEmailRequest body, string? idempotencyKey = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        if (idempotencyKey is not null) request.Headers.TryAddWithoutValidation("Idempotency-Key", ParameterString(idempotencyKey));
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<SendResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapSendEmailError(error);
+        }
+    }
+
+
+    private static ApiException MapSendEmailError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new SendEmailStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new SendEmailStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new SendEmailStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new SendEmailStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 429: return new SendEmailStatus429Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new SendEmailStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/emails/batch.</summary>
+    public async Task<BatchSendResponse> SendEmailBatchAsync(BatchSendRequest body, string? idempotencyKey = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/batch";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        if (idempotencyKey is not null) request.Headers.TryAddWithoutValidation("Idempotency-Key", ParameterString(idempotencyKey));
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<BatchSendResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapSendEmailBatchError(error);
+        }
+    }
+
+
+    private static ApiException MapSendEmailBatchError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new SendEmailBatchStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new SendEmailBatchStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new SendEmailBatchStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/emails/query.</summary>
+    public async Task QueryEmailsAsync(SendQuery body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/query";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapQueryEmailsError(error);
+        }
+    }
+
+
+    private static ApiException MapQueryEmailsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new QueryEmailsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new QueryEmailsStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new QueryEmailsStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new QueryEmailsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes DELETE /email/emails/{email_id}.</summary>
+    public async Task<SendResponse> CancelEmailAsync(string emailId, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/{email_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{email_id}", Uri.EscapeDataString(ParameterString(emailId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<SendResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapCancelEmailError(error);
+        }
+    }
+
+
+    private static ApiException MapCancelEmailError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new CancelEmailStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new CancelEmailStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new CancelEmailStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new CancelEmailStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new CancelEmailStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/emails/{email_id}.</summary>
+    public async Task<SendResponse> GetEmailAsync(string emailId, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/{email_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{email_id}", Uri.EscapeDataString(ParameterString(emailId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<SendResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapGetEmailError(error);
+        }
+    }
+
+
+    private static ApiException MapGetEmailError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new GetEmailStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new GetEmailStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new GetEmailStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new GetEmailStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes PATCH /email/emails/{email_id}.</summary>
+    public async Task<SendResponse> RescheduleEmailAsync(string emailId, RescheduleRequest body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/{email_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{email_id}", Uri.EscapeDataString(ParameterString(emailId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Patch, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<SendResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapRescheduleEmailError(error);
+        }
+    }
+
+
+    private static ApiException MapRescheduleEmailError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new RescheduleEmailStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new RescheduleEmailStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new RescheduleEmailStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new RescheduleEmailStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new RescheduleEmailStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/emails/{email_id}/events.</summary>
+    public async Task<SendEventsResponse> ListEmailEventsAsync(string emailId, long? limit = default, string? after = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/emails/{email_id}/events";
+        poolsterRequestPath = poolsterRequestPath.Replace("{email_id}", Uri.EscapeDataString(ParameterString(emailId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        query.Add(new KeyValuePair<string, string?>("limit", limit is null ? null : ParameterString(limit)));
+        query.Add(new KeyValuePair<string, string?>("after", after is null ? null : ParameterString(after)));
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<SendEventsResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListEmailEventsError(error);
+        }
+    }
+
+
+    private static ApiException MapListEmailEventsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new ListEmailEventsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 403: return new ListEmailEventsStatus403Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new ListEmailEventsStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new ListEmailEventsStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ListEmailEventsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/emails/{email_id}/recipients/{recipient_send_id}/events.</summary>
     public async Task<SendEventsResponse> ListEmailRecipientEventsAsync(string emailId, string recipientSendId, long? limit = default, string? after = default, CancellationToken cancellationToken = default)
     {
   
@@ -332,6 +1115,68 @@ public sealed partial class PoolsterClient
             case 401: return new GetEmailInboxStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
             case 404: return new GetEmailInboxStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
             case 503: return new GetEmailInboxStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/inboxes/{inbox_id}/aliases.</summary>
+    public async Task<InboxAliasResponse> AddEmailInboxAliasAsync(string inboxId, AddInboxAlias body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/inboxes/{inbox_id}/aliases";
+        poolsterRequestPath = poolsterRequestPath.Replace("{inbox_id}", Uri.EscapeDataString(ParameterString(inboxId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<InboxAliasResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapAddEmailInboxAliasError(error);
+        }
+    }
+
+
+    private static ApiException MapAddEmailInboxAliasError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new AddEmailInboxAliasStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new AddEmailInboxAliasStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new AddEmailInboxAliasStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new AddEmailInboxAliasStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new AddEmailInboxAliasStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes DELETE /email/inboxes/{inbox_id}/aliases/{alias_id}.</summary>
+    public async Task RemoveEmailInboxAliasAsync(string inboxId, string aliasId, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/inboxes/{inbox_id}/aliases/{alias_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{inbox_id}", Uri.EscapeDataString(ParameterString(inboxId)), StringComparison.Ordinal);
+        poolsterRequestPath = poolsterRequestPath.Replace("{alias_id}", Uri.EscapeDataString(ParameterString(aliasId)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
+        try
+        {
+        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapRemoveEmailInboxAliasError(error);
+        }
+    }
+
+
+    private static ApiException MapRemoveEmailInboxAliasError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new RemoveEmailInboxAliasStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new RemoveEmailInboxAliasStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new RemoveEmailInboxAliasStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
             default: return error;
         }
     }
@@ -1127,6 +1972,125 @@ public sealed partial class PoolsterClient
             default: return error;
         }
     }
+    /// <summary>Invokes GET /email/topics.</summary>
+    public async Task<TopicListResponse> ListEmailTopicsAsync(bool? includeArchived = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/topics";
+        var query = new List<KeyValuePair<string, string?>>();
+        query.Add(new KeyValuePair<string, string?>("include_archived", includeArchived is null ? null : ParameterString(includeArchived)));
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<TopicListResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListEmailTopicsError(error);
+        }
+    }
+
+
+    private static ApiException MapListEmailTopicsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new ListEmailTopicsStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new ListEmailTopicsStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /email/topics.</summary>
+    public async Task<TopicResponse> CreateEmailTopicAsync(CreateTopic body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/topics";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<TopicResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapCreateEmailTopicError(error);
+        }
+    }
+
+
+    private static ApiException MapCreateEmailTopicError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new CreateEmailTopicStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new CreateEmailTopicStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new CreateEmailTopicStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new CreateEmailTopicStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes GET /email/topics/{id}.</summary>
+    public async Task<TopicResponse> GetEmailTopicAsync(string id, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/topics/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<TopicResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapGetEmailTopicError(error);
+        }
+    }
+
+
+    private static ApiException MapGetEmailTopicError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new GetEmailTopicStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new GetEmailTopicStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new GetEmailTopicStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes PATCH /email/topics/{id}.</summary>
+    public async Task<TopicResponse> UpdateEmailTopicAsync(string id, UpdateTopic body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/email/topics/{id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Patch, poolsterRequestPath, query);
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<TopicResponse>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapUpdateEmailTopicError(error);
+        }
+    }
+
+
+    private static ApiException MapUpdateEmailTopicError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 401: return new UpdateEmailTopicStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 404: return new UpdateEmailTopicStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 409: return new UpdateEmailTopicStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 422: return new UpdateEmailTopicStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 503: return new UpdateEmailTopicStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            default: return error;
+        }
+    }
     /// <summary>Invokes GET /email/usage.</summary>
     public async Task GetEmailUsageAsync(CancellationToken cancellationToken = default)
     {
@@ -1155,350 +2119,227 @@ public sealed partial class PoolsterClient
             default: return error;
         }
     }
-    /// <summary>Invokes GET /email/webhooks.</summary>
-    public async Task<WebhookListResponse> ListEmailWebhooksAsync(CancellationToken cancellationToken = default)
+    /// <summary>Invokes POST /pages.</summary>
+    public async Task<JsonElement> CreatePageAsync(PagesPageCreate body, string? idempotencyKey = default, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/email/webhooks";
+        var poolsterRequestPath = "/pages";
         var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        if (idempotencyKey is not null) request.Headers.TryAddWithoutValidation("Idempotency-Key", ParameterString(idempotencyKey));
+        request.Content = JsonContent.Create(body, options: JsonOptions);
         try
         {
-        return await SendWithRetryAsync<WebhookListResponse>(request, cancellationToken).ConfigureAwait(false);
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
         }
         catch (ApiException error)
         {
-            throw MapListEmailWebhooksError(error);
+            throw MapCreatePageError(error);
         }
     }
 
 
-    private static ApiException MapListEmailWebhooksError(ApiException error)
+    private static ApiException MapCreatePageError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 401: return new ListEmailWebhooksStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new ListEmailWebhooksStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 400: return new CreatePageStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new CreatePageStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new CreatePageStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new CreatePageStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new CreatePageStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new CreatePageStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new CreatePageStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new CreatePageStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new CreatePageStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }
-    /// <summary>Invokes POST /email/webhooks.</summary>
-    public async Task<CreateWebhookResponse> CreateEmailWebhookAsync(HookCreate body, CancellationToken cancellationToken = default)
+    /// <summary>Invokes GET /pages/comments.</summary>
+    public async Task<JsonElement> ListPageCommentsAsync(string blockId, long? limit = default, string? after = default, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/email/webhooks";
+        var poolsterRequestPath = "/pages/comments";
+        var query = new List<KeyValuePair<string, string?>>();
+        query.Add(new KeyValuePair<string, string?>("block_id", ParameterString(blockId)));
+        query.Add(new KeyValuePair<string, string?>("limit", limit is null ? null : ParameterString(limit)));
+        query.Add(new KeyValuePair<string, string?>("after", after is null ? null : ParameterString(after)));
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapListPageCommentsError(error);
+        }
+    }
+
+
+    private static ApiException MapListPageCommentsError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new ListPageCommentsStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new ListPageCommentsStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new ListPageCommentsStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new ListPageCommentsStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new ListPageCommentsStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new ListPageCommentsStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new ListPageCommentsStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new ListPageCommentsStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new ListPageCommentsStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /pages/comments.</summary>
+    public async Task<JsonElement> CreatePageCommentAsync(PagesCommentCreate body, string? idempotencyKey = default, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/pages/comments";
+        var query = new List<KeyValuePair<string, string?>>();
+        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
+        if (idempotencyKey is not null) request.Headers.TryAddWithoutValidation("Idempotency-Key", ParameterString(idempotencyKey));
+        request.Content = JsonContent.Create(body, options: JsonOptions);
+        try
+        {
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
+        }
+        catch (ApiException error)
+        {
+            throw MapCreatePageCommentError(error);
+        }
+    }
+
+
+    private static ApiException MapCreatePageCommentError(ApiException error)
+    {
+        switch (error.StatusCode)
+        {
+            case 400: return new CreatePageCommentStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new CreatePageCommentStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new CreatePageCommentStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new CreatePageCommentStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new CreatePageCommentStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new CreatePageCommentStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new CreatePageCommentStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new CreatePageCommentStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new CreatePageCommentStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            default: return error;
+        }
+    }
+    /// <summary>Invokes POST /pages/search.</summary>
+    public async Task<JsonElement> SearchPagesAsync(PagesSearchRequest body, CancellationToken cancellationToken = default)
+    {
+  
+        var poolsterRequestPath = "/pages/search";
         var query = new List<KeyValuePair<string, string?>>();
         var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
         request.Content = JsonContent.Create(body, options: JsonOptions);
         try
         {
-        return await SendWithRetryAsync<CreateWebhookResponse>(request, cancellationToken).ConfigureAwait(false);
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
         }
         catch (ApiException error)
         {
-            throw MapCreateEmailWebhookError(error);
+            throw MapSearchPagesError(error);
         }
     }
 
 
-    private static ApiException MapCreateEmailWebhookError(ApiException error)
+    private static ApiException MapSearchPagesError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 401: return new CreateEmailWebhookStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 422: return new CreateEmailWebhookStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new CreateEmailWebhookStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 400: return new SearchPagesStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new SearchPagesStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new SearchPagesStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new SearchPagesStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new SearchPagesStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new SearchPagesStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new SearchPagesStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new SearchPagesStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new SearchPagesStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }
-    /// <summary>Invokes DELETE /email/webhooks/{webhook_id}.</summary>
-    public async Task DeleteEmailWebhookAsync(string webhookId, CancellationToken cancellationToken = default)
+    /// <summary>Invokes GET /pages/{page_id}.</summary>
+    public async Task<JsonElement> GetPageAsync(string pageId, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
+        var poolsterRequestPath = "/pages/{page_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{page_id}", Uri.EscapeDataString(ParameterString(pageId)), StringComparison.Ordinal);
         var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
+        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
         try
         {
-        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
         }
         catch (ApiException error)
         {
-            throw MapDeleteEmailWebhookError(error);
+            throw MapGetPageError(error);
         }
     }
 
 
-    private static ApiException MapDeleteEmailWebhookError(ApiException error)
+    private static ApiException MapGetPageError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 401: return new DeleteEmailWebhookStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 404: return new DeleteEmailWebhookStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new DeleteEmailWebhookStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 400: return new GetPageStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new GetPageStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new GetPageStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new GetPageStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new GetPageStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new GetPageStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new GetPageStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new GetPageStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new GetPageStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }
-    /// <summary>Invokes PATCH /email/webhooks/{webhook_id}.</summary>
-    public async Task<WebhookResponse> UpdateEmailWebhookAsync(string webhookId, HookUpdate body, CancellationToken cancellationToken = default)
+    /// <summary>Invokes PATCH /pages/{page_id}.</summary>
+    public async Task<JsonElement> UpdatePageAsync(string pageId, PagesPageUpdate body, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
+        var poolsterRequestPath = "/pages/{page_id}";
+        poolsterRequestPath = poolsterRequestPath.Replace("{page_id}", Uri.EscapeDataString(ParameterString(pageId)), StringComparison.Ordinal);
         var query = new List<KeyValuePair<string, string?>>();
         var request = CreateRequest(HttpMethod.Patch, poolsterRequestPath, query);
         request.Content = JsonContent.Create(body, options: JsonOptions);
         try
         {
-        return await SendWithRetryAsync<WebhookResponse>(request, cancellationToken).ConfigureAwait(false);
+        return await SendWithRetryAsync<JsonElement>(request, cancellationToken).ConfigureAwait(false);
         }
         catch (ApiException error)
         {
-            throw MapUpdateEmailWebhookError(error);
+            throw MapUpdatePageError(error);
         }
     }
 
 
-    private static ApiException MapUpdateEmailWebhookError(ApiException error)
+    private static ApiException MapUpdatePageError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 401: return new UpdateEmailWebhookStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 404: return new UpdateEmailWebhookStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 422: return new UpdateEmailWebhookStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new UpdateEmailWebhookStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
+            case 400: return new UpdatePageStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new UpdatePageStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new UpdatePageStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new UpdatePageStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new UpdatePageStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new UpdatePageStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new UpdatePageStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new UpdatePageStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new UpdatePageStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }
-    /// <summary>Invokes GET /email/webhooks/{webhook_id}/deliveries.</summary>
-    public async Task<WebhookDeliveryListResponse> ListEmailWebhookDeliveriesAsync(string webhookId, long? limit = default, CancellationToken cancellationToken = default)
+    /// <summary>Invokes GET /pages/{page_id}/markdown.</summary>
+    public async Task<JsonElement> GetPageMarkdownAsync(string pageId, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}/deliveries";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("limit", limit is null ? null : ParameterString(limit)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<WebhookDeliveryListResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListEmailWebhookDeliveriesError(error);
-        }
-    }
-
-
-    private static ApiException MapListEmailWebhookDeliveriesError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 401: return new ListEmailWebhookDeliveriesStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 422: return new ListEmailWebhookDeliveriesStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new ListEmailWebhookDeliveriesStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay.</summary>
-    public async Task ReplayEmailWebhookDeliveryAsync(string webhookId, string deliveryId, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
-        poolsterRequestPath = poolsterRequestPath.Replace("{delivery_id}", Uri.EscapeDataString(ParameterString(deliveryId)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        try
-        {
-        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapReplayEmailWebhookDeliveryError(error);
-        }
-    }
-
-
-    private static ApiException MapReplayEmailWebhookDeliveryError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 401: return new ReplayEmailWebhookDeliveryStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 404: return new ReplayEmailWebhookDeliveryStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 409: return new ReplayEmailWebhookDeliveryStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new ReplayEmailWebhookDeliveryStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/replay.</summary>
-    public async Task ReplayEmailWebhookRangeAsync(string webhookId, ReplayRange body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}/replay";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapReplayEmailWebhookRangeError(error);
-        }
-    }
-
-
-    private static ApiException MapReplayEmailWebhookRangeError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 401: return new ReplayEmailWebhookRangeStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 404: return new ReplayEmailWebhookRangeStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 409: return new ReplayEmailWebhookRangeStatus409Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 422: return new ReplayEmailWebhookRangeStatus422Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new ReplayEmailWebhookRangeStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/rotate-secret.</summary>
-    public async Task RotateEmailWebhookSecretAsync(string webhookId, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/email/webhooks/{webhook_id}/rotate-secret";
-        poolsterRequestPath = poolsterRequestPath.Replace("{webhook_id}", Uri.EscapeDataString(ParameterString(webhookId)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        try
-        {
-        await SendWithRetryAsync(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapRotateEmailWebhookSecretError(error);
-        }
-    }
-
-
-    private static ApiException MapRotateEmailWebhookSecretError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 401: return new RotateEmailWebhookSecretStatus401Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 404: return new RotateEmailWebhookSecretStatus404Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            case 503: return new RotateEmailWebhookSecretStatus503Exception(error.ResponseBody, TryDeserializeError<ErrorResponse>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/booking-pages/{workspace}/{event}.</summary>
-    public async Task<SchedulePublicEvent> GetScheduleBookingPageAsync(string workspace, string eventValue, string? invite = default, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/booking-pages/{workspace}/{event}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{workspace}", Uri.EscapeDataString(ParameterString(workspace)), StringComparison.Ordinal);
-        poolsterRequestPath = poolsterRequestPath.Replace("{event}", Uri.EscapeDataString(ParameterString(eventValue)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("invite", invite is null ? null : ParameterString(invite)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePublicEvent>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleBookingPageError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleBookingPageError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleBookingPageStatus400Exception(error.ResponseBody);
-            case 404: return new GetScheduleBookingPageStatus404Exception(error.ResponseBody);
-            case 503: return new GetScheduleBookingPageStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/bookings.</summary>
-    public async Task<ScheduleHostBookingList> ListScheduleBookingsAsync(string? hostId = default, string? period = default, string? state = default, long? page = default, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings";
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("host_id", hostId is null ? null : ParameterString(hostId)));
-        query.Add(new KeyValuePair<string, string?>("period", period is null ? null : ParameterString(period)));
-        query.Add(new KeyValuePair<string, string?>("state", state is null ? null : ParameterString(state)));
-        query.Add(new KeyValuePair<string, string?>("page", page is null ? null : ParameterString(page)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleHostBookingList>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListScheduleBookingsError(error);
-        }
-    }
-
-
-    private static ApiException MapListScheduleBookingsError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListScheduleBookingsStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ListScheduleBookingsStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new ListScheduleBookingsStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new ListScheduleBookingsStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new ListScheduleBookingsStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new ListScheduleBookingsStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new ListScheduleBookingsStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ListScheduleBookingsStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ListScheduleBookingsStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/bookings.</summary>
-    public async Task<SchedulePublicBookingCreated> CreateScheduleBookingAsync(Guid idempotencyKey, SchedulePublicBookingCreate body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings";
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        if (true) request.Headers.TryAddWithoutValidation("Idempotency-Key", ParameterString(idempotencyKey));
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePublicBookingCreated>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapCreateScheduleBookingError(error);
-        }
-    }
-
-
-    private static ApiException MapCreateScheduleBookingError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new CreateScheduleBookingStatus400Exception(error.ResponseBody);
-            case 404: return new CreateScheduleBookingStatus404Exception(error.ResponseBody);
-            case 409: return new CreateScheduleBookingStatus409Exception(error.ResponseBody);
-            case 503: return new CreateScheduleBookingStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/bookings/{id}.</summary>
-    public async Task<JsonElement> GetScheduleBookingAsync(string id, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var poolsterRequestPath = "/pages/{page_id}/markdown";
+        poolsterRequestPath = poolsterRequestPath.Replace("{page_id}", Uri.EscapeDataString(ParameterString(pageId)), StringComparison.Ordinal);
         var query = new List<KeyValuePair<string, string?>>();
         var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
         try
@@ -1507,69 +2348,33 @@ public sealed partial class PoolsterClient
         }
         catch (ApiException error)
         {
-            throw MapGetScheduleBookingError(error);
+            throw MapGetPageMarkdownError(error);
         }
     }
 
 
-    private static ApiException MapGetScheduleBookingError(ApiException error)
+    private static ApiException MapGetPageMarkdownError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 400: return new GetScheduleBookingStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new GetScheduleBookingStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new GetScheduleBookingStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new GetScheduleBookingStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new GetScheduleBookingStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new GetScheduleBookingStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new GetScheduleBookingStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new GetScheduleBookingStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new GetScheduleBookingStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
+            case 400: return new GetPageMarkdownStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new GetPageMarkdownStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new GetPageMarkdownStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new GetPageMarkdownStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new GetPageMarkdownStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new GetPageMarkdownStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new GetPageMarkdownStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new GetPageMarkdownStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new GetPageMarkdownStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }
-    /// <summary>Invokes POST /schedule/bookings/{id}/attendance.</summary>
-    public async Task<ScheduleHostAttendanceResult> MarkScheduleBookingAttendanceAsync(string id, ScheduleHostAttendanceInput body, CancellationToken cancellationToken = default)
+    /// <summary>Invokes POST /pages/{page_id}/move.</summary>
+    public async Task<JsonElement> MovePageAsync(string pageId, PagesPageMove body, CancellationToken cancellationToken = default)
     {
   
-        var poolsterRequestPath = "/schedule/bookings/{id}/attendance";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleHostAttendanceResult>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapMarkScheduleBookingAttendanceError(error);
-        }
-    }
-
-
-    private static ApiException MapMarkScheduleBookingAttendanceError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new MarkScheduleBookingAttendanceStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new MarkScheduleBookingAttendanceStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new MarkScheduleBookingAttendanceStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new MarkScheduleBookingAttendanceStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new MarkScheduleBookingAttendanceStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new MarkScheduleBookingAttendanceStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new MarkScheduleBookingAttendanceStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new MarkScheduleBookingAttendanceStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new MarkScheduleBookingAttendanceStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/bookings/{id}/cancel.</summary>
-    public async Task<JsonElement> CancelScheduleBookingAsync(string id, ScheduleHostCancelInput body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/cancel";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
+        var poolsterRequestPath = "/pages/{page_id}/move";
+        poolsterRequestPath = poolsterRequestPath.Replace("{page_id}", Uri.EscapeDataString(ParameterString(pageId)), StringComparison.Ordinal);
         var query = new List<KeyValuePair<string, string?>>();
         var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
         request.Content = JsonContent.Create(body, options: JsonOptions);
@@ -1579,702 +2384,24 @@ public sealed partial class PoolsterClient
         }
         catch (ApiException error)
         {
-            throw MapCancelScheduleBookingError(error);
+            throw MapMovePageError(error);
         }
     }
 
 
-    private static ApiException MapCancelScheduleBookingError(ApiException error)
+    private static ApiException MapMovePageError(ApiException error)
     {
         switch (error.StatusCode)
         {
-            case 400: return new CancelScheduleBookingStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new CancelScheduleBookingStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new CancelScheduleBookingStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new CancelScheduleBookingStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new CancelScheduleBookingStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new CancelScheduleBookingStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new CancelScheduleBookingStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new CancelScheduleBookingStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new CancelScheduleBookingStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/bookings/{id}/feedback.</summary>
-    public async Task<ScheduleFeedbackResponse> GetScheduleBookingFeedbackAsync(string id, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/feedback";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleFeedbackResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleBookingFeedbackError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleBookingFeedbackError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleBookingFeedbackStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new GetScheduleBookingFeedbackStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new GetScheduleBookingFeedbackStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new GetScheduleBookingFeedbackStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new GetScheduleBookingFeedbackStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new GetScheduleBookingFeedbackStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/bookings/{id}/feedback.</summary>
-    public async Task<ScheduleFeedbackSavedResponse> RateScheduleBookingAsync(string id, ScheduleFeedbackInput body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/feedback";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleFeedbackSavedResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapRateScheduleBookingError(error);
-        }
-    }
-
-
-    private static ApiException MapRateScheduleBookingError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new RateScheduleBookingStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new RateScheduleBookingStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new RateScheduleBookingStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new RateScheduleBookingStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new RateScheduleBookingStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new RateScheduleBookingStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/bookings/{id}/management-link.</summary>
-    public async Task<ScheduleHostManagementLink> CreateScheduleBookingManagementLinkAsync(string id, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/management-link";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleHostManagementLink>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapCreateScheduleBookingManagementLinkError(error);
-        }
-    }
-
-
-    private static ApiException MapCreateScheduleBookingManagementLinkError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new CreateScheduleBookingManagementLinkStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new CreateScheduleBookingManagementLinkStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new CreateScheduleBookingManagementLinkStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new CreateScheduleBookingManagementLinkStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new CreateScheduleBookingManagementLinkStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new CreateScheduleBookingManagementLinkStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new CreateScheduleBookingManagementLinkStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new CreateScheduleBookingManagementLinkStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new CreateScheduleBookingManagementLinkStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/bookings/{id}/reschedule.</summary>
-    public async Task<ScheduleManagedRescheduleResponse> RescheduleScheduleBookingAsync(string id, ScheduleManagedRescheduleInput body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/reschedule";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleManagedRescheduleResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapRescheduleScheduleBookingError(error);
-        }
-    }
-
-
-    private static ApiException MapRescheduleScheduleBookingError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new RescheduleScheduleBookingStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new RescheduleScheduleBookingStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new RescheduleScheduleBookingStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new RescheduleScheduleBookingStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new RescheduleScheduleBookingStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new RescheduleScheduleBookingStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/bookings/{id}/slots.</summary>
-    public async Task<ScheduleManagedSlotsResponse> ListScheduleBookingSlotsAsync(string id, DateOnly date, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/slots";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("date", ParameterString(date)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleManagedSlotsResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListScheduleBookingSlotsError(error);
-        }
-    }
-
-
-    private static ApiException MapListScheduleBookingSlotsError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListScheduleBookingSlotsStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ListScheduleBookingSlotsStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new ListScheduleBookingSlotsStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new ListScheduleBookingSlotsStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ListScheduleBookingSlotsStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ListScheduleBookingSlotsStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/bookings/{id}/status.</summary>
-    public async Task<SchedulePublicBookingStatus> GetScheduleBookingStatusAsync(string id, string workspace, string eventValue, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/bookings/{id}/status";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("workspace", ParameterString(workspace)));
-        query.Add(new KeyValuePair<string, string?>("event", ParameterString(eventValue)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePublicBookingStatus>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleBookingStatusError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleBookingStatusError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleBookingStatusStatus400Exception(error.ResponseBody);
-            case 401: return new GetScheduleBookingStatusStatus401Exception(error.ResponseBody);
-            case 409: return new GetScheduleBookingStatusStatus409Exception(error.ResponseBody);
-            case 503: return new GetScheduleBookingStatusStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/event-types.</summary>
-    public async Task<ScheduleEventTypeList> ListScheduleEventTypesAsync(string? hostId = default, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types";
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("host_id", hostId is null ? null : ParameterString(hostId)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleEventTypeList>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListScheduleEventTypesError(error);
-        }
-    }
-
-
-    private static ApiException MapListScheduleEventTypesError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListScheduleEventTypesStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ListScheduleEventTypesStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new ListScheduleEventTypesStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new ListScheduleEventTypesStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new ListScheduleEventTypesStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new ListScheduleEventTypesStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new ListScheduleEventTypesStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ListScheduleEventTypesStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ListScheduleEventTypesStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/event-types.</summary>
-    public async Task<ScheduleSaveResult> CreateScheduleEventTypeAsync(ScheduleEventTypeCreate body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types";
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleSaveResult>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapCreateScheduleEventTypeError(error);
-        }
-    }
-
-
-    private static ApiException MapCreateScheduleEventTypeError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new CreateScheduleEventTypeStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new CreateScheduleEventTypeStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new CreateScheduleEventTypeStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new CreateScheduleEventTypeStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new CreateScheduleEventTypeStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new CreateScheduleEventTypeStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new CreateScheduleEventTypeStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new CreateScheduleEventTypeStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new CreateScheduleEventTypeStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/event-types/{id}.</summary>
-    public async Task<ScheduleEventTypeItem> GetScheduleEventTypeAsync(string id, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types/{id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleEventTypeItem>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleEventTypeError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleEventTypeError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleEventTypeStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new GetScheduleEventTypeStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new GetScheduleEventTypeStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new GetScheduleEventTypeStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new GetScheduleEventTypeStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new GetScheduleEventTypeStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new GetScheduleEventTypeStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new GetScheduleEventTypeStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new GetScheduleEventTypeStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes PUT /schedule/event-types/{id}.</summary>
-    public async Task<ScheduleSaveResult> ReplaceScheduleEventTypeAsync(string id, ScheduleEventTypeUpdate body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types/{id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Put, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleSaveResult>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapReplaceScheduleEventTypeError(error);
-        }
-    }
-
-
-    private static ApiException MapReplaceScheduleEventTypeError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ReplaceScheduleEventTypeStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ReplaceScheduleEventTypeStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new ReplaceScheduleEventTypeStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new ReplaceScheduleEventTypeStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new ReplaceScheduleEventTypeStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new ReplaceScheduleEventTypeStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new ReplaceScheduleEventTypeStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ReplaceScheduleEventTypeStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ReplaceScheduleEventTypeStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/event-types/{id}/private-links.</summary>
-    public async Task<SchedulePrivateLinkList> ListSchedulePrivateLinksAsync(string id, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types/{id}/private-links";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePrivateLinkList>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListSchedulePrivateLinksError(error);
-        }
-    }
-
-
-    private static ApiException MapListSchedulePrivateLinksError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListSchedulePrivateLinksStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ListSchedulePrivateLinksStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new ListSchedulePrivateLinksStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new ListSchedulePrivateLinksStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new ListSchedulePrivateLinksStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new ListSchedulePrivateLinksStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new ListSchedulePrivateLinksStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ListSchedulePrivateLinksStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ListSchedulePrivateLinksStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes POST /schedule/event-types/{id}/private-links.</summary>
-    public async Task<SchedulePrivateLinkIssued> IssueSchedulePrivateLinkAsync(string id, SchedulePrivateLinkIssue body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types/{id}/private-links";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Post, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePrivateLinkIssued>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapIssueSchedulePrivateLinkError(error);
-        }
-    }
-
-
-    private static ApiException MapIssueSchedulePrivateLinkError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new IssueSchedulePrivateLinkStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new IssueSchedulePrivateLinkStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new IssueSchedulePrivateLinkStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new IssueSchedulePrivateLinkStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new IssueSchedulePrivateLinkStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new IssueSchedulePrivateLinkStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new IssueSchedulePrivateLinkStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new IssueSchedulePrivateLinkStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new IssueSchedulePrivateLinkStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes DELETE /schedule/event-types/{id}/private-links/{link_id}.</summary>
-    public async Task<SchedulePrivateLinkRevoked> RevokeSchedulePrivateLinkAsync(string id, string linkId, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/event-types/{id}/private-links/{link_id}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{id}", Uri.EscapeDataString(ParameterString(id)), StringComparison.Ordinal);
-        poolsterRequestPath = poolsterRequestPath.Replace("{link_id}", Uri.EscapeDataString(ParameterString(linkId)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Delete, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<SchedulePrivateLinkRevoked>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapRevokeSchedulePrivateLinkError(error);
-        }
-    }
-
-
-    private static ApiException MapRevokeSchedulePrivateLinkError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new RevokeSchedulePrivateLinkStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new RevokeSchedulePrivateLinkStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new RevokeSchedulePrivateLinkStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new RevokeSchedulePrivateLinkStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new RevokeSchedulePrivateLinkStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new RevokeSchedulePrivateLinkStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new RevokeSchedulePrivateLinkStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new RevokeSchedulePrivateLinkStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new RevokeSchedulePrivateLinkStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/hosts/{actor}.</summary>
-    public async Task<ScheduleConfiguration> GetScheduleHostAsync(string actor, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/hosts/{actor}";
-        poolsterRequestPath = poolsterRequestPath.Replace("{actor}", Uri.EscapeDataString(ParameterString(actor)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleConfiguration>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleHostError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleHostError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleHostStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new GetScheduleHostStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new GetScheduleHostStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new GetScheduleHostStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new GetScheduleHostStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new GetScheduleHostStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new GetScheduleHostStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new GetScheduleHostStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new GetScheduleHostStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/hosts/{actor}/booking-limits.</summary>
-    public async Task<ScheduleHostCapacityPolicyRead> GetScheduleHostBookingLimitsAsync(string actor, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/hosts/{actor}/booking-limits";
-        poolsterRequestPath = poolsterRequestPath.Replace("{actor}", Uri.EscapeDataString(ParameterString(actor)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleHostCapacityPolicyRead>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleHostBookingLimitsError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleHostBookingLimitsError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleHostBookingLimitsStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new GetScheduleHostBookingLimitsStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new GetScheduleHostBookingLimitsStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new GetScheduleHostBookingLimitsStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new GetScheduleHostBookingLimitsStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new GetScheduleHostBookingLimitsStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new GetScheduleHostBookingLimitsStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new GetScheduleHostBookingLimitsStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new GetScheduleHostBookingLimitsStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes PUT /schedule/hosts/{actor}/booking-limits.</summary>
-    public async Task<ScheduleHostCapacityPolicy> UpdateScheduleHostBookingLimitsAsync(string actor, ScheduleHostCapacityPolicyInput body, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/hosts/{actor}/booking-limits";
-        poolsterRequestPath = poolsterRequestPath.Replace("{actor}", Uri.EscapeDataString(ParameterString(actor)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Put, poolsterRequestPath, query);
-        request.Content = JsonContent.Create(body, options: JsonOptions);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleHostCapacityPolicy>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapUpdateScheduleHostBookingLimitsError(error);
-        }
-    }
-
-
-    private static ApiException MapUpdateScheduleHostBookingLimitsError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new UpdateScheduleHostBookingLimitsStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new UpdateScheduleHostBookingLimitsStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new UpdateScheduleHostBookingLimitsStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 404: return new UpdateScheduleHostBookingLimitsStatus404Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 409: return new UpdateScheduleHostBookingLimitsStatus409Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new UpdateScheduleHostBookingLimitsStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new UpdateScheduleHostBookingLimitsStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new UpdateScheduleHostBookingLimitsStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new UpdateScheduleHostBookingLimitsStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/hosts/{actor}/insights.</summary>
-    public async Task<ScheduleInsightReport> GetScheduleHostInsightsAsync(string actor, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/hosts/{actor}/insights";
-        poolsterRequestPath = poolsterRequestPath.Replace("{actor}", Uri.EscapeDataString(ParameterString(actor)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("from", ParameterString(from)));
-        query.Add(new KeyValuePair<string, string?>("to", ParameterString(to)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleInsightReport>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapGetScheduleHostInsightsError(error);
-        }
-    }
-
-
-    private static ApiException MapGetScheduleHostInsightsError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new GetScheduleHostInsightsStatus400Exception(error.ResponseBody);
-            case 401: return new GetScheduleHostInsightsStatus401Exception(error.ResponseBody);
-            case 403: return new GetScheduleHostInsightsStatus403Exception(error.ResponseBody);
-            case 503: return new GetScheduleHostInsightsStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/hosts/{actor}/insights/export.</summary>
-    public async Task<byte[]> ExportScheduleHostInsightsCsvAsync(string actor, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/hosts/{actor}/insights/export";
-        poolsterRequestPath = poolsterRequestPath.Replace("{actor}", Uri.EscapeDataString(ParameterString(actor)), StringComparison.Ordinal);
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("from", ParameterString(from)));
-        query.Add(new KeyValuePair<string, string?>("to", ParameterString(to)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendBytesAsync(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapExportScheduleHostInsightsCsvError(error);
-        }
-    }
-
-
-    private static ApiException MapExportScheduleHostInsightsCsvError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ExportScheduleHostInsightsCsvStatus400Exception(error.ResponseBody);
-            case 401: return new ExportScheduleHostInsightsCsvStatus401Exception(error.ResponseBody);
-            case 403: return new ExportScheduleHostInsightsCsvStatus403Exception(error.ResponseBody);
-            case 503: return new ExportScheduleHostInsightsCsvStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/notification-history.</summary>
-    public async Task<ScheduleNotificationHistoryResponse> ListScheduleNotificationHistoryAsync(string bookingId, CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/notification-history";
-        var query = new List<KeyValuePair<string, string?>>();
-        query.Add(new KeyValuePair<string, string?>("bookingId", ParameterString(bookingId)));
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleNotificationHistoryResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListScheduleNotificationHistoryError(error);
-        }
-    }
-
-
-    private static ApiException MapListScheduleNotificationHistoryError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListScheduleNotificationHistoryStatus400Exception(error.ResponseBody);
-            case 401: return new ListScheduleNotificationHistoryStatus401Exception(error.ResponseBody);
-            case 403: return new ListScheduleNotificationHistoryStatus403Exception(error.ResponseBody);
-            case 503: return new ListScheduleNotificationHistoryStatus503Exception(error.ResponseBody);
-            default: return error;
-        }
-    }
-    /// <summary>Invokes GET /schedule/notification-senders.</summary>
-    public async Task<ScheduleNotificationSenderListResponse> ListScheduleNotificationSendersAsync(CancellationToken cancellationToken = default)
-    {
-  
-        var poolsterRequestPath = "/schedule/notification-senders";
-        var query = new List<KeyValuePair<string, string?>>();
-        var request = CreateRequest(HttpMethod.Get, poolsterRequestPath, query);
-        try
-        {
-        return await SendWithRetryAsync<ScheduleNotificationSenderListResponse>(request, cancellationToken).ConfigureAwait(false);
-        }
-        catch (ApiException error)
-        {
-            throw MapListScheduleNotificationSendersError(error);
-        }
-    }
-
-
-    private static ApiException MapListScheduleNotificationSendersError(ApiException error)
-    {
-        switch (error.StatusCode)
-        {
-            case 400: return new ListScheduleNotificationSendersStatus400Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 401: return new ListScheduleNotificationSendersStatus401Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 403: return new ListScheduleNotificationSendersStatus403Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 413: return new ListScheduleNotificationSendersStatus413Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 415: return new ListScheduleNotificationSendersStatus415Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 422: return new ListScheduleNotificationSendersStatus422Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
-            case 503: return new ListScheduleNotificationSendersStatus503Exception(error.ResponseBody, TryDeserializeError<ScheduleApiError>(error.ResponseBody));
+            case 400: return new MovePageStatus400Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 401: return new MovePageStatus401Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 403: return new MovePageStatus403Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 404: return new MovePageStatus404Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 409: return new MovePageStatus409Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 413: return new MovePageStatus413Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 415: return new MovePageStatus415Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 429: return new MovePageStatus429Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
+            case 503: return new MovePageStatus503Exception(error.ResponseBody, TryDeserializeError<PagesApiError>(error.ResponseBody));
             default: return error;
         }
     }

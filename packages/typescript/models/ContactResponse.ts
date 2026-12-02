@@ -5,9 +5,11 @@
  */
 
 import type { Contact } from './Contact.js'
+import type { ContactConfirmation } from './ContactConfirmation.js'
 
 export type ContactResponse = {
   api_version: string
+  confirmation?: null | ContactConfirmation
   data: Contact
   [key: string]: unknown
 }

@@ -162,7 +162,7 @@ func decodeGetScheduleBookingError(requestError error) error {
 }
 
 // GetScheduleBooking invokes GET /schedule/bookings/{id}.
-func (client *Client) GetScheduleBooking(ctx context.Context, input *GetScheduleBookingRequest) (*json.RawMessage, error) {
+func (client *Client) GetScheduleBooking(ctx context.Context, input *GetScheduleBookingRequest) (*ScheduleHostBookingDetail, error) {
 	if input == nil {
 		input = &GetScheduleBookingRequest{}
 	}
@@ -175,7 +175,7 @@ func (client *Client) GetScheduleBooking(ctx context.Context, input *GetSchedule
 	if err != nil {
 		return nil, decodeGetScheduleBookingError(err)
 	}
-	var response json.RawMessage
+	var response ScheduleHostBookingDetail
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeGetScheduleBookingError(err)
 	}

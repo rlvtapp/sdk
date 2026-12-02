@@ -5,14 +5,14 @@
  */
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
-import type { ScheduleHostCapacityPolicy } from '../ScheduleHostCapacityPolicy.js'
 import type { ScheduleHostCapacityPolicyInput } from '../ScheduleHostCapacityPolicyInput.js'
+import type { ScheduleHostCapacityPolicyResponse } from '../ScheduleHostCapacityPolicyResponse.js'
 
 export type UpdateScheduleHostBookingLimitsPath = {
   actor: string
 }
 
-export type UpdateScheduleHostBookingLimitsStatus200 = ScheduleHostCapacityPolicy
+export type UpdateScheduleHostBookingLimitsStatus200 = ScheduleHostCapacityPolicyResponse
 
 export type UpdateScheduleHostBookingLimitsStatus400 = ScheduleApiError
 

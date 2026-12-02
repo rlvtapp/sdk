@@ -29,6 +29,12 @@ defmodule RelevateSdk.Resources.Inboxes.Chunk0000 do
   @spec get_email_inbox(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def get_email_inbox(client, options \\ []), do: API.get_email_inbox(client, options)
 
+  @spec add_email_inbox_alias(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def add_email_inbox_alias(client, options \\ []), do: API.add_email_inbox_alias(client, options)
+
+  @spec remove_email_inbox_alias(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def remove_email_inbox_alias(client, options \\ []), do: API.remove_email_inbox_alias(client, options)
+
   @spec send_email_inbox_message(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def send_email_inbox_message(client, options \\ []), do: API.send_email_inbox_message(client, options)
 

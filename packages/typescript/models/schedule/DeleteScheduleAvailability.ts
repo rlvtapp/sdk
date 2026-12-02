@@ -6,13 +6,13 @@
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
 import type { ScheduleAvailabilityDelete } from '../ScheduleAvailabilityDelete.js'
-import type { ScheduleSaveResult } from '../ScheduleSaveResult.js'
+import type { ScheduleDeleteResult } from '../ScheduleDeleteResult.js'
 
 export type DeleteScheduleAvailabilityPath = {
   id: string
 }
 
-export type DeleteScheduleAvailabilityStatus200 = ScheduleSaveResult
+export type DeleteScheduleAvailabilityStatus200 = ScheduleDeleteResult
 
 export type DeleteScheduleAvailabilityStatus400 = ScheduleApiError
 

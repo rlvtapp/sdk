@@ -161,7 +161,7 @@ func decodeCreateScheduleAvailabilityError(requestError error) error {
 }
 
 // CreateScheduleAvailability invokes POST /schedule/schedules.
-func (client *Client) CreateScheduleAvailability(ctx context.Context, input *CreateScheduleAvailabilityRequest) (*ScheduleSaveResult, error) {
+func (client *Client) CreateScheduleAvailability(ctx context.Context, input *CreateScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
 	if input == nil {
 		input = &CreateScheduleAvailabilityRequest{}
 	}
@@ -173,7 +173,7 @@ func (client *Client) CreateScheduleAvailability(ctx context.Context, input *Cre
 	if err != nil {
 		return nil, decodeCreateScheduleAvailabilityError(err)
 	}
-	var response ScheduleSaveResult
+	var response ScheduleAvailabilityItem
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeCreateScheduleAvailabilityError(err)
 	}

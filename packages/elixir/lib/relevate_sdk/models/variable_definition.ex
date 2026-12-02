@@ -5,11 +5,10 @@ defmodule RelevateSdk.Models.VariableDefinition do
   alias RelevateSdk.JSON
 
   @enforce_keys [:name]
-  defstruct [:description, :example, :fallback, :name, :required, :type, poolster_present_fields: nil, additional_properties: %{}]
+  defstruct [:description, :fallback, :name, :required, :type, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     description: String.t() | nil | nil,
-    example: String.t() | nil | nil,
     fallback: String.t() | nil | nil,
     name: String.t(),
     required: boolean() | nil,
@@ -22,7 +21,6 @@ defmodule RelevateSdk.Models.VariableDefinition do
   def to_map(model) do
     [
       {"description", model.description},
-      {"example", model.example},
       {"fallback", model.fallback},
       {"name", model.name},
       {"required", model.required},
@@ -30,14 +28,14 @@ defmodule RelevateSdk.Models.VariableDefinition do
     ]
     |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["name"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["description", "example", "fallback", "name", "required", "type"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["description", "fallback", "name", "required", "type"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["description", "example", "fallback", "name", "required", "type"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["description", "fallback", "name", "required", "type"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -45,13 +43,12 @@ defmodule RelevateSdk.Models.VariableDefinition do
   def from_map(map) when is_map(map) do
     %__MODULE__{
       description: Map.get(map, "description"),
-      example: Map.get(map, "example"),
       fallback: Map.get(map, "fallback"),
       name: Map.get(map, "name"),
       required: Map.get(map, "required"),
       type: Map.get(map, "type"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["description", "example", "fallback", "name", "required", "type"]),
+      additional_properties: Map.drop(map, ["description", "fallback", "name", "required", "type"]),
     }
   end
   def from_map(value), do: value

@@ -4,13 +4,19 @@ defmodule RelevateSdk.Models.Webhook do
   @moduledoc "Generated model for Webhook."
   alias RelevateSdk.JSON
 
-  @enforce_keys [:created_at, :event_types, :id, :status, :updated_at, :url]
-  defstruct [:created_at, :event_types, :id, :status, :updated_at, :url, poolster_present_fields: nil, additional_properties: %{}]
+  @enforce_keys [:created_at, :description, :event_types, :filters, :id, :status, :updated_at, :url]
+  defstruct [:created_at, :description, :event_types, :failing_since, :filters, :id, :last_success_at, :off_reason, :previous_secret_until, :status, :updated_at, :url, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     created_at: String.t(),
+    description: String.t(),
     event_types: [String.t()],
+    failing_since: String.t() | nil | nil,
+    filters: %{optional(String.t()) => [String.t()]},
     id: String.t(),
+    last_success_at: String.t() | nil | nil,
+    off_reason: String.t() | nil | nil,
+    previous_secret_until: String.t() | nil | nil,
     status: String.t(),
     updated_at: String.t(),
     url: String.t(),
@@ -22,22 +28,28 @@ defmodule RelevateSdk.Models.Webhook do
   def to_map(model) do
     [
       {"created_at", model.created_at},
+      {"description", model.description},
       {"event_types", model.event_types},
+      {"failing_since", model.failing_since},
+      {"filters", model.filters},
       {"id", model.id},
+      {"last_success_at", model.last_success_at},
+      {"off_reason", model.off_reason},
+      {"previous_secret_until", model.previous_secret_until},
       {"status", model.status},
       {"updated_at", model.updated_at},
       {"url", model.url},
     ]
-    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["created_at", "event_types", "id", "status", "updated_at", "url"] and key not in (model.poolster_present_fields || []) end)
+    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["created_at", "description", "event_types", "filters", "id", "status", "updated_at", "url"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["created_at", "event_types", "id", "status", "updated_at", "url"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["created_at", "description", "event_types", "failing_since", "filters", "id", "last_success_at", "off_reason", "previous_secret_until", "status", "updated_at", "url"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["created_at", "event_types", "id", "status", "updated_at", "url"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["created_at", "description", "event_types", "failing_since", "filters", "id", "last_success_at", "off_reason", "previous_secret_until", "status", "updated_at", "url"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -45,13 +57,19 @@ defmodule RelevateSdk.Models.Webhook do
   def from_map(map) when is_map(map) do
     %__MODULE__{
       created_at: Map.get(map, "created_at"),
+      description: Map.get(map, "description"),
       event_types: case Map.get(map, "event_types") do nil -> nil; items when is_list(items) -> Enum.map(items, fn item -> item end); other -> other end,
+      failing_since: Map.get(map, "failing_since"),
+      filters: Map.get(map, "filters"),
       id: Map.get(map, "id"),
+      last_success_at: Map.get(map, "last_success_at"),
+      off_reason: Map.get(map, "off_reason"),
+      previous_secret_until: Map.get(map, "previous_secret_until"),
       status: Map.get(map, "status"),
       updated_at: Map.get(map, "updated_at"),
       url: Map.get(map, "url"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["created_at", "event_types", "id", "status", "updated_at", "url"]),
+      additional_properties: Map.drop(map, ["created_at", "description", "event_types", "failing_since", "filters", "id", "last_success_at", "off_reason", "previous_secret_until", "status", "updated_at", "url"]),
     }
   end
   def from_map(value), do: value

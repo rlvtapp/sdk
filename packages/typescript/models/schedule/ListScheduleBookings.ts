@@ -11,7 +11,8 @@ export type ListScheduleBookingsQuery = {
   host_id?: string
   period?: 'upcoming' | 'past' | 'all'
   state?: 'processing' | 'confirmed' | 'rescheduling' | 'cancelling' | 'cancelled' | 'failed' | 'needs_attention'
-  page?: number
+  limit?: number
+  after?: string
 }
 
 export type ListScheduleBookingsStatus200 = ScheduleHostBookingList

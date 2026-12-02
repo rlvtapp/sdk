@@ -3,7 +3,7 @@
   "openapi": {
     "input": "./specs/openapi.json",
     "name": "Relevate",
-    "version": "0.2.1"
+    "version": "0.3.0"
   },
   "output": {
     "path": "./packages"
@@ -21,6 +21,9 @@
           "name": "sdk",
           "transport": "fetch",
           "client_name": "Relevate"
+        },
+        {
+          "name": "webhooks"
         },
         {
           "name": "tanstack-react-query",
@@ -49,7 +52,7 @@
         "schema_version": 1,
         "language": "typescript",
         "name": "@relevate/sdk",
-        "version": "0.2.1",
+        "version": "0.3.0",
         "build": [
           {
             "program": "npm",
@@ -82,6 +85,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -92,6 +98,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -102,6 +111,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -112,6 +124,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -122,6 +137,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -132,6 +150,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -142,6 +163,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },
@@ -152,6 +176,9 @@
       "plugins": [
         {
           "name": "sdk"
+        },
+        {
+          "name": "webhooks"
         }
       ]
     },

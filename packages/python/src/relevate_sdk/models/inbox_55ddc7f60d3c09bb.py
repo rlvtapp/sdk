@@ -8,9 +8,13 @@ from ._model_codec import decode_model_value
 if TYPE_CHECKING:
     from typing import TypeAlias
 
+if TYPE_CHECKING:
+    from . import InboxAlias
+
 @dataclass
 class Inbox:
     address: str
+    aliases: list[InboxAlias]
     can_send: bool
     created_at: str
     created_via: str
@@ -33,6 +37,7 @@ class Inbox:
     def from_dict(cls, value: dict[str, Any]) -> "Inbox":
         instance = cls(
             address=value["address"],
+            aliases=decode_model_value(value["aliases"], ("array", ("ref", "InboxAlias"))),
             can_send=value["can_send"],
             created_at=value["created_at"],
             created_via=value["created_via"],
@@ -48,7 +53,7 @@ class Inbox:
             status=value["status"],
             updated_at=value["updated_at"],
             visibility=value["visibility"],
-            additional_properties={key: item for key, item in value.items() if key not in ["address", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["address", "aliases", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

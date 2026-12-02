@@ -20,44 +20,54 @@ public class WebhooksResourcePart000 {
 
     protected WebhooksResourcePart000(Client client) { this.client = client; }
 
-    public WebhookListResponse listEmail() {
+    public WebhookListResponse list() {
   
-        return client.listEmailWebhooks();
+        return client.listWebhooks();
     }
 
-    public CreateWebhookResponse createEmail(Client.CreateEmailWebhookRequest input) {
+    public WebhookSecretResponse create(Client.CreateWebhookRequest input) {
   
-        return client.createEmailWebhook(input);
+        return client.createWebhook(input);
     }
 
-    public void deleteEmail(Client.DeleteEmailWebhookRequest input) {
+    public WebhookDeleteResponse delete(Client.DeleteWebhookRequest input) {
   
-        client.deleteEmailWebhook(input);
+        return client.deleteWebhook(input);
     }
 
-    public WebhookResponse updateEmail(Client.UpdateEmailWebhookRequest input) {
+    public WebhookResponse get(Client.GetWebhookRequest input) {
   
-        return client.updateEmailWebhook(input);
+        return client.getWebhook(input);
     }
 
-    public WebhookDeliveryListResponse listEmailWebhookDeliveries(Client.ListEmailWebhookDeliveriesRequest input) {
+    public WebhookResponse update(Client.UpdateWebhookRequest input) {
   
-        return client.listEmailWebhookDeliveries(input);
+        return client.updateWebhook(input);
     }
 
-    public void replayEmailWebhookDelivery(Client.ReplayEmailWebhookDeliveryRequest input) {
+    public WebhookDeliveryListResponse listWebhookDeliveries(Client.ListWebhookDeliveriesRequest input) {
   
-        client.replayEmailWebhookDelivery(input);
+        return client.listWebhookDeliveries(input);
     }
 
-    public void replayEmailWebhookRange(Client.ReplayEmailWebhookRangeRequest input) {
+    public WebhookDeliveryResponse replayWebhookDelivery(Client.ReplayWebhookDeliveryRequest input) {
   
-        client.replayEmailWebhookRange(input);
+        return client.replayWebhookDelivery(input);
     }
 
-    public void rotateEmailWebhookSecret(Client.RotateEmailWebhookSecretRequest input) {
+    public WebhookReplayResponse replayFailedWebhookDeliveries(Client.ReplayFailedWebhookDeliveriesRequest input) {
   
-        client.rotateEmailWebhookSecret(input);
+        return client.replayFailedWebhookDeliveries(input);
+    }
+
+    public WebhookSecretResponse rotateWebhookSecret(Client.RotateWebhookSecretRequest input) {
+  
+        return client.rotateWebhookSecret(input);
+    }
+
+    public WebhookTestResponse sendWebhookTest(Client.SendWebhookTestRequest input) {
+  
+        return client.sendWebhookTest(input);
     }
 
 }

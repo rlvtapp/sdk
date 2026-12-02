@@ -9,6 +9,8 @@ import type { ScheduleAvailabilityList } from '../ScheduleAvailabilityList.js'
 
 export type ListScheduleSchedulesQuery = {
   host_id?: string
+  limit?: number
+  after?: string
 }
 
 export type ListScheduleSchedulesStatus200 = ScheduleAvailabilityList

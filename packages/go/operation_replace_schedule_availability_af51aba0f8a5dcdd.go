@@ -163,7 +163,7 @@ func decodeReplaceScheduleAvailabilityError(requestError error) error {
 }
 
 // ReplaceScheduleAvailability invokes PUT /schedule/schedules/{id}.
-func (client *Client) ReplaceScheduleAvailability(ctx context.Context, input *ReplaceScheduleAvailabilityRequest) (*ScheduleSaveResult, error) {
+func (client *Client) ReplaceScheduleAvailability(ctx context.Context, input *ReplaceScheduleAvailabilityRequest) (*ScheduleAvailabilityItem, error) {
 	if input == nil {
 		input = &ReplaceScheduleAvailabilityRequest{}
 	}
@@ -176,7 +176,7 @@ func (client *Client) ReplaceScheduleAvailability(ctx context.Context, input *Re
 	if err != nil {
 		return nil, decodeReplaceScheduleAvailabilityError(err)
 	}
-	var response ScheduleSaveResult
+	var response ScheduleAvailabilityItem
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeReplaceScheduleAvailabilityError(err)
 	}

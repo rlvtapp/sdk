@@ -15,9 +15,12 @@ final class CreateContact implements JsonSerializable
     public function __construct(
         public readonly string $email,
         public readonly ?array $attributes = null,
+        public readonly mixed $consent = null,
         public readonly ?string $firstName = null,
         public readonly ?string $lastName = null,
         public readonly ?string $locale = null,
+        public readonly mixed $marketingStatus = null,
+        public readonly ?array $topics = null,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
     }
@@ -27,11 +30,14 @@ final class CreateContact implements JsonSerializable
     {
         $instance = new self(
             attributes: array_key_exists('attributes', $data) && $data['attributes'] !== null ? ($data['attributes'] === null ? null : $data['attributes']) : null,
+            consent: array_key_exists('consent', $data) && $data['consent'] !== null ? $data['consent'] : null,
             email: (string) $data['email'],
             firstName: array_key_exists('first_name', $data) && $data['first_name'] !== null ? ($data['first_name'] === null ? null : (string) $data['first_name']) : null,
             lastName: array_key_exists('last_name', $data) && $data['last_name'] !== null ? ($data['last_name'] === null ? null : (string) $data['last_name']) : null,
             locale: array_key_exists('locale', $data) && $data['locale'] !== null ? ($data['locale'] === null ? null : (string) $data['locale']) : null,
-            additionalProperties: array_diff_key($data, array_fill_keys(['attributes', 'email', 'first_name', 'last_name', 'locale'], true)),
+            marketingStatus: array_key_exists('marketing_status', $data) && $data['marketing_status'] !== null ? $data['marketing_status'] : null,
+            topics: array_key_exists('topics', $data) && $data['topics'] !== null ? ($data['topics'] === null ? null : array_map(static fn (mixed $item): mixed => TopicChoice::fromArray($item), $data['topics'])) : null,
+            additionalProperties: array_diff_key($data, array_fill_keys(['attributes', 'consent', 'email', 'first_name', 'last_name', 'locale', 'marketing_status', 'topics'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -41,7 +47,7 @@ final class CreateContact implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['attributes', 'email', 'first_name', 'last_name', 'locale'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['attributes', 'consent', 'email', 'first_name', 'last_name', 'locale', 'marketing_status', 'topics'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -51,12 +57,15 @@ final class CreateContact implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['attributes', 'email', 'first_name', 'last_name', 'locale'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['attributes', 'consent', 'email', 'first_name', 'last_name', 'locale', 'marketing_status', 'topics'], true));
         if ($this->attributes !== null || in_array('attributes', $this->poolsterPresentFields ?? [], true)) { $value['attributes'] = $this->attributes; }
+        if ($this->consent !== null || in_array('consent', $this->poolsterPresentFields ?? [], true)) { $value['consent'] = $this->consent; }
         $value['email'] = $this->email;
         if ($this->firstName !== null || in_array('first_name', $this->poolsterPresentFields ?? [], true)) { $value['first_name'] = $this->firstName; }
         if ($this->lastName !== null || in_array('last_name', $this->poolsterPresentFields ?? [], true)) { $value['last_name'] = $this->lastName; }
         if ($this->locale !== null || in_array('locale', $this->poolsterPresentFields ?? [], true)) { $value['locale'] = $this->locale; }
+        if ($this->marketingStatus !== null || in_array('marketing_status', $this->poolsterPresentFields ?? [], true)) { $value['marketing_status'] = $this->marketingStatus; }
+        if ($this->topics !== null || in_array('topics', $this->poolsterPresentFields ?? [], true)) { $value['topics'] = $this->topics; }
         return (object) $value;
     }
 }

@@ -8,4 +8,4 @@ then:
   header:
     - name: 'content-type'
       value: 'application/json'
-  json_body: '{"api_version":"mock","data":{"enabled":false,"notifyHost":false,"projectId":"mock","reminder1h":false,"reminder24h":false,"senderIdentityId":"mock"}}'
+  json_body: '{"api_version":"mock","data":{"enabled":false,"notifyHost":false,"projectId":"mock","senderIdentityId":"mock"}}'

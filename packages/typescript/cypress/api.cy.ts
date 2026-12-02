@@ -6,6 +6,15 @@ export {};
 const baseUrl = Cypress.env('API_BASE_URL') ?? "http://localhost:3000";
 
 describe("Relevate API", () => {
+  it.skip("calls DELETE /blocks/{block_id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /blocks/{block_id}", () => {
+    cy.request({ method: "GET", url: baseUrl + "/blocks/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls PATCH /blocks/{block_id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /blocks/{block_id}/children", () => {
+    cy.request({ method: "GET", url: baseUrl + "/blocks/sample/children", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls PATCH /blocks/{block_id}/children", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /crm/lists", () => {
     cy.request({ method: "GET", url: baseUrl + "/crm/lists", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
@@ -93,6 +102,26 @@ describe("Relevate API", () => {
   it("calls GET /email/auth-check", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/auth-check", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
+  it("calls GET /email/campaigns", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/campaigns", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls POST /email/campaigns", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /email/campaigns/options", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/campaigns/options", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it("calls GET /email/campaigns/{campaign_id}", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/campaigns/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls PATCH /email/campaigns/{campaign_id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /email/campaigns/{campaign_id}/audience", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/campaigns/sample/audience", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls POST /email/campaigns/{campaign_id}/cancel", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /email/campaigns/{campaign_id}/duplicate", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /email/campaigns/{campaign_id}/resend", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /email/campaigns/{campaign_id}/review", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /email/campaigns/{campaign_id}/schedule", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /email/campaigns/{campaign_id}/unschedule", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /email/contacts", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/contacts", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
@@ -103,6 +132,10 @@ describe("Relevate API", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/contacts/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
   it.skip("calls PATCH /email/contacts/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /email/contacts/{id}/topics", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/contacts/sample/topics", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls PATCH /email/contacts/{id}/topics", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /email/domains", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/domains", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
@@ -146,6 +179,8 @@ describe("Relevate API", () => {
   it("calls GET /email/inboxes/{inbox_id}", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/inboxes/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
+  it.skip("calls POST /email/inboxes/{inbox_id}/aliases", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls DELETE /email/inboxes/{inbox_id}/aliases/{alias_id}", () => {}); // Enable this operation explicitly for a disposable test API.
   it.skip("calls POST /email/inboxes/{inbox_id}/messages", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /email/inboxes/{inbox_id}/threads", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/inboxes/sample/threads", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
@@ -194,45 +229,40 @@ describe("Relevate API", () => {
   it.skip("calls PATCH /email/threads/{thread_id}", () => {}); // Enable this operation explicitly for a disposable test API.
   it.skip("calls POST /email/threads/{thread_id}/notes", () => {}); // Enable this operation explicitly for a disposable test API.
   it.skip("calls POST /email/threads/{thread_id}/read", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /email/topics", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/topics", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls POST /email/topics", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /email/topics/{id}", () => {
+    cy.request({ method: "GET", url: baseUrl + "/email/topics/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  });
+  it.skip("calls PATCH /email/topics/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /email/usage", () => {
     cy.request({ method: "GET", url: baseUrl + "/email/usage", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it("calls GET /email/webhooks", () => {
-    cy.request({ method: "GET", url: baseUrl + "/email/webhooks", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it.skip("calls POST /pages", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /pages/comments", () => {
+    cy.request({ method: "GET", url: baseUrl + "/pages/comments", qs: {"block_id":"sample"}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it.skip("calls POST /email/webhooks", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls DELETE /email/webhooks/{webhook_id}", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls PATCH /email/webhooks/{webhook_id}", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /email/webhooks/{webhook_id}/deliveries", () => {
-    cy.request({ method: "GET", url: baseUrl + "/email/webhooks/sample/deliveries", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it.skip("calls POST /pages/comments", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /pages/search", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /pages/{page_id}", () => {
+    cy.request({ method: "GET", url: baseUrl + "/pages/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it.skip("calls POST /email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls POST /email/webhooks/{webhook_id}/replay", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls POST /email/webhooks/{webhook_id}/rotate-secret", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/booking-pages/{workspace}/{event}", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/booking-pages/sample/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it.skip("calls PATCH /pages/{page_id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /pages/{page_id}/markdown", () => {
+    cy.request({ method: "GET", url: baseUrl + "/pages/sample/markdown", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
+  it.skip("calls POST /pages/{page_id}/move", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /schedule/bookings", () => {
     cy.request({ method: "GET", url: baseUrl + "/schedule/bookings", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it.skip("calls POST /schedule/bookings", () => {}); // Enable this operation explicitly for a disposable test API.
   it("calls GET /schedule/bookings/{id}", () => {
     cy.request({ method: "GET", url: baseUrl + "/schedule/bookings/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
   it.skip("calls POST /schedule/bookings/{id}/attendance", () => {}); // Enable this operation explicitly for a disposable test API.
   it.skip("calls POST /schedule/bookings/{id}/cancel", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/bookings/{id}/feedback", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/bookings/sample/feedback", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
-  });
-  it.skip("calls POST /schedule/bookings/{id}/feedback", () => {}); // Enable this operation explicitly for a disposable test API.
   it.skip("calls POST /schedule/bookings/{id}/management-link", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls POST /schedule/bookings/{id}/reschedule", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/bookings/{id}/slots", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/bookings/sample/slots", qs: {"date":"2024-01-02"}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
-  });
-  it("calls GET /schedule/bookings/{id}/status", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/bookings/sample/status", qs: {"event":"sample","workspace":"sample"}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
-  });
   it("calls GET /schedule/event-types", () => {
     cy.request({ method: "GET", url: baseUrl + "/schedule/event-types", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
@@ -278,24 +308,21 @@ describe("Relevate API", () => {
     cy.request({ method: "GET", url: baseUrl + "/schedule/schedules/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
   it.skip("calls PUT /schedule/schedules/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/slots", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/slots", qs: {"date":"2024-01-02","event":"sample","timezone":"sample","workspace":"sample"}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
-  });
   it.skip("calls POST /schedule/slots/diagnose", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/webhooks", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/webhooks", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it("calls GET /webhooks", () => {
+    cy.request({ method: "GET", url: baseUrl + "/webhooks", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it.skip("calls POST /schedule/webhooks", () => {}); // Enable this operation explicitly for a disposable test API.
-  it.skip("calls PATCH /schedule/webhooks/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/webhooks/{id}/deliveries", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/webhooks/sample/deliveries", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it.skip("calls POST /webhooks", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls DELETE /webhooks/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /webhooks/{id}", () => {
+    cy.request({ method: "GET", url: baseUrl + "/webhooks/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it.skip("calls POST /schedule/webhooks/{id}/rotate-secret", () => {}); // Enable this operation explicitly for a disposable test API.
-  it("calls GET /schedule/workflows", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/workflows", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
+  it.skip("calls PATCH /webhooks/{id}", () => {}); // Enable this operation explicitly for a disposable test API.
+  it("calls GET /webhooks/{id}/deliveries", () => {
+    cy.request({ method: "GET", url: baseUrl + "/webhooks/sample/deliveries", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
   });
-  it("calls GET /schedule/workflows/{id}", () => {
-    cy.request({ method: "GET", url: baseUrl + "/schedule/workflows/sample", qs: {}, headers: { ...{}, ...(Cypress.env('API_HEADERS') ?? {}) }, timeout: 30000, failOnStatusCode: false }).its('status').should('be.oneOf', [200]);
-  });
-  it.skip("calls PUT /schedule/workflows/{id}/state", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /webhooks/{id}/deliveries/{delivery_id}/replay", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /webhooks/{id}/replay", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /webhooks/{id}/rotate-secret", () => {}); // Enable this operation explicitly for a disposable test API.
+  it.skip("calls POST /webhooks/{id}/test", () => {}); // Enable this operation explicitly for a disposable test API.
 });

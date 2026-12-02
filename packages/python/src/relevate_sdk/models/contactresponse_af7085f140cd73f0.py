@@ -10,11 +10,13 @@ if TYPE_CHECKING:
 
 if TYPE_CHECKING:
     from . import Contact
+    from . import ContactConfirmation
 
 @dataclass
 class ContactResponse:
     api_version: str
     data: Contact
+    confirmation: None | ContactConfirmation | None = None
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
 
@@ -22,8 +24,9 @@ class ContactResponse:
     def from_dict(cls, value: dict[str, Any]) -> "ContactResponse":
         instance = cls(
             api_version=value["api_version"],
+            confirmation=value.get("confirmation"),
             data=decode_model_value(value["data"], ("ref", "Contact")),
-            additional_properties={key: item for key, item in value.items() if key not in ["api_version", "data"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["api_version", "confirmation", "data"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

@@ -7,6 +7,7 @@
 import type { ScheduleAvailability } from './ScheduleAvailability.js'
 
 export type ScheduleAvailabilityItem = {
+  api_version: string
   data: ScheduleAvailability & {
   host_id?: string
   [key: string]: unknown

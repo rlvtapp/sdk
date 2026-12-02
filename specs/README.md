@@ -13,4 +13,13 @@ npm run generate
 Generation is reproducible from the committed snapshot, the Poolster recipe,
 and the locked generator dependency. CI does not fetch a live specification.
 
-Snapshot refreshed from https://relevate-email-delivery.fly.dev/openapi.json on 2026-11-02. It includes 154 operations and the `EmailTemplate` schema with nested `variables`.
+`npm run spec:import` prepares the document for Poolster 0.5
+(`scripts/webhook-events.mjs`): the OpenAPI 3.1 `webhooks` section, which
+Poolster would read as callable paths, becomes one `<Name>Event` schema per
+event, a `WebhookEventType` enum and an `AnyWebhookEvent` union on `type`; and
+schema examples are reduced to one plain `example`, which is what Poolster's
+fixture generator accepts.
+
+Snapshot generated on 2026-12-02 from the platform's `email-openapi` binary
+(`cargo run --bin email-openapi` in `apps/email_delivery`) at the release that
+added workspace webhooks: 173 operations and 38 webhook events.

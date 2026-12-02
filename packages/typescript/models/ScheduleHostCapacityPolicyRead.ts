@@ -6,4 +6,8 @@
 
 import type { ScheduleHostCapacityPolicy } from './ScheduleHostCapacityPolicy.js'
 
-export type ScheduleHostCapacityPolicyRead = ScheduleHostCapacityPolicy | null
+export type ScheduleHostCapacityPolicyRead = {
+  api_version: string
+  data: ScheduleHostCapacityPolicy | null
+  [key: string]: unknown
+}

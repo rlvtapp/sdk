@@ -12,7 +12,6 @@ if TYPE_CHECKING:
 class VariableDefinition:
     name: str
     description: str | None | None = None
-    example: str | None | None = None
     fallback: str | None | None = None
     required: bool | None = None
     type: str | None = None
@@ -23,12 +22,11 @@ class VariableDefinition:
     def from_dict(cls, value: dict[str, Any]) -> "VariableDefinition":
         instance = cls(
             description=value.get("description"),
-            example=value.get("example"),
             fallback=value.get("fallback"),
             name=value["name"],
             required=value.get("required"),
             type=value.get("type"),
-            additional_properties={key: item for key, item in value.items() if key not in ["description", "example", "fallback", "name", "required", "type"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["description", "fallback", "name", "required", "type"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

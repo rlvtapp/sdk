@@ -14,6 +14,8 @@ import (
 // ListScheduleSchedulesRequest contains the inputs for ListScheduleSchedules.
 type ListScheduleSchedulesRequest struct {
 	HostID *string `json:"host_id,omitempty"`
+	Limit *int64 `json:"limit,omitempty"`
+	After *string `json:"after,omitempty"`
 }
 
 // ListScheduleSchedulesError400 is returned when ListScheduleSchedules responds with status 400.
@@ -169,6 +171,12 @@ func (client *Client) ListScheduleSchedules(ctx context.Context, input *ListSche
 	query := url.Values{}
 	headers := http.Header{}
 	if err := addQuery(query, "host_id", input.HostID); err != nil {
+		return nil, err
+	}
+	if err := addQuery(query, "limit", input.Limit); err != nil {
+		return nil, err
+	}
+	if err := addQuery(query, "after", input.After); err != nil {
 		return nil, err
 	}
 	var body any

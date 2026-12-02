@@ -22,6 +22,119 @@ public class Operations000 extends app.relevate.sdk.ClientBase {
   }
   
 
+    /** Inputs accepted by DeleteBlock. */
+    public record DeleteBlockRequest(
+            String blockId
+    ) {}
+
+    /** Invokes DELETE /blocks/{block_id}. */
+    public JsonNode deleteBlock(DeleteBlockRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/blocks/{block_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.blockId() != null) path = path.replace("{block_id}", pathValue(input.blockId()));
+        var response = requestWithRetry("DELETE", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapDeleteBlockError(error);
+        }
+    }
+
+    /** Inputs accepted by GetBlock. */
+    public record GetBlockRequest(
+            String blockId
+    ) {}
+
+    /** Invokes GET /blocks/{block_id}. */
+    public JsonNode getBlock(GetBlockRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/blocks/{block_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.blockId() != null) path = path.replace("{block_id}", pathValue(input.blockId()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapGetBlockError(error);
+        }
+    }
+
+    /** Inputs accepted by UpdateBlock. */
+    public record UpdateBlockRequest(
+            String blockId,
+            PagesBlockUpdate body
+    ) {}
+
+    /** Invokes PATCH /blocks/{block_id}. */
+    public JsonNode updateBlock(UpdateBlockRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/blocks/{block_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.blockId() != null) path = path.replace("{block_id}", pathValue(input.blockId()));
+        var response = requestWithRetry("PATCH", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapUpdateBlockError(error);
+        }
+    }
+
+    /** Inputs accepted by ListBlockChildren. */
+    public record ListBlockChildrenRequest(
+            String blockId,
+            Long limit,
+            String after
+    ) {}
+
+    /** Invokes GET /blocks/{block_id}/children. */
+    public JsonNode listBlockChildren(ListBlockChildrenRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/blocks/{block_id}/children";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.blockId() != null) path = path.replace("{block_id}", pathValue(input.blockId()));
+        query.add(new QueryParameter("limit", input.limit()));
+        query.add(new QueryParameter("after", input.after()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapListBlockChildrenError(error);
+        }
+    }
+
+    /** Inputs accepted by AppendBlockChildren. */
+    public record AppendBlockChildrenRequest(
+            String blockId,
+            String idempotencyKey,
+            PagesBlockChildrenAppend body
+    ) {}
+
+    /** Invokes PATCH /blocks/{block_id}/children. */
+    public JsonNode appendBlockChildren(AppendBlockChildrenRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/blocks/{block_id}/children";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.blockId() != null) path = path.replace("{block_id}", pathValue(input.blockId()));
+        if (input.idempotencyKey() != null) headers.put("Idempotency-Key", String.valueOf(input.idempotencyKey()));
+        var response = requestWithRetry("PATCH", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapAppendBlockChildrenError(error);
+        }
+    }
+
     /** Inputs accepted by ListCrmLists. */
     public record ListCrmListsRequest(
             Long limit,
@@ -427,111 +540,890 @@ public class Operations000 extends app.relevate.sdk.ClientBase {
         }
     }
 
-    /** Inputs accepted by CreateCrmObject. */
-    public record CreateCrmObjectRequest(
-            CrmObjectCreate body
-    ) {}
-
-    /** Invokes POST /crm/objects. */
-    public CrmMetadataObjectResponse createCrmObject(CreateCrmObjectRequest input) {
-  
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/crm/objects";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
-        return decode(response, CrmMetadataObjectResponse.class);
-        } catch (ApiException error) {
-            throw mapCreateCrmObjectError(error);
-        }
+    private RuntimeException mapDeleteBlockError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new DeleteBlockStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new DeleteBlockStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new DeleteBlockStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new DeleteBlockStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new DeleteBlockStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new DeleteBlockStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new DeleteBlockStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new DeleteBlockStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new DeleteBlockStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by DeleteCrmObject. */
-    public record DeleteCrmObjectRequest(
-            String object,
-            CrmObjectDelete body
-    ) {}
-
-    /** Invokes DELETE /crm/objects/{object}. */
-    public CrmMetadataDeleted deleteCrmObject(DeleteCrmObjectRequest input) {
+    public static final class DeleteBlockStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/crm/objects/{object}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.object() != null) path = path.replace("{object}", pathValue(input.object()));
-        var response = requestWithRetry("DELETE", path, query, headers, input.body(), null);
-        return decode(response, CrmMetadataDeleted.class);
-        } catch (ApiException error) {
-            throw mapDeleteCrmObjectError(error);
-        }
+        private DeleteBlockStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class DeleteBlockStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private DeleteBlockStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetBlockError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new GetBlockStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new GetBlockStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new GetBlockStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new GetBlockStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new GetBlockStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new GetBlockStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new GetBlockStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new GetBlockStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new GetBlockStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by GetCrmObject. */
-    public record GetCrmObjectRequest(
-            String object
-    ) {}
-
-    /** Invokes GET /crm/objects/{object}. */
-    public JsonNode getCrmObject(GetCrmObjectRequest input) {
+    public static final class GetBlockStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/crm/objects/{object}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.object() != null) path = path.replace("{object}", pathValue(input.object()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, JsonNode.class);
-        } catch (ApiException error) {
-            throw mapGetCrmObjectError(error);
-        }
+        private GetBlockStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetBlockStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetBlockStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapUpdateBlockError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new UpdateBlockStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new UpdateBlockStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new UpdateBlockStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new UpdateBlockStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new UpdateBlockStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new UpdateBlockStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new UpdateBlockStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new UpdateBlockStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new UpdateBlockStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by UpdateCrmObject. */
-    public record UpdateCrmObjectRequest(
-            String object,
-            CrmObjectPatch body
-    ) {}
-
-    /** Invokes PATCH /crm/objects/{object}. */
-    public CrmMetadataObjectResponse updateCrmObject(UpdateCrmObjectRequest input) {
+    public static final class UpdateBlockStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/crm/objects/{object}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.object() != null) path = path.replace("{object}", pathValue(input.object()));
-        var response = requestWithRetry("PATCH", path, query, headers, input.body(), null);
-        return decode(response, CrmMetadataObjectResponse.class);
-        } catch (ApiException error) {
-            throw mapUpdateCrmObjectError(error);
-        }
+        private UpdateBlockStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateBlockStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdateBlockStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapListBlockChildrenError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new ListBlockChildrenStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new ListBlockChildrenStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new ListBlockChildrenStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new ListBlockChildrenStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new ListBlockChildrenStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new ListBlockChildrenStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new ListBlockChildrenStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new ListBlockChildrenStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new ListBlockChildrenStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ListCrmObjectAttributes. */
-    public record ListCrmObjectAttributesRequest(
-            String object
-    ) {}
-
-    /** Invokes GET /crm/objects/{object}/attributes. */
-    public CrmMetadataAttributesResponse listCrmObjectAttributes(ListCrmObjectAttributesRequest input) {
+    public static final class ListBlockChildrenStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/crm/objects/{object}/attributes";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.object() != null) path = path.replace("{object}", pathValue(input.object()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, CrmMetadataAttributesResponse.class);
-        } catch (ApiException error) {
-            throw mapListCrmObjectAttributesError(error);
-        }
+        private ListBlockChildrenStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListBlockChildrenStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListBlockChildrenStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapAppendBlockChildrenError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new AppendBlockChildrenStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new AppendBlockChildrenStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new AppendBlockChildrenStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new AppendBlockChildrenStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new AppendBlockChildrenStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new AppendBlockChildrenStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new AppendBlockChildrenStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new AppendBlockChildrenStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new AppendBlockChildrenStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
+
+    public static final class AppendBlockChildrenStatus400Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AppendBlockChildrenStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private AppendBlockChildrenStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
 
     private RuntimeException mapListCrmListsError(ApiException error) {
         return switch (error.statusCode()) {
@@ -3363,796 +4255,6 @@ public class Operations000 extends app.relevate.sdk.ClientBase {
   private final CrmApiError body;
   
         private ListCrmObjectsStatus503Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapCreateCrmObjectError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new CreateCrmObjectStatus400Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 401 -> new CreateCrmObjectStatus401Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 403 -> new CreateCrmObjectStatus403Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 404 -> new CreateCrmObjectStatus404Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 409 -> new CreateCrmObjectStatus409Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 413 -> new CreateCrmObjectStatus413Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 415 -> new CreateCrmObjectStatus415Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 503 -> new CreateCrmObjectStatus503Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class CreateCrmObjectStatus400Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus400Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus401Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus401Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus403Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus403Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus404Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus404Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus409Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus409Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus413Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus413Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus415Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus415Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateCrmObjectStatus503Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private CreateCrmObjectStatus503Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapDeleteCrmObjectError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new DeleteCrmObjectStatus400Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 401 -> new DeleteCrmObjectStatus401Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 403 -> new DeleteCrmObjectStatus403Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 404 -> new DeleteCrmObjectStatus404Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 409 -> new DeleteCrmObjectStatus409Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 413 -> new DeleteCrmObjectStatus413Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 415 -> new DeleteCrmObjectStatus415Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 503 -> new DeleteCrmObjectStatus503Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class DeleteCrmObjectStatus400Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus400Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus401Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus401Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus403Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus403Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus404Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus404Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus409Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus409Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus413Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus413Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus415Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus415Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteCrmObjectStatus503Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private DeleteCrmObjectStatus503Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetCrmObjectError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetCrmObjectStatus400Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 401 -> new GetCrmObjectStatus401Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 403 -> new GetCrmObjectStatus403Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 404 -> new GetCrmObjectStatus404Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 409 -> new GetCrmObjectStatus409Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 413 -> new GetCrmObjectStatus413Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 415 -> new GetCrmObjectStatus415Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 503 -> new GetCrmObjectStatus503Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class GetCrmObjectStatus400Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus400Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus401Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus401Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus403Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus403Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus404Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus404Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus409Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus409Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus413Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus413Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus415Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus415Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetCrmObjectStatus503Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private GetCrmObjectStatus503Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapUpdateCrmObjectError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new UpdateCrmObjectStatus400Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 401 -> new UpdateCrmObjectStatus401Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 403 -> new UpdateCrmObjectStatus403Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 404 -> new UpdateCrmObjectStatus404Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 409 -> new UpdateCrmObjectStatus409Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 413 -> new UpdateCrmObjectStatus413Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 415 -> new UpdateCrmObjectStatus415Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 503 -> new UpdateCrmObjectStatus503Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class UpdateCrmObjectStatus400Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus400Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus401Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus401Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus403Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus403Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus404Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus404Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus409Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus409Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus413Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus413Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus415Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus415Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateCrmObjectStatus503Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private UpdateCrmObjectStatus503Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListCrmObjectAttributesError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListCrmObjectAttributesStatus400Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 401 -> new ListCrmObjectAttributesStatus401Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 403 -> new ListCrmObjectAttributesStatus403Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 404 -> new ListCrmObjectAttributesStatus404Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 409 -> new ListCrmObjectAttributesStatus409Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 413 -> new ListCrmObjectAttributesStatus413Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 415 -> new ListCrmObjectAttributesStatus415Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            case 503 -> new ListCrmObjectAttributesStatus503Exception(error, decodeDeclaredError(error.responseBody(), CrmApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ListCrmObjectAttributesStatus400Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus400Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus401Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus401Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus403Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus403Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus404Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus404Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus409Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus409Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus413Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus413Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus415Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus415Exception(ApiException source, CrmApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public CrmApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListCrmObjectAttributesStatus503Exception extends ApiException {
-  private final CrmApiError body;
-  
-        private ListCrmObjectAttributesStatus503Exception(ApiException source, CrmApiError body) {
     super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
     this.body = body;
 

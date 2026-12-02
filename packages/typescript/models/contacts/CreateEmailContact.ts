@@ -12,7 +12,11 @@ export type CreateEmailContactStatus201 = ContactResponse
 
 export type CreateEmailContactStatus401 = ErrorResponse
 
+export type CreateEmailContactStatus409 = ErrorResponse
+
 export type CreateEmailContactStatus422 = ErrorResponse
+
+export type CreateEmailContactStatus429 = ErrorResponse
 
 export type CreateEmailContactStatus503 = ErrorResponse
 
@@ -30,11 +34,13 @@ export type CreateEmailContactOptions = {
 export type CreateEmailContactResponses = {
   '201': CreateEmailContactStatus201
   '401': CreateEmailContactStatus401
+  '409': CreateEmailContactStatus409
   '422': CreateEmailContactStatus422
+  '429': CreateEmailContactStatus429
   '503': CreateEmailContactStatus503
 }
 
 /**
  * @description Union of all possible responses
  */
-export type CreateEmailContactResponse = CreateEmailContactStatus201 | CreateEmailContactStatus401 | CreateEmailContactStatus422 | CreateEmailContactStatus503
+export type CreateEmailContactResponse = CreateEmailContactStatus201 | CreateEmailContactStatus401 | CreateEmailContactStatus409 | CreateEmailContactStatus422 | CreateEmailContactStatus429 | CreateEmailContactStatus503

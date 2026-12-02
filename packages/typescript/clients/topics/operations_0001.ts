@@ -1,0 +1,6 @@
+export { listEmailContactTopics } from './listEmailContactTopics.js'
+export { updateEmailContactTopics } from './updateEmailContactTopics.js'
+export { listEmailTopics } from './listEmailTopics.js'
+export { createEmailTopic } from './createEmailTopic.js'
+export { getEmailTopic } from './getEmailTopic.js'
+export { updateEmailTopic } from './updateEmailTopic.js'

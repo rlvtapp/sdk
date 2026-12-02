@@ -5,221 +5,9 @@ use super::super::*;
 #[allow(unused_imports)]
 use crate::models::*;
 
-/// Errors returned by `deleteEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `listEmailInbound`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum DeleteEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct DeleteEmailTemplateRequest {
-    pub template: String,
-}
-
-/// Errors returned by `getEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct GetEmailTemplateRequest {
-    pub template: String,
-    pub version: Option<i64>,
-    pub draft: Option<bool>,
-}
-
-/// Errors returned by `updateEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum UpdateEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct UpdateEmailTemplateRequest {
-    pub template: String,
-}
-
-/// Errors returned by `duplicateEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum DuplicateEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    Forbidden { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct DuplicateEmailTemplateRequest {
-    pub template: String,
-}
-
-/// Errors returned by `publishEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum PublishEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct PublishEmailTemplateRequest {
-    pub template: String,
-}
-
-/// Errors returned by `renderEmailTemplate`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum RenderEmailTemplateError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct RenderEmailTemplateRequest {
-    pub template: String,
-}
-
-/// Errors returned by `getEmailThread`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetEmailThreadError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct GetEmailThreadRequest {
-    pub thread_id: String,
-    pub limit: Option<i64>,
-    pub before: Option<String>,
-}
-
-/// Errors returned by `updateEmailThread`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum UpdateEmailThreadError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct UpdateEmailThreadRequest {
-    pub thread_id: String,
-}
-
-/// Errors returned by `addEmailThreadNote`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum AddEmailThreadNoteError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct AddEmailThreadNoteRequest {
-    pub thread_id: String,
-}
-
-/// Errors returned by `markEmailThreadRead`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum MarkEmailThreadReadError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct MarkEmailThreadReadRequest {
-    pub thread_id: String,
-}
-
-/// Errors returned by `getEmailUsage`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetEmailUsageError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    Forbidden { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `listEmailWebhooks`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListEmailWebhooksError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `createEmailWebhook`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum CreateEmailWebhookError {
+pub enum ListEmailInboundError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -227,170 +15,112 @@ pub enum CreateEmailWebhookError {
     Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
     UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
     ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `deleteEmailWebhook`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum DeleteEmailWebhookError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct DeleteEmailWebhookRequest {
-    pub webhook_id: String,
-}
-
-/// Errors returned by `updateEmailWebhook`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum UpdateEmailWebhookError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct UpdateEmailWebhookRequest {
-    pub webhook_id: String,
-}
-
-/// Errors returned by `listEmailWebhookDeliveries`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListEmailWebhookDeliveriesError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ListEmailWebhookDeliveriesRequest {
-    pub webhook_id: String,
-    pub limit: Option<i64>,
-}
-
-/// Errors returned by `replayEmailWebhookDelivery`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ReplayEmailWebhookDeliveryError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ReplayEmailWebhookDeliveryRequest {
-    pub webhook_id: String,
-    pub delivery_id: String,
-}
-
-/// Errors returned by `replayEmailWebhookRange`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ReplayEmailWebhookRangeError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ReplayEmailWebhookRangeRequest {
-    pub webhook_id: String,
-}
-
-/// Errors returned by `rotateEmailWebhookSecret`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum RotateEmailWebhookSecretError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
-    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct RotateEmailWebhookSecretRequest {
-    pub webhook_id: String,
-}
-
-/// Errors returned by `getScheduleBookingPage`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetScheduleBookingPageError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct GetScheduleBookingPageRequest {
-    pub workspace: String,
-    pub event: String,
-    pub invite: Option<String>,
-}
-
-/// Errors returned by `listScheduleBookings`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListScheduleBookingsError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct ListScheduleBookingsRequest {
-    pub host_id: Option<String>,
-    pub period: Option<String>,
-    pub state: Option<String>,
-    pub page: Option<i64>,
+pub struct ListEmailInboundRequest {
+    pub limit: Option<i64>,
 }
 
-/// Errors returned by `createScheduleBooking`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `getEmailInbound`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum CreateScheduleBookingError {
+pub enum GetEmailInboundError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetEmailInboundRequest {
+    pub message_id: String,
+}
+
+/// Errors returned by `forwardEmailInbound`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ForwardEmailInboundError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    TooManyRequests { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct ForwardEmailInboundRequest {
+    pub message_id: String,
+}
+
+/// Errors returned by `replyToEmailInbound`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ReplyToEmailInboundError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    TooManyRequests { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct ReplyToEmailInboundRequest {
+    pub message_id: String,
+}
+
+/// Errors returned by `listEmailInboxes`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailInboxesError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ListEmailInboxesRequest {
+    pub limit: Option<i64>,
+    pub after: Option<String>,
+    pub reference: Option<String>,
+}
+
+/// Errors returned by `createEmailInbox`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum CreateEmailInboxError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    TooManyRequests { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+/// Errors returned by `listProvidedEmailDomains`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListProvidedEmailDomainsError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -398,915 +128,273 @@ pub enum CreateScheduleBookingError {
     Unexpected(ApiResponse),
 }
 
+/// Errors returned by `disableEmailInbox`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum DisableEmailInboxError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
 #[derive(Clone, Debug)]
-pub struct CreateScheduleBookingRequest {
-    pub idempotency_key: String,
+pub struct DisableEmailInboxRequest {
+    pub inbox_id: String,
+}
+
+/// Errors returned by `getEmailInbox`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetEmailInboxError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetEmailInboxRequest {
+    pub inbox_id: String,
+}
+
+/// Errors returned by `addEmailInboxAlias`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum AddEmailInboxAliasError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct AddEmailInboxAliasRequest {
+    pub inbox_id: String,
+}
+
+/// Errors returned by `removeEmailInboxAlias`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum RemoveEmailInboxAliasError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct RemoveEmailInboxAliasRequest {
+    pub inbox_id: String,
+    pub alias_id: String,
+}
+
+/// Errors returned by `sendEmailInboxMessage`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum SendEmailInboxMessageError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    TooManyRequests { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct SendEmailInboxMessageRequest {
+    pub inbox_id: String,
+}
+
+/// Errors returned by `listEmailThreads`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailThreadsError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct ListEmailThreadsRequest {
+    pub inbox_id: String,
+    pub limit: Option<i64>,
+    pub after: Option<String>,
+    pub status: Option<String>,
+    pub label: Option<String>,
+    pub assigned_agent: Option<String>,
+    pub assigned_user_id: Option<String>,
+    pub unassigned: Option<bool>,
+    pub unread: Option<bool>,
+    pub q: Option<String>,
+}
+
+/// Errors returned by `listEmailLabels`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailLabelsError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+/// Errors returned by `createEmailLabel`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum CreateEmailLabelError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    Conflict { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+/// Errors returned by `deleteEmailLabel`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum DeleteEmailLabelError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct DeleteEmailLabelRequest {
+    pub label_id: String,
+}
+
+/// Errors returned by `listEmailSegments`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailSegmentsError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ListEmailSegmentsRequest {
+    pub limit: Option<i64>,
+}
+
+/// Errors returned by `getEmailSegment`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetEmailSegmentError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetEmailSegmentRequest {
+    pub id: String,
+}
+
+/// Errors returned by `listEmailSenderIdentities`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailSenderIdentitiesError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ListEmailSenderIdentitiesRequest {
+    pub limit: Option<i64>,
+}
+
+/// Errors returned by `getEmailSenderIdentity`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetEmailSenderIdentityError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    NotFound { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetEmailSenderIdentityRequest {
+    pub id: String,
+}
+
+/// Errors returned by `listEmailSuppressions`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListEmailSuppressionsError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    Unauthorized { body: crate::models::ErrorResponse, response: ApiResponse },
+    Forbidden { body: crate::models::ErrorResponse, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ErrorResponse, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ErrorResponse, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ListEmailSuppressionsRequest {
+    pub limit: Option<i64>,
+    pub offset: Option<i64>,
+    pub reason: Option<String>,
+    pub scope: Option<String>,
+    pub address: Option<String>,
+    pub status: Option<String>,
 }
 
 impl Client {
-    /// Invokes DELETE /email/templates/{template}.
-    pub async fn delete_email_template(&self, input: crate::client::operations::DeleteEmailTemplateRequest) -> Result<(), DeleteEmailTemplateError> {
-        let mut path = "/email/templates/{template}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(DeleteEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(DeleteEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(DeleteEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailTemplateError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => DeleteEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes GET /email/templates/{template}.
-    pub async fn get_email_template(&self, input: crate::client::operations::GetEmailTemplateRequest) -> Result<(), GetEmailTemplateError> {
-        let mut path = "/email/templates/{template}".to_owned();
+    /// Invokes GET /email/inbound.
+    pub async fn list_email_inbound(&self, input: crate::client::operations::ListEmailInboundRequest) -> Result<crate::models::InboundListResponse, ListEmailInboundError> {
+        let path = "/email/inbound".to_owned();
         let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        if let Some(value) = input.version.as_ref() { query.extend(poolster_query_pairs("version", value, "form", true)); }
-        if let Some(value) = input.draft.as_ref() { query.extend(poolster_query_pairs("draft", value, "form", true)); }
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailTemplateError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailTemplateError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes PATCH /email/templates/{template}.
-    pub async fn update_email_template(&self, input: crate::client::operations::UpdateEmailTemplateRequest, body: &crate::models::UpdateTemplateRequest) -> Result<(), UpdateEmailTemplateError> {
-        let mut path = "/email/templates/{template}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PATCH, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PATCH, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(UpdateEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdateEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdateEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(UpdateEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(UpdateEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailTemplateError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailTemplateError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => UpdateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes POST /email/templates/{template}/duplicate.
-    pub async fn duplicate_email_template(&self, input: crate::client::operations::DuplicateEmailTemplateRequest, body: &serde_json::Value) -> Result<(), DuplicateEmailTemplateError> {
-        let mut path = "/email/templates/{template}/duplicate".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(DuplicateEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DuplicateEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DuplicateEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(DuplicateEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(DuplicateEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DuplicateEmailTemplateError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DuplicateEmailTemplateError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DuplicateEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DuplicateEmailTemplateError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DuplicateEmailTemplateError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => DuplicateEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes POST /email/templates/{template}/publish.
-    pub async fn publish_email_template(&self, input: crate::client::operations::PublishEmailTemplateRequest) -> Result<(), PublishEmailTemplateError> {
-        let mut path = "/email/templates/{template}/publish".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(PublishEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(PublishEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| PublishEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(PublishEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(PublishEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => PublishEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => PublishEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => PublishEmailTemplateError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => PublishEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => PublishEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes POST /email/templates/{template}/render.
-    pub async fn render_email_template(&self, input: crate::client::operations::RenderEmailTemplateRequest, body: &crate::models::RenderRequest) -> Result<(), RenderEmailTemplateError> {
-        let mut path = "/email/templates/{template}/render".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{template}", &poolster_path_segment(&poolster_query_value(&input.template)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(RenderEmailTemplateError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(RenderEmailTemplateError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| RenderEmailTemplateError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(RenderEmailTemplateError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(RenderEmailTemplateError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RenderEmailTemplateError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RenderEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RenderEmailTemplateError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RenderEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RenderEmailTemplateError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RenderEmailTemplateError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => RenderEmailTemplateError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes GET /email/threads/{thread_id}.
-    pub async fn get_email_thread(&self, input: crate::client::operations::GetEmailThreadRequest) -> Result<crate::models::ThreadResponse, GetEmailThreadError> {
-        let mut path = "/email/threads/{thread_id}".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{thread_id}", &poolster_path_segment(&poolster_query_value(&input.thread_id)));
-        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
-        if let Some(value) = input.before.as_ref() { query.extend(poolster_query_pairs("before", value, "form", true)); }
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetEmailThreadError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailThreadError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailThreadError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetEmailThreadError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetEmailThreadError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailThreadError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailThreadError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailThreadError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailThreadError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetEmailThreadError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetEmailThreadError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ThreadResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetEmailThreadError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes PATCH /email/threads/{thread_id}.
-    pub async fn update_email_thread(&self, input: crate::client::operations::UpdateEmailThreadRequest, body: &crate::models::ThreadUpdate) -> Result<(), UpdateEmailThreadError> {
-        let mut path = "/email/threads/{thread_id}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{thread_id}", &poolster_path_segment(&poolster_query_value(&input.thread_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PATCH, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PATCH, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(UpdateEmailThreadError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdateEmailThreadError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdateEmailThreadError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(UpdateEmailThreadError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(UpdateEmailThreadError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailThreadError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailThreadError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailThreadError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailThreadError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailThreadError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => UpdateEmailThreadError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes POST /email/threads/{thread_id}/notes.
-    pub async fn add_email_thread_note(&self, input: crate::client::operations::AddEmailThreadNoteRequest, body: &crate::models::NoteInput) -> Result<(), AddEmailThreadNoteError> {
-        let mut path = "/email/threads/{thread_id}/notes".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{thread_id}", &poolster_path_segment(&poolster_query_value(&input.thread_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(AddEmailThreadNoteError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(AddEmailThreadNoteError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| AddEmailThreadNoteError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(AddEmailThreadNoteError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(AddEmailThreadNoteError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailThreadNoteError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailThreadNoteError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailThreadNoteError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailThreadNoteError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailThreadNoteError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailThreadNoteError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailThreadNoteError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailThreadNoteError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => AddEmailThreadNoteError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes POST /email/threads/{thread_id}/read.
-    pub async fn mark_email_thread_read(&self, input: crate::client::operations::MarkEmailThreadReadRequest) -> Result<(), MarkEmailThreadReadError> {
-        let mut path = "/email/threads/{thread_id}/read".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{thread_id}", &poolster_path_segment(&poolster_query_value(&input.thread_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(MarkEmailThreadReadError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(MarkEmailThreadReadError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| MarkEmailThreadReadError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(MarkEmailThreadReadError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(MarkEmailThreadReadError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => MarkEmailThreadReadError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkEmailThreadReadError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => MarkEmailThreadReadError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkEmailThreadReadError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => MarkEmailThreadReadError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkEmailThreadReadError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => MarkEmailThreadReadError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes GET /email/usage.
-    pub async fn get_email_usage(&self) -> Result<(), GetEmailUsageError> {
-        let path = "/email/usage".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetEmailUsageError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailUsageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailUsageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetEmailUsageError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetEmailUsageError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailUsageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailUsageError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailUsageError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailUsageError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailUsageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailUsageError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetEmailUsageError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes GET /email/webhooks.
-    pub async fn list_email_webhooks(&self) -> Result<crate::models::WebhookListResponse, ListEmailWebhooksError> {
-        let path = "/email/webhooks".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListEmailWebhooksError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailWebhooksError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailWebhooksError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListEmailWebhooksError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListEmailWebhooksError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailWebhooksError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailWebhooksError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListEmailWebhooksError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListEmailWebhooksError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::WebhookListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListEmailWebhooksError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes POST /email/webhooks.
-    pub async fn create_email_webhook(&self, body: &crate::models::HookCreate) -> Result<crate::models::CreateWebhookResponse, CreateEmailWebhookError> {
-        let path = "/email/webhooks".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(CreateEmailWebhookError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateEmailWebhookError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateEmailWebhookError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(CreateEmailWebhookError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(CreateEmailWebhookError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailWebhookError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailWebhookError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailWebhookError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => CreateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(CreateEmailWebhookError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::CreateWebhookResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(CreateEmailWebhookError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes DELETE /email/webhooks/{webhook_id}.
-    pub async fn delete_email_webhook(&self, input: crate::client::operations::DeleteEmailWebhookRequest) -> Result<(), DeleteEmailWebhookError> {
-        let mut path = "/email/webhooks/{webhook_id}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(DeleteEmailWebhookError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteEmailWebhookError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteEmailWebhookError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(DeleteEmailWebhookError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(DeleteEmailWebhookError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailWebhookError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailWebhookError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailWebhookError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => DeleteEmailWebhookError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return Ok(());
-        }
-    }
-
-    /// Invokes PATCH /email/webhooks/{webhook_id}.
-    pub async fn update_email_webhook(&self, input: crate::client::operations::UpdateEmailWebhookRequest, body: &crate::models::HookUpdate) -> Result<crate::models::WebhookResponse, UpdateEmailWebhookError> {
-        let mut path = "/email/webhooks/{webhook_id}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PATCH, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PATCH, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(UpdateEmailWebhookError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdateEmailWebhookError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdateEmailWebhookError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(UpdateEmailWebhookError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(UpdateEmailWebhookError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailWebhookError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailWebhookError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailWebhookError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => UpdateEmailWebhookError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => UpdateEmailWebhookError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(UpdateEmailWebhookError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::WebhookResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(UpdateEmailWebhookError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /email/webhooks/{webhook_id}/deliveries.
-    pub async fn list_email_webhook_deliveries(&self, input: crate::client::operations::ListEmailWebhookDeliveriesRequest) -> Result<crate::models::WebhookDeliveryListResponse, ListEmailWebhookDeliveriesError> {
-        let mut path = "/email/webhooks/{webhook_id}/deliveries".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
         if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
@@ -1324,8 +412,8 @@ impl Client {
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListEmailWebhookDeliveriesError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailWebhookDeliveriesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailWebhookDeliveriesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ListEmailInboundError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailInboundError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailInboundError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1334,7 +422,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListEmailWebhookDeliveriesError::Transport(source));
+                    return Err(ListEmailInboundError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1347,37 +435,36 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListEmailWebhookDeliveriesError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ListEmailInboundError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailWebhookDeliveriesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailWebhookDeliveriesError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailWebhookDeliveriesError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailWebhookDeliveriesError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailWebhookDeliveriesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailWebhookDeliveriesError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListEmailWebhookDeliveriesError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboundError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboundError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboundError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailInboundError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListEmailWebhookDeliveriesError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::WebhookDeliveryListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(ListEmailInboundError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboundListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListEmailWebhookDeliveriesError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(ListEmailInboundError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes POST /email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay.
-    pub async fn replay_email_webhook_delivery(&self, input: crate::client::operations::ReplayEmailWebhookDeliveryRequest) -> Result<(), ReplayEmailWebhookDeliveryError> {
-        let mut path = "/email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay".to_owned();
+    /// Invokes GET /email/inbound/{message_id}.
+    pub async fn get_email_inbound(&self, input: crate::client::operations::GetEmailInboundRequest) -> Result<crate::models::InboundResponse, GetEmailInboundError> {
+        let mut path = "/email/inbound/{message_id}".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
-        path = path.replace("{delivery_id}", &poolster_path_segment(&poolster_query_value(&input.delivery_id)));
+        path = path.replace("{message_id}", &poolster_path_segment(&poolster_query_value(&input.message_id)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = false;
+        let retry_allowed = true;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -1385,13 +472,13 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ReplayEmailWebhookDeliveryError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ReplayEmailWebhookDeliveryError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ReplayEmailWebhookDeliveryError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(GetEmailInboundError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailInboundError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailInboundError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1400,7 +487,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ReplayEmailWebhookDeliveryError::Transport(source));
+                    return Err(GetEmailInboundError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1413,25 +500,32 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ReplayEmailWebhookDeliveryError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(GetEmailInboundError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookDeliveryError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookDeliveryError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookDeliveryError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookDeliveryError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookDeliveryError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookDeliveryError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookDeliveryError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookDeliveryError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ReplayEmailWebhookDeliveryError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboundError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboundError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboundError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetEmailInboundError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
-            return Ok(());
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetEmailInboundError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboundResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetEmailInboundError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
         }
     }
 
-    /// Invokes POST /email/webhooks/{webhook_id}/replay.
-    pub async fn replay_email_webhook_range(&self, input: crate::client::operations::ReplayEmailWebhookRangeRequest, body: &crate::models::ReplayRange) -> Result<(), ReplayEmailWebhookRangeError> {
-        let mut path = "/email/webhooks/{webhook_id}/replay".to_owned();
+    /// Invokes POST /email/inbound/{message_id}/forward.
+    pub async fn forward_email_inbound(&self, input: crate::client::operations::ForwardEmailInboundRequest, body: &crate::models::ForwardRequest) -> Result<(), ForwardEmailInboundError> {
+        let mut path = "/email/inbound/{message_id}/forward".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
+        path = path.replace("{message_id}", &poolster_path_segment(&poolster_query_value(&input.message_id)));
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -1449,8 +543,8 @@ impl Client {
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ReplayEmailWebhookRangeError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ReplayEmailWebhookRangeError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ReplayEmailWebhookRangeError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ForwardEmailInboundError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ForwardEmailInboundError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ForwardEmailInboundError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1459,7 +553,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ReplayEmailWebhookRangeError::Transport(source));
+                    return Err(ForwardEmailInboundError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1472,26 +566,27 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ReplayEmailWebhookRangeError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ForwardEmailInboundError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookRangeError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookRangeError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookRangeError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookRangeError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplayEmailWebhookRangeError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ReplayEmailWebhookRangeError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ForwardEmailInboundError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ForwardEmailInboundError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             return Ok(());
         }
     }
 
-    /// Invokes POST /email/webhooks/{webhook_id}/rotate-secret.
-    pub async fn rotate_email_webhook_secret(&self, input: crate::client::operations::RotateEmailWebhookSecretRequest) -> Result<(), RotateEmailWebhookSecretError> {
-        let mut path = "/email/webhooks/{webhook_id}/rotate-secret".to_owned();
+    /// Invokes POST /email/inbound/{message_id}/reply.
+    pub async fn reply_to_email_inbound(&self, input: crate::client::operations::ReplyToEmailInboundRequest, body: &crate::models::ReplyRequest) -> Result<(), ReplyToEmailInboundError> {
+        let mut path = "/email/inbound/{message_id}/reply".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{webhook_id}", &poolster_path_segment(&poolster_query_value(&input.webhook_id)));
+        path = path.replace("{message_id}", &poolster_path_segment(&poolster_query_value(&input.message_id)));
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -1507,9 +602,10 @@ impl Client {
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(RotateEmailWebhookSecretError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(RotateEmailWebhookSecretError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| RotateEmailWebhookSecretError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ReplyToEmailInboundError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ReplyToEmailInboundError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ReplyToEmailInboundError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1518,7 +614,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(RotateEmailWebhookSecretError::Transport(source));
+                    return Err(ReplyToEmailInboundError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1531,89 +627,29 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(RotateEmailWebhookSecretError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ReplyToEmailInboundError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RotateEmailWebhookSecretError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RotateEmailWebhookSecretError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RotateEmailWebhookSecretError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RotateEmailWebhookSecretError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RotateEmailWebhookSecretError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RotateEmailWebhookSecretError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => RotateEmailWebhookSecretError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ReplyToEmailInboundError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ReplyToEmailInboundError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             return Ok(());
         }
     }
 
-    /// Invokes GET /schedule/booking-pages/{workspace}/{event}.
-    pub async fn get_schedule_booking_page(&self, input: crate::client::operations::GetScheduleBookingPageRequest) -> Result<crate::models::SchedulePublicEvent, GetScheduleBookingPageError> {
-        let mut path = "/schedule/booking-pages/{workspace}/{event}".to_owned();
+    /// Invokes GET /email/inboxes.
+    pub async fn list_email_inboxes(&self, input: crate::client::operations::ListEmailInboxesRequest) -> Result<crate::models::InboxListResponse, ListEmailInboxesError> {
+        let path = "/email/inboxes".to_owned();
         let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{workspace}", &poolster_path_segment(&poolster_query_value(&input.workspace)));
-        path = path.replace("{event}", &poolster_path_segment(&poolster_query_value(&input.event)));
-        if let Some(value) = input.invite.as_ref() { query.extend(poolster_query_pairs("invite", value, "form", true)); }
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleBookingPageError::Transport)?;
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleBookingPageError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleBookingPageError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                _ => GetScheduleBookingPageError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleBookingPageError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::SchedulePublicEvent>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleBookingPageError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /schedule/bookings.
-    pub async fn list_schedule_bookings(&self, input: crate::client::operations::ListScheduleBookingsRequest) -> Result<crate::models::ScheduleHostBookingList, ListScheduleBookingsError> {
-        let path = "/schedule/bookings".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        if let Some(value) = input.host_id.as_ref() { query.extend(poolster_query_pairs("host_id", value, "form", true)); }
-        if let Some(value) = input.period.as_ref() { query.extend(poolster_query_pairs("period", value, "form", true)); }
-        if let Some(value) = input.state.as_ref() { query.extend(poolster_query_pairs("state", value, "form", true)); }
-        if let Some(value) = input.page.as_ref() { query.extend(poolster_query_pairs("page", value, "form", true)); }
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
+        if let Some(value) = input.reference.as_ref() { query.extend(poolster_query_pairs("reference", value, "form", true)); }
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -1630,8 +666,8 @@ impl Client {
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleBookingsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleBookingsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleBookingsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ListEmailInboxesError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailInboxesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailInboxesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1640,7 +676,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleBookingsError::Transport(source));
+                    return Err(ListEmailInboxesError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1653,41 +689,35 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleBookingsError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ListEmailInboxesError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboxesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboxesError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboxesError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboxesError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailInboxesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailInboxesError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailInboxesError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleBookingsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleHostBookingList>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(ListEmailInboxesError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboxListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleBookingsError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(ListEmailInboxesError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes POST /schedule/bookings.
-    pub async fn create_schedule_booking(&self, input: crate::client::operations::CreateScheduleBookingRequest, body: &crate::models::SchedulePublicBookingCreate) -> Result<crate::models::SchedulePublicBookingCreated, CreateScheduleBookingError> {
-        let path = "/schedule/bookings".to_owned();
+    /// Invokes POST /email/inboxes.
+    pub async fn create_email_inbox(&self, body: &crate::models::CreateInbox) -> Result<crate::models::InboxResponse, CreateEmailInboxError> {
+        let path = "/email/inboxes".to_owned();
         let query: Vec<(String, String)> = Vec::new();
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = !input.idempotency_key.trim().is_empty();
+        let retry_allowed = false;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -1698,10 +728,11 @@ impl Client {
             let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
-        request = request.header("Idempotency-Key", poolster_query_value(&input.idempotency_key));
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(CreateScheduleBookingError::Transport)?;
+            let mut request = request.build().map_err(CreateEmailInboxError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateEmailInboxError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateEmailInboxError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1710,7 +741,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(CreateScheduleBookingError::Transport(source));
+                    return Err(CreateEmailInboxError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1723,19 +754,960 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(CreateScheduleBookingError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(CreateEmailInboxError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                _ => CreateScheduleBookingError::Unexpected(ApiResponse { status, headers, body }),
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailInboxError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailInboxError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailInboxError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailInboxError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailInboxError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreateEmailInboxError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(CreateScheduleBookingError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::SchedulePublicBookingCreated>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(CreateEmailInboxError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboxResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(CreateScheduleBookingError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(CreateEmailInboxError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/inboxes/provided-domains.
+    pub async fn list_provided_email_domains(&self) -> Result<(), ListProvidedEmailDomainsError> {
+        let path = "/email/inboxes/provided-domains".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListProvidedEmailDomainsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListProvidedEmailDomainsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListProvidedEmailDomainsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListProvidedEmailDomainsError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListProvidedEmailDomainsError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                _ => ListProvidedEmailDomainsError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes DELETE /email/inboxes/{inbox_id}.
+    pub async fn disable_email_inbox(&self, input: crate::client::operations::DisableEmailInboxRequest) -> Result<(), DisableEmailInboxError> {
+        let mut path = "/email/inboxes/{inbox_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(DisableEmailInboxError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DisableEmailInboxError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DisableEmailInboxError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(DisableEmailInboxError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(DisableEmailInboxError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DisableEmailInboxError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DisableEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DisableEmailInboxError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DisableEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DisableEmailInboxError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DisableEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => DisableEmailInboxError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes GET /email/inboxes/{inbox_id}.
+    pub async fn get_email_inbox(&self, input: crate::client::operations::GetEmailInboxRequest) -> Result<crate::models::InboxResponse, GetEmailInboxError> {
+        let mut path = "/email/inboxes/{inbox_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetEmailInboxError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailInboxError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailInboxError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetEmailInboxError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetEmailInboxError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboxError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboxError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailInboxError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailInboxError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetEmailInboxError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetEmailInboxError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboxResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetEmailInboxError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes POST /email/inboxes/{inbox_id}/aliases.
+    pub async fn add_email_inbox_alias(&self, input: crate::client::operations::AddEmailInboxAliasRequest, body: &crate::models::AddInboxAlias) -> Result<crate::models::InboxAliasResponse, AddEmailInboxAliasError> {
+        let mut path = "/email/inboxes/{inbox_id}/aliases".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = false;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(AddEmailInboxAliasError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(AddEmailInboxAliasError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| AddEmailInboxAliasError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(AddEmailInboxAliasError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(AddEmailInboxAliasError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailInboxAliasError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailInboxAliasError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailInboxAliasError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailInboxAliasError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => AddEmailInboxAliasError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => AddEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(AddEmailInboxAliasError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::InboxAliasResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(AddEmailInboxAliasError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes DELETE /email/inboxes/{inbox_id}/aliases/{alias_id}.
+    pub async fn remove_email_inbox_alias(&self, input: crate::client::operations::RemoveEmailInboxAliasRequest) -> Result<(), RemoveEmailInboxAliasError> {
+        let mut path = "/email/inboxes/{inbox_id}/aliases/{alias_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        path = path.replace("{alias_id}", &poolster_path_segment(&poolster_query_value(&input.alias_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(RemoveEmailInboxAliasError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(RemoveEmailInboxAliasError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| RemoveEmailInboxAliasError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(RemoveEmailInboxAliasError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(RemoveEmailInboxAliasError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RemoveEmailInboxAliasError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RemoveEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RemoveEmailInboxAliasError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RemoveEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => RemoveEmailInboxAliasError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => RemoveEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => RemoveEmailInboxAliasError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes POST /email/inboxes/{inbox_id}/messages.
+    pub async fn send_email_inbox_message(&self, input: crate::client::operations::SendEmailInboxMessageRequest, body: &crate::models::InboxMessage) -> Result<(), SendEmailInboxMessageError> {
+        let mut path = "/email/inboxes/{inbox_id}/messages".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = false;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(SendEmailInboxMessageError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(SendEmailInboxMessageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| SendEmailInboxMessageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(SendEmailInboxMessageError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(SendEmailInboxMessageError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => SendEmailInboxMessageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => SendEmailInboxMessageError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes GET /email/inboxes/{inbox_id}/threads.
+    pub async fn list_email_threads(&self, input: crate::client::operations::ListEmailThreadsRequest) -> Result<crate::models::ThreadListResponse, ListEmailThreadsError> {
+        let mut path = "/email/inboxes/{inbox_id}/threads".to_owned();
+        let mut query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{inbox_id}", &poolster_path_segment(&poolster_query_value(&input.inbox_id)));
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
+        if let Some(value) = input.status.as_ref() { query.extend(poolster_query_pairs("status", value, "form", true)); }
+        if let Some(value) = input.label.as_ref() { query.extend(poolster_query_pairs("label", value, "form", true)); }
+        if let Some(value) = input.assigned_agent.as_ref() { query.extend(poolster_query_pairs("assigned_agent", value, "form", true)); }
+        if let Some(value) = input.assigned_user_id.as_ref() { query.extend(poolster_query_pairs("assigned_user_id", value, "form", true)); }
+        if let Some(value) = input.unassigned.as_ref() { query.extend(poolster_query_pairs("unassigned", value, "form", true)); }
+        if let Some(value) = input.unread.as_ref() { query.extend(poolster_query_pairs("unread", value, "form", true)); }
+        if let Some(value) = input.q.as_ref() { query.extend(poolster_query_pairs("q", value, "form", true)); }
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListEmailThreadsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailThreadsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailThreadsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListEmailThreadsError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListEmailThreadsError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailThreadsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailThreadsError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailThreadsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailThreadsError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailThreadsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailThreadsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailThreadsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailThreadsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailThreadsError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(ListEmailThreadsError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ThreadListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(ListEmailThreadsError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/labels.
+    pub async fn list_email_labels(&self) -> Result<(), ListEmailLabelsError> {
+        let path = "/email/labels".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListEmailLabelsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailLabelsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailLabelsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListEmailLabelsError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListEmailLabelsError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailLabelsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailLabelsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailLabelsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailLabelsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailLabelsError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes POST /email/labels.
+    pub async fn create_email_label(&self, body: &crate::models::LabelInput) -> Result<(), CreateEmailLabelError> {
+        let path = "/email/labels".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = false;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(CreateEmailLabelError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateEmailLabelError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateEmailLabelError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(CreateEmailLabelError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(CreateEmailLabelError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailLabelError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailLabelError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailLabelError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => CreateEmailLabelError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreateEmailLabelError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes DELETE /email/labels/{label_id}.
+    pub async fn delete_email_label(&self, input: crate::client::operations::DeleteEmailLabelRequest) -> Result<(), DeleteEmailLabelError> {
+        let mut path = "/email/labels/{label_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{label_id}", &poolster_path_segment(&poolster_query_value(&input.label_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(DeleteEmailLabelError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteEmailLabelError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteEmailLabelError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(DeleteEmailLabelError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(DeleteEmailLabelError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailLabelError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailLabelError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => DeleteEmailLabelError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteEmailLabelError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => DeleteEmailLabelError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            return Ok(());
+        }
+    }
+
+    /// Invokes GET /email/segments.
+    pub async fn list_email_segments(&self, input: crate::client::operations::ListEmailSegmentsRequest) -> Result<crate::models::SegmentListResponse, ListEmailSegmentsError> {
+        let path = "/email/segments".to_owned();
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListEmailSegmentsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailSegmentsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailSegmentsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListEmailSegmentsError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListEmailSegmentsError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSegmentsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSegmentsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSegmentsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSegmentsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailSegmentsError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(ListEmailSegmentsError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::SegmentListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(ListEmailSegmentsError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/segments/{id}.
+    pub async fn get_email_segment(&self, input: crate::client::operations::GetEmailSegmentRequest) -> Result<crate::models::SegmentResponse, GetEmailSegmentError> {
+        let mut path = "/email/segments/{id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetEmailSegmentError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailSegmentError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailSegmentError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetEmailSegmentError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetEmailSegmentError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSegmentError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSegmentError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSegmentError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSegmentError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSegmentError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSegmentError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetEmailSegmentError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetEmailSegmentError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::SegmentResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetEmailSegmentError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/sender-identities.
+    pub async fn list_email_sender_identities(&self, input: crate::client::operations::ListEmailSenderIdentitiesRequest) -> Result<crate::models::SenderIdentityListResponse, ListEmailSenderIdentitiesError> {
+        let path = "/email/sender-identities".to_owned();
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListEmailSenderIdentitiesError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailSenderIdentitiesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailSenderIdentitiesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListEmailSenderIdentitiesError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListEmailSenderIdentitiesError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSenderIdentitiesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSenderIdentitiesError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSenderIdentitiesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSenderIdentitiesError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailSenderIdentitiesError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(ListEmailSenderIdentitiesError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::SenderIdentityListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(ListEmailSenderIdentitiesError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/sender-identities/{id}.
+    pub async fn get_email_sender_identity(&self, input: crate::client::operations::GetEmailSenderIdentityRequest) -> Result<crate::models::SenderIdentityResponse, GetEmailSenderIdentityError> {
+        let mut path = "/email/sender-identities/{id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetEmailSenderIdentityError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetEmailSenderIdentityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetEmailSenderIdentityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetEmailSenderIdentityError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetEmailSenderIdentityError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSenderIdentityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSenderIdentityError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSenderIdentityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSenderIdentityError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => GetEmailSenderIdentityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetEmailSenderIdentityError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetEmailSenderIdentityError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetEmailSenderIdentityError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::SenderIdentityResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetEmailSenderIdentityError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /email/suppressions.
+    pub async fn list_email_suppressions(&self, input: crate::client::operations::ListEmailSuppressionsRequest) -> Result<crate::models::SuppressionListResponse, ListEmailSuppressionsError> {
+        let path = "/email/suppressions".to_owned();
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.offset.as_ref() { query.extend(poolster_query_pairs("offset", value, "form", true)); }
+        if let Some(value) = input.reason.as_ref() { query.extend(poolster_query_pairs("reason", value, "form", true)); }
+        if let Some(value) = input.scope.as_ref() { query.extend(poolster_query_pairs("scope", value, "form", true)); }
+        if let Some(value) = input.address.as_ref() { query.extend(poolster_query_pairs("address", value, "form", true)); }
+        if let Some(value) = input.status.as_ref() { query.extend(poolster_query_pairs("status", value, "form", true)); }
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(ListEmailSuppressionsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListEmailSuppressionsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListEmailSuppressionsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(ListEmailSuppressionsError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(ListEmailSuppressionsError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                401 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSuppressionsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSuppressionsError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSuppressionsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSuppressionsError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSuppressionsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSuppressionsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ErrorResponse>(&body) { Ok(decoded_body) => ListEmailSuppressionsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListEmailSuppressionsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListEmailSuppressionsError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(ListEmailSuppressionsError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::SuppressionListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(ListEmailSuppressionsError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }

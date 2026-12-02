@@ -8,4 +8,4 @@ then:
   header:
     - name: 'content-type'
       value: 'application/json'
-  json_body: '{"limits":{"day":{"count":0,"minutes":0},"month":{"count":0,"minutes":0},"week":{"count":0,"minutes":0}},"revision":0,"timezone":"mock"}'
+  json_body: '{"api_version":"mock","data":{"limits":{"day":{"count":0,"minutes":0},"month":{"count":0,"minutes":0},"week":{"count":0,"minutes":0}},"revision":0,"timezone":"mock"}}'

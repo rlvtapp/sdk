@@ -7,13 +7,12 @@
 import type { ScheduleApiError } from '../ScheduleApiError.js'
 import type { ScheduleHostCancelInput } from '../ScheduleHostCancelInput.js'
 import type { ScheduleHostCancelResult } from '../ScheduleHostCancelResult.js'
-import type { ScheduleManagedCancelResponse } from '../ScheduleManagedCancelResponse.js'
 
 export type CancelScheduleBookingPath = {
   id: string
 }
 
-export type CancelScheduleBookingStatus200 = ScheduleHostCancelResult | ScheduleManagedCancelResponse
+export type CancelScheduleBookingStatus200 = ScheduleHostCancelResult
 
 export type CancelScheduleBookingStatus400 = ScheduleApiError
 

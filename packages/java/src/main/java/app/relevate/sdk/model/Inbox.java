@@ -15,6 +15,7 @@ import java.util.Map;
 
 public record Inbox(
         @JsonProperty("address") String address,
+        @JsonProperty("aliases") List<InboxAlias> aliases,
         @JsonProperty("can_send") Boolean canSend,
         @JsonProperty("created_at") String createdAt,
         @JsonProperty("created_via") String createdVia,
@@ -41,6 +42,7 @@ public record Inbox(
     additionalProperties = additionalProperties == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(additionalProperties));
     
         if (additionalProperties.containsKey("address")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("aliases")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("can_send")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("created_at")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("created_via")) throw new IllegalArgumentException("additional property shadows declared field");
@@ -57,8 +59,8 @@ public record Inbox(
         if (additionalProperties.containsKey("updated_at")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("visibility")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public Inbox(String address, Boolean canSend, String createdAt, String createdVia, String forwardingAddress, String forwardingVerifiedAt, String id, String kind, String name, String ownerUserId, String receivesVia, String reference, String sendingIdentityId, String status, String updatedAt, String visibility) {
-  this(address, canSend, createdAt, createdVia, forwardingAddress, forwardingVerifiedAt, id, kind, name, ownerUserId, receivesVia, reference, sendingIdentityId, status, updatedAt, visibility, Map.of());
+    public Inbox(String address, List<InboxAlias> aliases, Boolean canSend, String createdAt, String createdVia, String forwardingAddress, String forwardingVerifiedAt, String id, String kind, String name, String ownerUserId, String receivesVia, String reference, String sendingIdentityId, String status, String updatedAt, String visibility) {
+  this(address, aliases, canSend, createdAt, createdVia, forwardingAddress, forwardingVerifiedAt, id, kind, name, ownerUserId, receivesVia, reference, sendingIdentityId, status, updatedAt, visibility, Map.of());
 
 }
 }

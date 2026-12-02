@@ -11,11 +11,17 @@ if TYPE_CHECKING:
 @dataclass
 class Webhook:
     created_at: str
+    description: str
     event_types: list[str]
+    filters: dict[str, list[str]]
     id: str
     status: str
     updated_at: str
     url: str
+    failing_since: str | None | None = None
+    last_success_at: str | None | None = None
+    off_reason: str | None | None = None
+    previous_secret_until: str | None | None = None
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
 
@@ -23,12 +29,18 @@ class Webhook:
     def from_dict(cls, value: dict[str, Any]) -> "Webhook":
         instance = cls(
             created_at=value["created_at"],
+            description=value["description"],
             event_types=decode_model_value(value["event_types"], ("array", None)),
+            failing_since=value.get("failing_since"),
+            filters=decode_model_value(value["filters"], ("object", {})),
             id=value["id"],
+            last_success_at=value.get("last_success_at"),
+            off_reason=value.get("off_reason"),
+            previous_secret_until=value.get("previous_secret_until"),
             status=value["status"],
             updated_at=value["updated_at"],
             url=value["url"],
-            additional_properties={key: item for key, item in value.items() if key not in ["created_at", "event_types", "id", "status", "updated_at", "url"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["created_at", "description", "event_types", "failing_since", "filters", "id", "last_success_at", "off_reason", "previous_secret_until", "status", "updated_at", "url"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

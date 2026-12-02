@@ -5,72 +5,516 @@ defmodule RelevateSdk.API.Operations0006 do
 
   alias RelevateSdk.Client
 
-  @type rotate_schedule_webhook_secret_option :: {:id, String.t()}
-  @spec rotate_schedule_webhook_secret(Client.t(), [rotate_schedule_webhook_secret_option()]) :: {:ok, RelevateSdk.Models.ScheduleWebhookRotateResponse.t()} | {:error, term()}
-  def rotate_schedule_webhook_secret(client, options \\ []) when is_list(options) do
-    with {:ok, id} <- Client.required(options, :id) do
-      path = "/schedule/webhooks/{id}/rotate-secret"
-      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+  @type update_schedule_host_booking_limits_option :: {:actor, String.t()} | {:body, RelevateSdk.Models.ScheduleHostCapacityPolicyInput.t()}
+  @spec update_schedule_host_booking_limits(Client.t(), [update_schedule_host_booking_limits_option()]) :: {:ok, RelevateSdk.Models.ScheduleHostCapacityPolicyResponse.t()} | {:error, term()}
+  def update_schedule_host_booking_limits(client, options \\ []) when is_list(options) do
+    with {:ok, actor} <- Client.required(options, :actor),
+         {:ok, body} <- Client.required(options, :body) do
+      path = "/schedule/hosts/{actor}/booking-limits"
+      path = String.replace(path, "{actor}", URI.encode(to_string(actor), &URI.char_unreserved?/1))
       query = []
       headers = []
       headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
-      case Client.request(client, :post, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus400Error, 401 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus401Error, 403 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus403Error, 404 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus404Error, 409 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus409Error, 413 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus413Error, 415 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus415Error, 422 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus422Error, 503 => RelevateSdk.Errors.RotateScheduleWebhookSecretStatus503Error}, nil) do
-        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleWebhookRotateResponse.from_map(map); other -> other end}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
-        {:error, %RelevateSdk.Errors.RotateScheduleWebhookSecretStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      case Client.request(client, :put, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus400Error, 401 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus401Error, 403 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus403Error, 404 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus404Error, 409 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus409Error, 413 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus413Error, 415 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus415Error, 422 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus422Error, 503 => RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleHostCapacityPolicyResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateScheduleHostBookingLimitsStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
         {:error, reason} -> {:error, reason}
       end
     end
   end
 
-  @type list_schedule_workflows_option :: term()
-  @spec list_schedule_workflows(Client.t(), [list_schedule_workflows_option()]) :: {:ok, RelevateSdk.Models.ScheduleWorkflowListResponse.t()} | {:error, term()}
-  def list_schedule_workflows(client, options \\ []) when is_list(options) do
-    path = "/schedule/workflows"
+  @type get_schedule_host_insights_option :: {:actor, String.t()} | {:from, String.t()} | {:to, String.t()}
+  @spec get_schedule_host_insights(Client.t(), [get_schedule_host_insights_option()]) :: {:ok, RelevateSdk.Models.ScheduleInsightReport.t()} | {:error, term()}
+  def get_schedule_host_insights(client, options \\ []) when is_list(options) do
+    with {:ok, actor} <- Client.required(options, :actor),
+         {:ok, from} <- Client.required(options, :from),
+         {:ok, to} <- Client.required(options, :to) do
+      path = "/schedule/hosts/{actor}/insights"
+      path = String.replace(path, "{actor}", URI.encode(to_string(actor), &URI.char_unreserved?/1))
+      query = [{"from", from}, {"to", to}]
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.GetScheduleHostInsightsStatus400Error, 401 => RelevateSdk.Errors.GetScheduleHostInsightsStatus401Error, 403 => RelevateSdk.Errors.GetScheduleHostInsightsStatus403Error, 503 => RelevateSdk.Errors.GetScheduleHostInsightsStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleInsightReport.from_map(map); other -> other end}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type export_schedule_host_insights_csv_option :: {:actor, String.t()} | {:from, String.t()} | {:to, String.t()}
+  @spec export_schedule_host_insights_csv(Client.t(), [export_schedule_host_insights_csv_option()]) :: {:ok, String.t()} | {:error, term()}
+  def export_schedule_host_insights_csv(client, options \\ []) when is_list(options) do
+    with {:ok, actor} <- Client.required(options, :actor),
+         {:ok, from} <- Client.required(options, :from),
+         {:ok, to} <- Client.required(options, :to) do
+      path = "/schedule/hosts/{actor}/insights/export"
+      path = String.replace(path, "{actor}", URI.encode(to_string(actor), &URI.char_unreserved?/1))
+      query = [{"from", from}, {"to", to}]
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :text, %{400 => RelevateSdk.Errors.ExportScheduleHostInsightsCsvStatus400Error, 401 => RelevateSdk.Errors.ExportScheduleHostInsightsCsvStatus401Error, 403 => RelevateSdk.Errors.ExportScheduleHostInsightsCsvStatus403Error, 503 => RelevateSdk.Errors.ExportScheduleHostInsightsCsvStatus503Error}, nil) do
+        {:ok, response} -> {:ok, response}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type list_schedule_notification_history_option :: {:booking_id, String.t()}
+  @spec list_schedule_notification_history(Client.t(), [list_schedule_notification_history_option()]) :: {:ok, RelevateSdk.Models.ScheduleNotificationHistoryResponse.t()} | {:error, term()}
+  def list_schedule_notification_history(client, options \\ []) when is_list(options) do
+    with {:ok, booking_id} <- Client.required(options, :booking_id) do
+      path = "/schedule/notification-history"
+      query = [{"bookingId", booking_id}]
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.ListScheduleNotificationHistoryStatus400Error, 401 => RelevateSdk.Errors.ListScheduleNotificationHistoryStatus401Error, 403 => RelevateSdk.Errors.ListScheduleNotificationHistoryStatus403Error, 503 => RelevateSdk.Errors.ListScheduleNotificationHistoryStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleNotificationHistoryResponse.from_map(map); other -> other end}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type list_schedule_notification_senders_option :: term()
+  @spec list_schedule_notification_senders(Client.t(), [list_schedule_notification_senders_option()]) :: {:ok, RelevateSdk.Models.ScheduleNotificationSenderListResponse.t()} | {:error, term()}
+  def list_schedule_notification_senders(client, options \\ []) when is_list(options) do
+    path = "/schedule/notification-senders"
     query = []
     headers = []
     headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
-    case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.ListScheduleWorkflowsStatus400Error, 401 => RelevateSdk.Errors.ListScheduleWorkflowsStatus401Error, 403 => RelevateSdk.Errors.ListScheduleWorkflowsStatus403Error, 404 => RelevateSdk.Errors.ListScheduleWorkflowsStatus404Error, 409 => RelevateSdk.Errors.ListScheduleWorkflowsStatus409Error, 413 => RelevateSdk.Errors.ListScheduleWorkflowsStatus413Error, 422 => RelevateSdk.Errors.ListScheduleWorkflowsStatus422Error, 503 => RelevateSdk.Errors.ListScheduleWorkflowsStatus503Error}, nil) do
-      {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleWorkflowListResponse.from_map(map); other -> other end}
+    case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus400Error, 401 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus401Error, 403 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus403Error, 413 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus413Error, 415 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus415Error, 422 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus422Error, 503 => RelevateSdk.Errors.ListScheduleNotificationSendersStatus503Error}, nil) do
+      {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleNotificationSenderListResponse.from_map(map); other -> other end}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleNotificationSendersStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
       {:error, reason} -> {:error, reason}
     end
   end
 
-  @type get_schedule_workflow_option :: {:id, String.t()}
-  @spec get_schedule_workflow(Client.t(), [get_schedule_workflow_option()]) :: {:ok, RelevateSdk.Models.ScheduleWorkflowResponse.t()} | {:error, term()}
-  def get_schedule_workflow(client, options \\ []) when is_list(options) do
-    with {:ok, id} <- Client.required(options, :id) do
-      path = "/schedule/workflows/{id}"
-      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+  @type get_schedule_notification_settings_option :: term()
+  @spec get_schedule_notification_settings(Client.t(), [get_schedule_notification_settings_option()]) :: {:ok, RelevateSdk.Models.ScheduleNotificationSettingsResponse.t()} | {:error, term()}
+  def get_schedule_notification_settings(client, options \\ []) when is_list(options) do
+    path = "/schedule/notification-settings"
+    query = []
+    headers = []
+    headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+    case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus400Error, 401 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus401Error, 403 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus403Error, 413 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus413Error, 415 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus415Error, 422 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus422Error, 503 => RelevateSdk.Errors.GetScheduleNotificationSettingsStatus503Error}, nil) do
+      {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleNotificationSettingsResponse.from_map(map); other -> other end}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.GetScheduleNotificationSettingsStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  @type save_schedule_notification_settings_option :: {:body, RelevateSdk.Models.ScheduleNotificationSettingsInput.t()}
+  @spec save_schedule_notification_settings(Client.t(), [save_schedule_notification_settings_option()]) :: {:ok, RelevateSdk.Models.ScheduleNotificationSettingsResponse.t()} | {:error, term()}
+  def save_schedule_notification_settings(client, options \\ []) when is_list(options) do
+    with {:ok, body} <- Client.required(options, :body) do
+      path = "/schedule/notification-settings"
       query = []
       headers = []
       headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
-      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.GetScheduleWorkflowStatus400Error, 401 => RelevateSdk.Errors.GetScheduleWorkflowStatus401Error, 403 => RelevateSdk.Errors.GetScheduleWorkflowStatus403Error, 404 => RelevateSdk.Errors.GetScheduleWorkflowStatus404Error, 409 => RelevateSdk.Errors.GetScheduleWorkflowStatus409Error, 413 => RelevateSdk.Errors.GetScheduleWorkflowStatus413Error, 422 => RelevateSdk.Errors.GetScheduleWorkflowStatus422Error, 503 => RelevateSdk.Errors.GetScheduleWorkflowStatus503Error}, nil) do
-        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleWorkflowResponse.from_map(map); other -> other end}
+      case Client.request(client, :put, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus400Error, 401 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus401Error, 403 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus403Error, 413 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus413Error, 415 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus415Error, 422 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus422Error, 503 => RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleNotificationSettingsResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SaveScheduleNotificationSettingsStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
         {:error, reason} -> {:error, reason}
       end
     end
   end
 
-  @type change_schedule_workflow_state_option :: {:id, String.t()} | {:body, RelevateSdk.Models.ScheduleWorkflowStateInput.t()}
-  @spec change_schedule_workflow_state(Client.t(), [change_schedule_workflow_state_option()]) :: {:ok, RelevateSdk.Models.ScheduleWorkflowResponse.t()} | {:error, term()}
-  def change_schedule_workflow_state(client, options \\ []) when is_list(options) do
+  @type list_schedule_schedules_option :: {:host_id, String.t()} | {:limit, integer()} | {:after_, String.t()}
+  @spec list_schedule_schedules(Client.t(), [list_schedule_schedules_option()]) :: {:ok, RelevateSdk.Models.ScheduleAvailabilityList.t()} | {:error, term()}
+  def list_schedule_schedules(client, options \\ []) when is_list(options) do
+    path = "/schedule/schedules"
+    query = [{"host_id", Keyword.get(options, :host_id)}, {"limit", Keyword.get(options, :limit)}, {"after", Keyword.get(options, :after_)}]
+    headers = []
+    headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+    case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.ListScheduleSchedulesStatus400Error, 401 => RelevateSdk.Errors.ListScheduleSchedulesStatus401Error, 403 => RelevateSdk.Errors.ListScheduleSchedulesStatus403Error, 404 => RelevateSdk.Errors.ListScheduleSchedulesStatus404Error, 409 => RelevateSdk.Errors.ListScheduleSchedulesStatus409Error, 413 => RelevateSdk.Errors.ListScheduleSchedulesStatus413Error, 415 => RelevateSdk.Errors.ListScheduleSchedulesStatus415Error, 422 => RelevateSdk.Errors.ListScheduleSchedulesStatus422Error, 503 => RelevateSdk.Errors.ListScheduleSchedulesStatus503Error}, nil) do
+      {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleAvailabilityList.from_map(map); other -> other end}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListScheduleSchedulesStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  @type create_schedule_availability_option :: {:body, RelevateSdk.Models.ScheduleAvailabilityCreate.t()}
+  @spec create_schedule_availability(Client.t(), [create_schedule_availability_option()]) :: {:ok, RelevateSdk.Models.ScheduleAvailabilityItem.t()} | {:error, term()}
+  def create_schedule_availability(client, options \\ []) when is_list(options) do
+    with {:ok, body} <- Client.required(options, :body) do
+      path = "/schedule/schedules"
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus400Error, 401 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus401Error, 403 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus403Error, 404 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus404Error, 409 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus409Error, 413 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus413Error, 415 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus415Error, 422 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus422Error, 503 => RelevateSdk.Errors.CreateScheduleAvailabilityStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleAvailabilityItem.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateScheduleAvailabilityStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type delete_schedule_availability_option :: {:id, String.t()} | {:body, RelevateSdk.Models.ScheduleAvailabilityDelete.t()}
+  @spec delete_schedule_availability(Client.t(), [delete_schedule_availability_option()]) :: {:ok, RelevateSdk.Models.ScheduleDeleteResult.t()} | {:error, term()}
+  def delete_schedule_availability(client, options \\ []) when is_list(options) do
     with {:ok, id} <- Client.required(options, :id),
          {:ok, body} <- Client.required(options, :body) do
-      path = "/schedule/workflows/{id}/state"
+      path = "/schedule/schedules/{id}"
       path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
       query = []
       headers = []
       headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
-      case Client.request(client, :put, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus400Error, 401 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus401Error, 403 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus403Error, 404 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus404Error, 409 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus409Error, 413 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus413Error, 422 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus422Error, 503 => RelevateSdk.Errors.ChangeScheduleWorkflowStateStatus503Error}, nil) do
-        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleWorkflowResponse.from_map(map); other -> other end}
+      case Client.request(client, :delete, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus400Error, 401 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus401Error, 403 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus403Error, 404 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus404Error, 409 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus409Error, 413 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus413Error, 415 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus415Error, 422 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus422Error, 503 => RelevateSdk.Errors.DeleteScheduleAvailabilityStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleDeleteResult.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteScheduleAvailabilityStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type get_schedule_availability_option :: {:id, String.t()}
+  @spec get_schedule_availability(Client.t(), [get_schedule_availability_option()]) :: {:ok, RelevateSdk.Models.ScheduleAvailabilityItem.t()} | {:error, term()}
+  def get_schedule_availability(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/schedule/schedules/{id}"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{400 => RelevateSdk.Errors.GetScheduleAvailabilityStatus400Error, 401 => RelevateSdk.Errors.GetScheduleAvailabilityStatus401Error, 403 => RelevateSdk.Errors.GetScheduleAvailabilityStatus403Error, 404 => RelevateSdk.Errors.GetScheduleAvailabilityStatus404Error, 409 => RelevateSdk.Errors.GetScheduleAvailabilityStatus409Error, 413 => RelevateSdk.Errors.GetScheduleAvailabilityStatus413Error, 415 => RelevateSdk.Errors.GetScheduleAvailabilityStatus415Error, 422 => RelevateSdk.Errors.GetScheduleAvailabilityStatus422Error, 503 => RelevateSdk.Errors.GetScheduleAvailabilityStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleAvailabilityItem.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetScheduleAvailabilityStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type replace_schedule_availability_option :: {:id, String.t()} | {:body, RelevateSdk.Models.ScheduleAvailabilityUpdate.t()}
+  @spec replace_schedule_availability(Client.t(), [replace_schedule_availability_option()]) :: {:ok, RelevateSdk.Models.ScheduleAvailabilityItem.t()} | {:error, term()}
+  def replace_schedule_availability(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id),
+         {:ok, body} <- Client.required(options, :body) do
+      path = "/schedule/schedules/{id}"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :put, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus400Error, 401 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus401Error, 403 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus403Error, 404 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus404Error, 409 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus409Error, 413 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus413Error, 415 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus415Error, 422 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus422Error, 503 => RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleAvailabilityItem.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplaceScheduleAvailabilityStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type diagnose_schedule_slot_option :: {:body, RelevateSdk.Models.ScheduleAvailabilityDiagnosticInput.t()}
+  @spec diagnose_schedule_slot(Client.t(), [diagnose_schedule_slot_option()]) :: {:ok, RelevateSdk.Models.ScheduleAvailabilityDiagnosticResponse.t()} | {:error, term()}
+  def diagnose_schedule_slot(client, options \\ []) when is_list(options) do
+    with {:ok, body} <- Client.required(options, :body) do
+      path = "/schedule/slots/diagnose"
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, body, :json, :json, %{400 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus400Error, 401 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus401Error, 403 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus403Error, 404 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus404Error, 409 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus409Error, 413 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus413Error, 415 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus415Error, 422 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus422Error, 503 => RelevateSdk.Errors.DiagnoseScheduleSlotStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleAvailabilityDiagnosticResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus400Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus415Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DiagnoseScheduleSlotStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.ScheduleApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type list_webhooks_option :: term()
+  @spec list_webhooks(Client.t(), [list_webhooks_option()]) :: {:ok, RelevateSdk.Models.WebhookListResponse.t()} | {:error, term()}
+  def list_webhooks(client, options \\ []) when is_list(options) do
+    path = "/webhooks"
+    query = []
+    headers = []
+    headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+    case Client.request(client, :get, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.ListWebhooksStatus401Error, 403 => RelevateSdk.Errors.ListWebhooksStatus403Error, 404 => RelevateSdk.Errors.ListWebhooksStatus404Error, 409 => RelevateSdk.Errors.ListWebhooksStatus409Error, 413 => RelevateSdk.Errors.ListWebhooksStatus413Error, 422 => RelevateSdk.Errors.ListWebhooksStatus422Error, 503 => RelevateSdk.Errors.ListWebhooksStatus503Error}, nil) do
+      {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookListResponse.from_map(map); other -> other end}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, %RelevateSdk.Errors.ListWebhooksStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  @type create_webhook_option :: {:body, RelevateSdk.Models.WebhookCreate.t()}
+  @spec create_webhook(Client.t(), [create_webhook_option()]) :: {:ok, RelevateSdk.Models.WebhookSecretResponse.t()} | {:error, term()}
+  def create_webhook(client, options \\ []) when is_list(options) do
+    with {:ok, body} <- Client.required(options, :body) do
+      path = "/webhooks"
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, body, :json, :json, %{401 => RelevateSdk.Errors.CreateWebhookStatus401Error, 403 => RelevateSdk.Errors.CreateWebhookStatus403Error, 404 => RelevateSdk.Errors.CreateWebhookStatus404Error, 409 => RelevateSdk.Errors.CreateWebhookStatus409Error, 413 => RelevateSdk.Errors.CreateWebhookStatus413Error, 422 => RelevateSdk.Errors.CreateWebhookStatus422Error, 503 => RelevateSdk.Errors.CreateWebhookStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookSecretResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.CreateWebhookStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type delete_webhook_option :: {:id, String.t()}
+  @spec delete_webhook(Client.t(), [delete_webhook_option()]) :: {:ok, RelevateSdk.Models.WebhookDeleteResponse.t()} | {:error, term()}
+  def delete_webhook(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :delete, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.DeleteWebhookStatus401Error, 403 => RelevateSdk.Errors.DeleteWebhookStatus403Error, 404 => RelevateSdk.Errors.DeleteWebhookStatus404Error, 409 => RelevateSdk.Errors.DeleteWebhookStatus409Error, 413 => RelevateSdk.Errors.DeleteWebhookStatus413Error, 422 => RelevateSdk.Errors.DeleteWebhookStatus422Error, 503 => RelevateSdk.Errors.DeleteWebhookStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookDeleteResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.DeleteWebhookStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type get_webhook_option :: {:id, String.t()}
+  @spec get_webhook(Client.t(), [get_webhook_option()]) :: {:ok, RelevateSdk.Models.WebhookResponse.t()} | {:error, term()}
+  def get_webhook(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.GetWebhookStatus401Error, 403 => RelevateSdk.Errors.GetWebhookStatus403Error, 404 => RelevateSdk.Errors.GetWebhookStatus404Error, 409 => RelevateSdk.Errors.GetWebhookStatus409Error, 413 => RelevateSdk.Errors.GetWebhookStatus413Error, 422 => RelevateSdk.Errors.GetWebhookStatus422Error, 503 => RelevateSdk.Errors.GetWebhookStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.GetWebhookStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type update_webhook_option :: {:id, String.t()} | {:body, RelevateSdk.Models.WebhookUpdate.t()}
+  @spec update_webhook(Client.t(), [update_webhook_option()]) :: {:ok, RelevateSdk.Models.WebhookResponse.t()} | {:error, term()}
+  def update_webhook(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id),
+         {:ok, body} <- Client.required(options, :body) do
+      path = "/webhooks/{id}"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :patch, path, query, headers, body, :json, :json, %{401 => RelevateSdk.Errors.UpdateWebhookStatus401Error, 403 => RelevateSdk.Errors.UpdateWebhookStatus403Error, 404 => RelevateSdk.Errors.UpdateWebhookStatus404Error, 409 => RelevateSdk.Errors.UpdateWebhookStatus409Error, 413 => RelevateSdk.Errors.UpdateWebhookStatus413Error, 422 => RelevateSdk.Errors.UpdateWebhookStatus422Error, 503 => RelevateSdk.Errors.UpdateWebhookStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.UpdateWebhookStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type list_webhook_deliveries_option :: {:id, String.t()} | {:limit, integer()} | {:before, String.t()}
+  @spec list_webhook_deliveries(Client.t(), [list_webhook_deliveries_option()]) :: {:ok, RelevateSdk.Models.WebhookDeliveryListResponse.t()} | {:error, term()}
+  def list_webhook_deliveries(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}/deliveries"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = [{"limit", Keyword.get(options, :limit)}, {"before", Keyword.get(options, :before)}]
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :get, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.ListWebhookDeliveriesStatus401Error, 403 => RelevateSdk.Errors.ListWebhookDeliveriesStatus403Error, 404 => RelevateSdk.Errors.ListWebhookDeliveriesStatus404Error, 409 => RelevateSdk.Errors.ListWebhookDeliveriesStatus409Error, 413 => RelevateSdk.Errors.ListWebhookDeliveriesStatus413Error, 422 => RelevateSdk.Errors.ListWebhookDeliveriesStatus422Error, 503 => RelevateSdk.Errors.ListWebhookDeliveriesStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookDeliveryListResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ListWebhookDeliveriesStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type replay_webhook_delivery_option :: {:id, String.t()} | {:delivery_id, String.t()}
+  @spec replay_webhook_delivery(Client.t(), [replay_webhook_delivery_option()]) :: {:ok, RelevateSdk.Models.WebhookDeliveryResponse.t()} | {:error, term()}
+  def replay_webhook_delivery(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id),
+         {:ok, delivery_id} <- Client.required(options, :delivery_id) do
+      path = "/webhooks/{id}/deliveries/{delivery_id}/replay"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      path = String.replace(path, "{delivery_id}", URI.encode(to_string(delivery_id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus401Error, 403 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus403Error, 404 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus404Error, 409 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus409Error, 413 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus413Error, 422 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus422Error, 503 => RelevateSdk.Errors.ReplayWebhookDeliveryStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookDeliveryResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayWebhookDeliveryStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type replay_failed_webhook_deliveries_option :: {:id, String.t()} | {:body, RelevateSdk.Models.WebhookReplay.t()}
+  @spec replay_failed_webhook_deliveries(Client.t(), [replay_failed_webhook_deliveries_option()]) :: {:ok, RelevateSdk.Models.WebhookReplayResponse.t()} | {:error, term()}
+  def replay_failed_webhook_deliveries(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}/replay"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, Keyword.get(options, :body), :json, :json, %{401 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus401Error, 403 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus403Error, 404 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus404Error, 409 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus409Error, 413 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus413Error, 422 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus422Error, 503 => RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookReplayResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.ReplayFailedWebhookDeliveriesStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type rotate_webhook_secret_option :: {:id, String.t()}
+  @spec rotate_webhook_secret(Client.t(), [rotate_webhook_secret_option()]) :: {:ok, RelevateSdk.Models.WebhookSecretResponse.t()} | {:error, term()}
+  def rotate_webhook_secret(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}/rotate-secret"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.RotateWebhookSecretStatus401Error, 403 => RelevateSdk.Errors.RotateWebhookSecretStatus403Error, 404 => RelevateSdk.Errors.RotateWebhookSecretStatus404Error, 409 => RelevateSdk.Errors.RotateWebhookSecretStatus409Error, 413 => RelevateSdk.Errors.RotateWebhookSecretStatus413Error, 422 => RelevateSdk.Errors.RotateWebhookSecretStatus422Error, 503 => RelevateSdk.Errors.RotateWebhookSecretStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookSecretResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.RotateWebhookSecretStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, reason} -> {:error, reason}
+      end
+    end
+  end
+
+  @type send_webhook_test_option :: {:id, String.t()}
+  @spec send_webhook_test(Client.t(), [send_webhook_test_option()]) :: {:ok, RelevateSdk.Models.WebhookTestResponse.t()} | {:error, term()}
+  def send_webhook_test(client, options \\ []) when is_list(options) do
+    with {:ok, id} <- Client.required(options, :id) do
+      path = "/webhooks/{id}/test"
+      path = String.replace(path, "{id}", URI.encode(to_string(id), &URI.char_unreserved?/1))
+      query = []
+      headers = []
+      headers = headers |> Enum.reject(fn {_name, value} -> is_nil(value) end) |> Enum.map(fn {name, value} -> {name, to_string(value)} end)
+      case Client.request(client, :post, path, query, headers, nil, :json, :json, %{401 => RelevateSdk.Errors.SendWebhookTestStatus401Error, 403 => RelevateSdk.Errors.SendWebhookTestStatus403Error, 404 => RelevateSdk.Errors.SendWebhookTestStatus404Error, 409 => RelevateSdk.Errors.SendWebhookTestStatus409Error, 413 => RelevateSdk.Errors.SendWebhookTestStatus413Error, 422 => RelevateSdk.Errors.SendWebhookTestStatus422Error, 503 => RelevateSdk.Errors.SendWebhookTestStatus503Error}, nil) do
+        {:ok, response} -> {:ok, case response do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookTestResponse.from_map(map); other -> other end}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus401Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus403Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus404Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus409Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus413Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus422Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
+        {:error, %RelevateSdk.Errors.SendWebhookTestStatus503Error{} = reason} -> {:error, %{reason | body: case reason.body do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.WebhookApiError.from_map(map); other -> other end}}
         {:error, reason} -> {:error, reason}
       end
     end

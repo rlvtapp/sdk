@@ -49,6 +49,16 @@ func (service *InboxesService) GetEmailInbox(ctx context.Context, input *GetEmai
 	return service.client.GetEmailInbox(ctx, input)
 }
 
+// AddEmailInboxAlias invokes AddEmailInboxAlias through the Inboxes namespace.
+func (service *InboxesService) AddEmailInboxAlias(ctx context.Context, input *AddEmailInboxAliasRequest) (*InboxAliasResponse, error) {
+	return service.client.AddEmailInboxAlias(ctx, input)
+}
+
+// RemoveEmailInboxAlias invokes RemoveEmailInboxAlias through the Inboxes namespace.
+func (service *InboxesService) RemoveEmailInboxAlias(ctx context.Context, input *RemoveEmailInboxAliasRequest) error {
+	return service.client.RemoveEmailInboxAlias(ctx, input)
+}
+
 // SendEmailInboxMessage invokes SendEmailInboxMessage through the Inboxes namespace.
 func (service *InboxesService) SendEmailInboxMessage(ctx context.Context, input *SendEmailInboxMessageRequest) error {
 	return service.client.SendEmailInboxMessage(ctx, input)

@@ -13,6 +13,8 @@ defmodule RelevateSdk.Resources.Inboxes do
   def list_provided_email_domains(client, options \\ []), do: Chunk0000.list_provided_email_domains(client, options)
   def disable_email_inbox(client, options \\ []), do: Chunk0000.disable_email_inbox(client, options)
   def get_email_inbox(client, options \\ []), do: Chunk0000.get_email_inbox(client, options)
+  def add_email_inbox_alias(client, options \\ []), do: Chunk0000.add_email_inbox_alias(client, options)
+  def remove_email_inbox_alias(client, options \\ []), do: Chunk0000.remove_email_inbox_alias(client, options)
   def send_email_inbox_message(client, options \\ []), do: Chunk0000.send_email_inbox_message(client, options)
   def list_email_threads(client, options \\ []), do: Chunk0000.list_email_threads(client, options)
   def list_email_labels(client, options \\ []), do: Chunk0000.list_email_labels(client, options)

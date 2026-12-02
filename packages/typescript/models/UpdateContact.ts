@@ -4,12 +4,19 @@
  * Source: text content
  */
 
+import type { ConsentInput } from './ConsentInput.js'
+import type { Preference } from './Preference.js'
+import type { TopicChoice } from './TopicChoice.js'
+
 export type UpdateContact = {
   attributes?: {
   [key: string]: unknown
 } | null
+  consent?: null | ConsentInput
   first_name?: string | null
   last_name?: string | null
   locale?: string | null
+  marketing_status?: null | Preference
+  topics?: TopicChoice[] | null
   [key: string]: unknown
 }

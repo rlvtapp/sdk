@@ -8,20 +8,38 @@ import (
 
 type Webhook struct {
 	CreatedAt string `json:"created_at"`
+	Description string `json:"description"`
 	EventTypes []string `json:"event_types"`
+	FailingSince *string `json:"failing_since,omitempty"`
+	Filters map[string][]string `json:"filters"`
 	ID string `json:"id"`
+	LastSuccessAt *string `json:"last_success_at,omitempty"`
+	OffReason *string `json:"off_reason,omitempty"`
+	PreviousSecretUntil *string `json:"previous_secret_until,omitempty"`
 	Status string `json:"status"`
 	UpdatedAt string `json:"updated_at"`
 	URL string `json:"url"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
+	poolsterNullFields map[string]bool
 }
 func (model *Webhook) UnmarshalJSON(data []byte) error {
  type plain Webhook; var decoded plain; if err:=json.Unmarshal(data,&decoded);err!=nil {return err}; *model=Webhook(decoded)
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
+model.poolsterNullFields=map[string]bool{}
+if raw,ok:=fields["failing_since"];ok && string(raw)=="null" {model.poolsterNullFields["failing_since"]=true}
+if raw,ok:=fields["last_success_at"];ok && string(raw)=="null" {model.poolsterNullFields["last_success_at"]=true}
+if raw,ok:=fields["off_reason"];ok && string(raw)=="null" {model.poolsterNullFields["off_reason"]=true}
+if raw,ok:=fields["previous_secret_until"];ok && string(raw)=="null" {model.poolsterNullFields["previous_secret_until"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"created_at")
+delete(fields,"description")
 delete(fields,"event_types")
+delete(fields,"failing_since")
+delete(fields,"filters")
 delete(fields,"id")
+delete(fields,"last_success_at")
+delete(fields,"off_reason")
+delete(fields,"previous_secret_until")
 delete(fields,"status")
 delete(fields,"updated_at")
 delete(fields,"url")
@@ -32,5 +50,9 @@ func (model Webhook) MarshalJSON() ([]byte,error) {
  type plain Webhook;encoded,err:=json.Marshal(plain(model));if err!=nil {return nil,err};var fields map[string]json.RawMessage;if err:=json.Unmarshal(encoded,&fields);err!=nil {return nil,err}
 for key,value:=range model.AdditionalProperties {if _,exists:=fields[key];exists {continue};raw,err:=json.Marshal(value);if err!=nil {return nil,err};fields[key]=raw}
 
+if model.poolsterNullFields["failing_since"] && model.FailingSince==nil {fields["failing_since"]=json.RawMessage("null")}
+if model.poolsterNullFields["last_success_at"] && model.LastSuccessAt==nil {fields["last_success_at"]=json.RawMessage("null")}
+if model.poolsterNullFields["off_reason"] && model.OffReason==nil {fields["off_reason"]=json.RawMessage("null")}
+if model.poolsterNullFields["previous_secret_until"] && model.PreviousSecretUntil==nil {fields["previous_secret_until"]=json.RawMessage("null")}
 return json.Marshal(fields)
 }

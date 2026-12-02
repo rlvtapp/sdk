@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const recipe = JSON.parse(readFileSync(path.join(root, 'poolster.json'), 'utf8'));
@@ -25,6 +25,9 @@ try {
   delete manifest.devDependencies; // Tooling belongs to the repository, not the published package.
   // New Poolster emits provider-aware imports and native fixtures; no source rewrites.
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  // The hand-written module: Poolster keeps custom/ only in place, and the
+  // package is replaced below, so its source lives in scripts/.
+  copyFileSync(path.join(root, 'scripts/typescript-custom.ts'), path.join(packageRoot, 'typescript/custom/index.ts'));
   for (const entry of ['react-query', 'vue-query']) {
     writeFileSync(path.join(packageRoot, 'typescript', entry, 'index.ts'), `export * from './${entry}.js'\n`);
   }

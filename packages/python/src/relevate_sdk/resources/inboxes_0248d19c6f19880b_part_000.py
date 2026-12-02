@@ -35,6 +35,12 @@ class InboxesResourcePart000:
     def get_email_inbox(self, *, inbox_id: str) -> InboxResponse:
         return self._client.get_email_inbox(inbox_id=inbox_id)
 
+    def add_email_inbox_alias(self, *, inbox_id: str, body: AddInboxAlias) -> InboxAliasResponse:
+        return self._client.add_email_inbox_alias(inbox_id=inbox_id, body=body)
+
+    def remove_email_inbox_alias(self, *, inbox_id: str, alias_id: str) -> None:
+        return self._client.remove_email_inbox_alias(inbox_id=inbox_id, alias_id=alias_id)
+
     def send_email_inbox_message(self, *, inbox_id: str, body: InboxMessage) -> None:
         return self._client.send_email_inbox_message(inbox_id=inbox_id, body=body)
 

@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class ScheduleAvailabilityItem:
+    api_version: str
     data: dict[str, Any]
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
@@ -20,8 +21,9 @@ class ScheduleAvailabilityItem:
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "ScheduleAvailabilityItem":
         instance = cls(
+            api_version=value["api_version"],
             data=value["data"],
-            additional_properties={key: item for key, item in value.items() if key not in ["data"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["api_version", "data"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

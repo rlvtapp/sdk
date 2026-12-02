@@ -15,53 +15,32 @@ public sealed partial class ScheduleResource
 
     internal ScheduleResource(PoolsterClient client) => _client = client;
 
-    /// <summary>Invokes GET /schedule/booking-pages/{workspace}/{event}.</summary>
-    public Task<SchedulePublicEvent> GetScheduleBookingPageAsync(string workspace, string eventValue, string? invite = default, CancellationToken cancellationToken = default) => _client.GetScheduleBookingPageAsync(workspace, eventValue, invite, cancellationToken);
-
     /// <summary>Invokes GET /schedule/bookings.</summary>
-    public Task<ScheduleHostBookingList> ListScheduleBookingsAsync(string? hostId = default, string? period = default, string? state = default, long? page = default, CancellationToken cancellationToken = default) => _client.ListScheduleBookingsAsync(hostId, period, state, page, cancellationToken);
-
-    /// <summary>Invokes POST /schedule/bookings.</summary>
-    public Task<SchedulePublicBookingCreated> CreateScheduleBookingAsync(Guid idempotencyKey, SchedulePublicBookingCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleBookingAsync(idempotencyKey, body, cancellationToken);
+    public Task<ScheduleHostBookingList> ListScheduleBookingsAsync(string? hostId = default, string? period = default, string? state = default, long? limit = default, string? after = default, CancellationToken cancellationToken = default) => _client.ListScheduleBookingsAsync(hostId, period, state, limit, after, cancellationToken);
 
     /// <summary>Invokes GET /schedule/bookings/{id}.</summary>
-    public Task<JsonElement> GetScheduleBookingAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleBookingAsync(id, cancellationToken);
+    public Task<ScheduleHostBookingDetail> GetScheduleBookingAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleBookingAsync(id, cancellationToken);
 
     /// <summary>Invokes POST /schedule/bookings/{id}/attendance.</summary>
     public Task<ScheduleHostAttendanceResult> MarkScheduleBookingAttendanceAsync(string id, ScheduleHostAttendanceInput body, CancellationToken cancellationToken = default) => _client.MarkScheduleBookingAttendanceAsync(id, body, cancellationToken);
 
     /// <summary>Invokes POST /schedule/bookings/{id}/cancel.</summary>
-    public Task<JsonElement> CancelScheduleBookingAsync(string id, ScheduleHostCancelInput body, CancellationToken cancellationToken = default) => _client.CancelScheduleBookingAsync(id, body, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/bookings/{id}/feedback.</summary>
-    public Task<ScheduleFeedbackResponse> GetScheduleBookingFeedbackAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleBookingFeedbackAsync(id, cancellationToken);
-
-    /// <summary>Invokes POST /schedule/bookings/{id}/feedback.</summary>
-    public Task<ScheduleFeedbackSavedResponse> RateScheduleBookingAsync(string id, ScheduleFeedbackInput body, CancellationToken cancellationToken = default) => _client.RateScheduleBookingAsync(id, body, cancellationToken);
+    public Task<ScheduleHostCancelResult> CancelScheduleBookingAsync(string id, ScheduleHostCancelInput body, CancellationToken cancellationToken = default) => _client.CancelScheduleBookingAsync(id, body, cancellationToken);
 
     /// <summary>Invokes POST /schedule/bookings/{id}/management-link.</summary>
     public Task<ScheduleHostManagementLink> CreateScheduleBookingManagementLinkAsync(string id, CancellationToken cancellationToken = default) => _client.CreateScheduleBookingManagementLinkAsync(id, cancellationToken);
 
-    /// <summary>Invokes POST /schedule/bookings/{id}/reschedule.</summary>
-    public Task<ScheduleManagedRescheduleResponse> RescheduleScheduleBookingAsync(string id, ScheduleManagedRescheduleInput body, CancellationToken cancellationToken = default) => _client.RescheduleScheduleBookingAsync(id, body, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/bookings/{id}/slots.</summary>
-    public Task<ScheduleManagedSlotsResponse> ListScheduleBookingSlotsAsync(string id, DateOnly date, CancellationToken cancellationToken = default) => _client.ListScheduleBookingSlotsAsync(id, date, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/bookings/{id}/status.</summary>
-    public Task<SchedulePublicBookingStatus> GetScheduleBookingStatusAsync(string id, string workspace, string eventValue, CancellationToken cancellationToken = default) => _client.GetScheduleBookingStatusAsync(id, workspace, eventValue, cancellationToken);
-
     /// <summary>Invokes GET /schedule/event-types.</summary>
-    public Task<ScheduleEventTypeList> ListScheduleEventTypesAsync(string? hostId = default, CancellationToken cancellationToken = default) => _client.ListScheduleEventTypesAsync(hostId, cancellationToken);
+    public Task<ScheduleEventTypeList> ListScheduleEventTypesAsync(string? hostId = default, long? limit = default, string? after = default, CancellationToken cancellationToken = default) => _client.ListScheduleEventTypesAsync(hostId, limit, after, cancellationToken);
 
     /// <summary>Invokes POST /schedule/event-types.</summary>
-    public Task<ScheduleSaveResult> CreateScheduleEventTypeAsync(ScheduleEventTypeCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleEventTypeAsync(body, cancellationToken);
+    public Task<ScheduleEventTypeItem> CreateScheduleEventTypeAsync(ScheduleEventTypeCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleEventTypeAsync(body, cancellationToken);
 
     /// <summary>Invokes GET /schedule/event-types/{id}.</summary>
     public Task<ScheduleEventTypeItem> GetScheduleEventTypeAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleEventTypeAsync(id, cancellationToken);
 
     /// <summary>Invokes PUT /schedule/event-types/{id}.</summary>
-    public Task<ScheduleSaveResult> ReplaceScheduleEventTypeAsync(string id, ScheduleEventTypeUpdate body, CancellationToken cancellationToken = default) => _client.ReplaceScheduleEventTypeAsync(id, body, cancellationToken);
+    public Task<ScheduleEventTypeItem> ReplaceScheduleEventTypeAsync(string id, ScheduleEventTypeUpdate body, CancellationToken cancellationToken = default) => _client.ReplaceScheduleEventTypeAsync(id, body, cancellationToken);
 
     /// <summary>Invokes GET /schedule/event-types/{id}/private-links.</summary>
     public Task<SchedulePrivateLinkList> ListSchedulePrivateLinksAsync(string id, CancellationToken cancellationToken = default) => _client.ListSchedulePrivateLinksAsync(id, cancellationToken);
@@ -73,13 +52,13 @@ public sealed partial class ScheduleResource
     public Task<SchedulePrivateLinkRevoked> RevokeSchedulePrivateLinkAsync(string id, string linkId, CancellationToken cancellationToken = default) => _client.RevokeSchedulePrivateLinkAsync(id, linkId, cancellationToken);
 
     /// <summary>Invokes GET /schedule/hosts/{actor}.</summary>
-    public Task<ScheduleConfiguration> GetScheduleHostAsync(string actor, CancellationToken cancellationToken = default) => _client.GetScheduleHostAsync(actor, cancellationToken);
+    public Task<ScheduleConfigurationResponse> GetScheduleHostAsync(string actor, CancellationToken cancellationToken = default) => _client.GetScheduleHostAsync(actor, cancellationToken);
 
     /// <summary>Invokes GET /schedule/hosts/{actor}/booking-limits.</summary>
     public Task<ScheduleHostCapacityPolicyRead> GetScheduleHostBookingLimitsAsync(string actor, CancellationToken cancellationToken = default) => _client.GetScheduleHostBookingLimitsAsync(actor, cancellationToken);
 
     /// <summary>Invokes PUT /schedule/hosts/{actor}/booking-limits.</summary>
-    public Task<ScheduleHostCapacityPolicy> UpdateScheduleHostBookingLimitsAsync(string actor, ScheduleHostCapacityPolicyInput body, CancellationToken cancellationToken = default) => _client.UpdateScheduleHostBookingLimitsAsync(actor, body, cancellationToken);
+    public Task<ScheduleHostCapacityPolicyResponse> UpdateScheduleHostBookingLimitsAsync(string actor, ScheduleHostCapacityPolicyInput body, CancellationToken cancellationToken = default) => _client.UpdateScheduleHostBookingLimitsAsync(actor, body, cancellationToken);
 
     /// <summary>Invokes GET /schedule/hosts/{actor}/insights.</summary>
     public Task<ScheduleInsightReport> GetScheduleHostInsightsAsync(string actor, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default) => _client.GetScheduleHostInsightsAsync(actor, from, to, cancellationToken);
@@ -100,48 +79,21 @@ public sealed partial class ScheduleResource
     public Task<ScheduleNotificationSettingsResponse> SaveScheduleNotificationSettingsAsync(ScheduleNotificationSettingsInput body, CancellationToken cancellationToken = default) => _client.SaveScheduleNotificationSettingsAsync(body, cancellationToken);
 
     /// <summary>Invokes GET /schedule/schedules.</summary>
-    public Task<ScheduleAvailabilityList> ListScheduleSchedulesAsync(string? hostId = default, CancellationToken cancellationToken = default) => _client.ListScheduleSchedulesAsync(hostId, cancellationToken);
+    public Task<ScheduleAvailabilityList> ListScheduleSchedulesAsync(string? hostId = default, long? limit = default, string? after = default, CancellationToken cancellationToken = default) => _client.ListScheduleSchedulesAsync(hostId, limit, after, cancellationToken);
 
     /// <summary>Invokes POST /schedule/schedules.</summary>
-    public Task<ScheduleSaveResult> CreateScheduleAvailabilityAsync(ScheduleAvailabilityCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleAvailabilityAsync(body, cancellationToken);
+    public Task<ScheduleAvailabilityItem> CreateScheduleAvailabilityAsync(ScheduleAvailabilityCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleAvailabilityAsync(body, cancellationToken);
 
     /// <summary>Invokes DELETE /schedule/schedules/{id}.</summary>
-    public Task<ScheduleSaveResult> DeleteScheduleAvailabilityAsync(string id, ScheduleAvailabilityDelete body, CancellationToken cancellationToken = default) => _client.DeleteScheduleAvailabilityAsync(id, body, cancellationToken);
+    public Task<ScheduleDeleteResult> DeleteScheduleAvailabilityAsync(string id, ScheduleAvailabilityDelete body, CancellationToken cancellationToken = default) => _client.DeleteScheduleAvailabilityAsync(id, body, cancellationToken);
 
     /// <summary>Invokes GET /schedule/schedules/{id}.</summary>
     public Task<ScheduleAvailabilityItem> GetScheduleAvailabilityAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleAvailabilityAsync(id, cancellationToken);
 
     /// <summary>Invokes PUT /schedule/schedules/{id}.</summary>
-    public Task<ScheduleSaveResult> ReplaceScheduleAvailabilityAsync(string id, ScheduleAvailabilityUpdate body, CancellationToken cancellationToken = default) => _client.ReplaceScheduleAvailabilityAsync(id, body, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/slots.</summary>
-    public Task<SchedulePublicSlots> ListScheduleSlotsAsync(string workspace, string eventValue, DateOnly date, string timezone, string? invite = default, CancellationToken cancellationToken = default) => _client.ListScheduleSlotsAsync(workspace, eventValue, date, timezone, invite, cancellationToken);
+    public Task<ScheduleAvailabilityItem> ReplaceScheduleAvailabilityAsync(string id, ScheduleAvailabilityUpdate body, CancellationToken cancellationToken = default) => _client.ReplaceScheduleAvailabilityAsync(id, body, cancellationToken);
 
     /// <summary>Invokes POST /schedule/slots/diagnose.</summary>
     public Task<ScheduleAvailabilityDiagnosticResponse> DiagnoseScheduleSlotAsync(ScheduleAvailabilityDiagnosticInput body, CancellationToken cancellationToken = default) => _client.DiagnoseScheduleSlotAsync(body, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/webhooks.</summary>
-    public Task<ScheduleWebhookListResponse> ListScheduleWebhooksAsync(CancellationToken cancellationToken = default) => _client.ListScheduleWebhooksAsync(cancellationToken);
-
-    /// <summary>Invokes POST /schedule/webhooks.</summary>
-    public Task<ScheduleWebhookCreateResponse> CreateScheduleWebhookAsync(ScheduleWebhookCreate body, CancellationToken cancellationToken = default) => _client.CreateScheduleWebhookAsync(body, cancellationToken);
-
-    /// <summary>Invokes PATCH /schedule/webhooks/{id}.</summary>
-    public Task<ScheduleWebhookResponse> UpdateScheduleWebhookAsync(string id, ScheduleWebhookUpdate body, CancellationToken cancellationToken = default) => _client.UpdateScheduleWebhookAsync(id, body, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/webhooks/{id}/deliveries.</summary>
-    public Task<ScheduleWebhookDeliveryListResponse> ListScheduleWebhookDeliveriesAsync(string id, CancellationToken cancellationToken = default) => _client.ListScheduleWebhookDeliveriesAsync(id, cancellationToken);
-
-    /// <summary>Invokes POST /schedule/webhooks/{id}/rotate-secret.</summary>
-    public Task<ScheduleWebhookRotateResponse> RotateScheduleWebhookSecretAsync(string id, CancellationToken cancellationToken = default) => _client.RotateScheduleWebhookSecretAsync(id, cancellationToken);
-
-    /// <summary>Invokes GET /schedule/workflows.</summary>
-    public Task<ScheduleWorkflowListResponse> ListScheduleWorkflowsAsync(CancellationToken cancellationToken = default) => _client.ListScheduleWorkflowsAsync(cancellationToken);
-
-    /// <summary>Invokes GET /schedule/workflows/{id}.</summary>
-    public Task<ScheduleWorkflowResponse> GetScheduleWorkflowAsync(string id, CancellationToken cancellationToken = default) => _client.GetScheduleWorkflowAsync(id, cancellationToken);
-
-    /// <summary>Invokes PUT /schedule/workflows/{id}/state.</summary>
-    public Task<ScheduleWorkflowResponse> ChangeScheduleWorkflowStateAsync(string id, ScheduleWorkflowStateInput body, CancellationToken cancellationToken = default) => _client.ChangeScheduleWorkflowStateAsync(id, body, cancellationToken);
 
 }

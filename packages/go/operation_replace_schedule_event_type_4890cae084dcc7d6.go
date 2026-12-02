@@ -163,7 +163,7 @@ func decodeReplaceScheduleEventTypeError(requestError error) error {
 }
 
 // ReplaceScheduleEventType invokes PUT /schedule/event-types/{id}.
-func (client *Client) ReplaceScheduleEventType(ctx context.Context, input *ReplaceScheduleEventTypeRequest) (*ScheduleSaveResult, error) {
+func (client *Client) ReplaceScheduleEventType(ctx context.Context, input *ReplaceScheduleEventTypeRequest) (*ScheduleEventTypeItem, error) {
 	if input == nil {
 		input = &ReplaceScheduleEventTypeRequest{}
 	}
@@ -176,7 +176,7 @@ func (client *Client) ReplaceScheduleEventType(ctx context.Context, input *Repla
 	if err != nil {
 		return nil, decodeReplaceScheduleEventTypeError(err)
 	}
-	var response ScheduleSaveResult
+	var response ScheduleEventTypeItem
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeReplaceScheduleEventTypeError(err)
 	}

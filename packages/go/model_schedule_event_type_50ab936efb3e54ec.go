@@ -19,6 +19,7 @@ type ScheduleEventType struct {
 	CapacityLimits *map[string]any `json:"capacity_limits,omitempty"`
 	Description string `json:"description"`
 	DurationMinutes int64 `json:"duration_minutes"`
+	HostHandle *string `json:"host_handle,omitempty"`
 	ID string `json:"id"`
 	MaxActiveBookingsPerBooker *int64 `json:"max_active_bookings_per_booker,omitempty"`
 	MinimumNoticeMinutes int64 `json:"minimum_notice_minutes"`
@@ -38,6 +39,7 @@ func (model *ScheduleEventType) UnmarshalJSON(data []byte) error {
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
 model.poolsterNullFields=map[string]bool{}
 if raw,ok:=fields["calendar_title"];ok && string(raw)=="null" {model.poolsterNullFields["calendar_title"]=true}
+if raw,ok:=fields["host_handle"];ok && string(raw)=="null" {model.poolsterNullFields["host_handle"]=true}
 if raw,ok:=fields["max_active_bookings_per_booker"];ok && string(raw)=="null" {model.poolsterNullFields["max_active_bookings_per_booker"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"allow_booking_view_switch")
@@ -52,6 +54,7 @@ delete(fields,"cancellation_notice_minutes")
 delete(fields,"capacity_limits")
 delete(fields,"description")
 delete(fields,"duration_minutes")
+delete(fields,"host_handle")
 delete(fields,"id")
 delete(fields,"max_active_bookings_per_booker")
 delete(fields,"minimum_notice_minutes")
@@ -71,6 +74,7 @@ func (model ScheduleEventType) MarshalJSON() ([]byte,error) {
 for key,value:=range model.AdditionalProperties {if _,exists:=fields[key];exists {continue};raw,err:=json.Marshal(value);if err!=nil {return nil,err};fields[key]=raw}
 
 if model.poolsterNullFields["calendar_title"] && model.CalendarTitle==nil {fields["calendar_title"]=json.RawMessage("null")}
+if model.poolsterNullFields["host_handle"] && model.HostHandle==nil {fields["host_handle"]=json.RawMessage("null")}
 if model.poolsterNullFields["max_active_bookings_per_booker"] && model.MaxActiveBookingsPerBooker==nil {fields["max_active_bookings_per_booker"]=json.RawMessage("null")}
 return json.Marshal(fields)
 }

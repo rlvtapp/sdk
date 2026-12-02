@@ -50,16 +50,21 @@ type Client struct {
 	validateResponses bool
 	tokenProvider PoolsterTokenProvider
 	APIKeys *APIKeysService
+	Blocks *BlocksService
 	CRM *CRMService
+	Campaigns *CampaignsService
+	Comments *CommentsService
 	Configuration *ConfigurationService
 	Contacts *ContactsService
 	Events *EventsService
 	Inbound *InboundService
 	Inboxes *InboxesService
+	Pages *PagesService
 	Schedule *ScheduleService
 	Sends *SendsService
 	Suppressions *SuppressionsService
 	Templates *TemplatesService
+	Topics *TopicsService
 	Usage *UsageService
 	Webhooks *WebhooksService
 }
@@ -85,16 +90,21 @@ func NewClient(config ClientConfig) (*Client, error) {
 	}
 	client := &Client{baseURL: baseURL, apiKey: config.APIKey, apiKeyHeader: header, apiKeyPrefix: config.APIKeyPrefix, httpClient: httpClient, retry: normalizeRetry(config.Retry), hooks: config.Hooks, validateResponses: config.ValidateResponses, tokenProvider: config.TokenProvider}
 	client.APIKeys = &APIKeysService{client: client}
+	client.Blocks = &BlocksService{client: client}
 	client.CRM = &CRMService{client: client}
+	client.Campaigns = &CampaignsService{client: client}
+	client.Comments = &CommentsService{client: client}
 	client.Configuration = &ConfigurationService{client: client}
 	client.Contacts = &ContactsService{client: client}
 	client.Events = &EventsService{client: client}
 	client.Inbound = &InboundService{client: client}
 	client.Inboxes = &InboxesService{client: client}
+	client.Pages = &PagesService{client: client}
 	client.Schedule = &ScheduleService{client: client}
 	client.Sends = &SendsService{client: client}
 	client.Suppressions = &SuppressionsService{client: client}
 	client.Templates = &TemplatesService{client: client}
+	client.Topics = &TopicsService{client: client}
 	client.Usage = &UsageService{client: client}
 	client.Webhooks = &WebhooksService{client: client}
 	return client, nil

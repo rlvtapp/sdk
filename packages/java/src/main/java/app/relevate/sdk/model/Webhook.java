@@ -15,8 +15,18 @@ import java.util.Map;
 
 public record Webhook(
         @JsonProperty("created_at") String createdAt,
+        @JsonProperty("description") String description,
         @JsonProperty("event_types") List<String> eventTypes,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("failing_since") String failingSince,
+        @JsonProperty("filters") Map<String, List<String>> filters,
         @JsonProperty("id") String id,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("last_success_at") String lastSuccessAt,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("off_reason") String offReason,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("previous_secret_until") String previousSecretUntil,
         @JsonProperty("status") String status,
         @JsonProperty("updated_at") String updatedAt,
         @JsonProperty("url") String url,
@@ -26,14 +36,20 @@ public record Webhook(
     additionalProperties = additionalProperties == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(additionalProperties));
     
         if (additionalProperties.containsKey("created_at")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("description")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("event_types")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("failing_since")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("filters")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("id")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("last_success_at")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("off_reason")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("previous_secret_until")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("status")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("updated_at")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("url")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public Webhook(String createdAt, List<String> eventTypes, String id, String status, String updatedAt, String url) {
-  this(createdAt, eventTypes, id, status, updatedAt, url, Map.of());
+    public Webhook(String createdAt, String description, List<String> eventTypes, String failingSince, Map<String, List<String>> filters, String id, String lastSuccessAt, String offReason, String previousSecretUntil, String status, String updatedAt, String url) {
+  this(createdAt, description, eventTypes, failingSince, filters, id, lastSuccessAt, offReason, previousSecretUntil, status, updatedAt, url, Map.of());
 
 }
 }

@@ -4,13 +4,16 @@ defmodule RelevateSdk.Models.UpdateContact do
   @moduledoc "Generated model for UpdateContact."
   alias RelevateSdk.JSON
 
-  defstruct [:attributes, :first_name, :last_name, :locale, poolster_present_fields: nil, additional_properties: %{}]
+  defstruct [:attributes, :consent, :first_name, :last_name, :locale, :marketing_status, :topics, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     attributes: %{optional(String.t()) => term()} | nil | nil,
+    consent: nil | RelevateSdk.Models.ConsentInput.t() | nil,
     first_name: String.t() | nil | nil,
     last_name: String.t() | nil | nil,
     locale: String.t() | nil | nil,
+    marketing_status: nil | RelevateSdk.Models.Preference.t() | nil,
+    topics: [RelevateSdk.Models.TopicChoice.t()] | nil | nil,
     poolster_present_fields: [String.t()] | nil,
     additional_properties: map(),
   }
@@ -19,20 +22,23 @@ defmodule RelevateSdk.Models.UpdateContact do
   def to_map(model) do
     [
       {"attributes", model.attributes},
+      {"consent", model.consent},
       {"first_name", model.first_name},
       {"last_name", model.last_name},
       {"locale", model.locale},
+      {"marketing_status", model.marketing_status},
+      {"topics", model.topics},
     ]
     |> Enum.reject(fn {key, value} -> is_nil(value) and key not in [] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["attributes", "first_name", "last_name", "locale"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["attributes", "consent", "first_name", "last_name", "locale", "marketing_status", "topics"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["attributes", "first_name", "last_name", "locale"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["attributes", "consent", "first_name", "last_name", "locale", "marketing_status", "topics"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -40,11 +46,14 @@ defmodule RelevateSdk.Models.UpdateContact do
   def from_map(map) when is_map(map) do
     %__MODULE__{
       attributes: Map.get(map, "attributes"),
+      consent: Map.get(map, "consent"),
       first_name: Map.get(map, "first_name"),
       last_name: Map.get(map, "last_name"),
       locale: Map.get(map, "locale"),
+      marketing_status: Map.get(map, "marketing_status"),
+      topics: case Map.get(map, "topics") do nil -> nil; items when is_list(items) -> Enum.map(items, fn item -> case item do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.TopicChoice.from_map(map); other -> other end end); other -> other end,
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["attributes", "first_name", "last_name", "locale"]),
+      additional_properties: Map.drop(map, ["attributes", "consent", "first_name", "last_name", "locale", "marketing_status", "topics"]),
     }
   end
   def from_map(value), do: value

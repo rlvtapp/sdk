@@ -11,27 +11,33 @@ class WebhooksResourcePart000:
 
     def __init__(self, client: Any) -> None:
         self._client = client
-    def list_email(self) -> WebhookListResponse:
-        return self._client.list_email_webhooks()
+    def list(self) -> WebhookListResponse:
+        return self._client.list_webhooks()
 
-    def create_email(self, *, body: HookCreate) -> CreateWebhookResponse:
-        return self._client.create_email_webhook(body=body)
+    def create(self, *, body: WebhookCreate) -> WebhookSecretResponse:
+        return self._client.create_webhook(body=body)
 
-    def delete_email(self, *, webhook_id: str) -> None:
-        return self._client.delete_email_webhook(webhook_id=webhook_id)
+    def delete(self, *, id: str) -> WebhookDeleteResponse:
+        return self._client.delete_webhook(id=id)
 
-    def update_email(self, *, webhook_id: str, body: HookUpdate) -> WebhookResponse:
-        return self._client.update_email_webhook(webhook_id=webhook_id, body=body)
+    def get(self, *, id: str) -> WebhookResponse:
+        return self._client.get_webhook(id=id)
 
-    def list_email_webhook_deliveries(self, *, webhook_id: str, limit: int | None = None) -> WebhookDeliveryListResponse:
-        return self._client.list_email_webhook_deliveries(webhook_id=webhook_id, limit=limit)
+    def update(self, *, id: str, body: WebhookUpdate) -> WebhookResponse:
+        return self._client.update_webhook(id=id, body=body)
 
-    def replay_email_webhook_delivery(self, *, webhook_id: str, delivery_id: str) -> None:
-        return self._client.replay_email_webhook_delivery(webhook_id=webhook_id, delivery_id=delivery_id)
+    def list_webhook_deliveries(self, *, id: str, limit: int | None = None, before: str | None = None) -> WebhookDeliveryListResponse:
+        return self._client.list_webhook_deliveries(id=id, limit=limit, before=before)
 
-    def replay_email_webhook_range(self, *, webhook_id: str, body: ReplayRange) -> None:
-        return self._client.replay_email_webhook_range(webhook_id=webhook_id, body=body)
+    def replay_webhook_delivery(self, *, id: str, delivery_id: str) -> WebhookDeliveryResponse:
+        return self._client.replay_webhook_delivery(id=id, delivery_id=delivery_id)
 
-    def rotate_email_webhook_secret(self, *, webhook_id: str) -> None:
-        return self._client.rotate_email_webhook_secret(webhook_id=webhook_id)
+    def replay_failed_webhook_deliveries(self, *, id: str, body: WebhookReplay | None = None) -> WebhookReplayResponse:
+        return self._client.replay_failed_webhook_deliveries(id=id, body=body)
+
+    def rotate_webhook_secret(self, *, id: str) -> WebhookSecretResponse:
+        return self._client.rotate_webhook_secret(id=id)
+
+    def send_webhook_test(self, *, id: str) -> WebhookTestResponse:
+        return self._client.send_webhook_test(id=id)
 

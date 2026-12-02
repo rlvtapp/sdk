@@ -5,6 +5,1830 @@
 using System.Text.Json;
 namespace Poolster.RelevateSdk;
 
+/// <summary>Declared 400 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus400Exception : ApiException
+{
+  public CreateEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus401Exception : ApiException
+{
+  public CreateEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus403Exception : ApiException
+{
+  public CreateEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus404Exception : ApiException
+{
+  public CreateEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus409Exception : ApiException
+{
+  public CreateEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus422Exception : ApiException
+{
+  public CreateEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus429Exception : ApiException
+{
+  public CreateEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from createEmailCampaign.</summary>
+public sealed class CreateEmailCampaignStatus503Exception : ApiException
+{
+  public CreateEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus400Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus401Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus403Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus404Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus409Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus422Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus429Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from listEmailCampaignOptions.</summary>
+public sealed class ListEmailCampaignOptionsStatus503Exception : ApiException
+{
+  public ListEmailCampaignOptionsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus400Exception : ApiException
+{
+  public GetEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus401Exception : ApiException
+{
+  public GetEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus403Exception : ApiException
+{
+  public GetEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus404Exception : ApiException
+{
+  public GetEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus409Exception : ApiException
+{
+  public GetEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus422Exception : ApiException
+{
+  public GetEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus429Exception : ApiException
+{
+  public GetEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from getEmailCampaign.</summary>
+public sealed class GetEmailCampaignStatus503Exception : ApiException
+{
+  public GetEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus400Exception : ApiException
+{
+  public UpdateEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus401Exception : ApiException
+{
+  public UpdateEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus403Exception : ApiException
+{
+  public UpdateEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus404Exception : ApiException
+{
+  public UpdateEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus409Exception : ApiException
+{
+  public UpdateEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus422Exception : ApiException
+{
+  public UpdateEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus429Exception : ApiException
+{
+  public UpdateEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from updateEmailCampaign.</summary>
+public sealed class UpdateEmailCampaignStatus503Exception : ApiException
+{
+  public UpdateEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus400Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus401Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus403Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus404Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus409Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus422Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus429Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from getEmailCampaignAudience.</summary>
+public sealed class GetEmailCampaignAudienceStatus503Exception : ApiException
+{
+  public GetEmailCampaignAudienceStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus400Exception : ApiException
+{
+  public CancelEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus401Exception : ApiException
+{
+  public CancelEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus403Exception : ApiException
+{
+  public CancelEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus404Exception : ApiException
+{
+  public CancelEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus409Exception : ApiException
+{
+  public CancelEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus422Exception : ApiException
+{
+  public CancelEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus429Exception : ApiException
+{
+  public CancelEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from cancelEmailCampaign.</summary>
+public sealed class CancelEmailCampaignStatus503Exception : ApiException
+{
+  public CancelEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus400Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus401Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus403Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus404Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus409Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus422Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus429Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from duplicateEmailCampaign.</summary>
+public sealed class DuplicateEmailCampaignStatus503Exception : ApiException
+{
+  public DuplicateEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus400Exception : ApiException
+{
+  public ResendEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus401Exception : ApiException
+{
+  public ResendEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus403Exception : ApiException
+{
+  public ResendEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus404Exception : ApiException
+{
+  public ResendEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus409Exception : ApiException
+{
+  public ResendEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus422Exception : ApiException
+{
+  public ResendEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus429Exception : ApiException
+{
+  public ResendEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from resendEmailCampaign.</summary>
+public sealed class ResendEmailCampaignStatus503Exception : ApiException
+{
+  public ResendEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus400Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus401Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus403Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus404Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus409Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus422Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus429Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from requestEmailCampaignReview.</summary>
+public sealed class RequestEmailCampaignReviewStatus503Exception : ApiException
+{
+  public RequestEmailCampaignReviewStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus400Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus401Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus403Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus404Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus409Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus422Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus429Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from scheduleEmailCampaign.</summary>
+public sealed class ScheduleEmailCampaignStatus503Exception : ApiException
+{
+  public ScheduleEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 400 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus400Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus400Exception(string responseBody, ErrorResponse? body) : base(400, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus401Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus403Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus404Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus409Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus422Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus429Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from unscheduleEmailCampaign.</summary>
+public sealed class UnscheduleEmailCampaignStatus503Exception : ApiException
+{
+  public UnscheduleEmailCampaignStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from listEmailContacts.</summary>
+public sealed class ListEmailContactsStatus401Exception : ApiException
+{
+  public ListEmailContactsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from listEmailContacts.</summary>
+public sealed class ListEmailContactsStatus503Exception : ApiException
+{
+  public ListEmailContactsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from createEmailContact.</summary>
+public sealed class CreateEmailContactStatus401Exception : ApiException
+{
+  public CreateEmailContactStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from createEmailContact.</summary>
+public sealed class CreateEmailContactStatus409Exception : ApiException
+{
+  public CreateEmailContactStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from createEmailContact.</summary>
+public sealed class CreateEmailContactStatus422Exception : ApiException
+{
+  public CreateEmailContactStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from createEmailContact.</summary>
+public sealed class CreateEmailContactStatus429Exception : ApiException
+{
+  public CreateEmailContactStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from createEmailContact.</summary>
+public sealed class CreateEmailContactStatus503Exception : ApiException
+{
+  public CreateEmailContactStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from queryEmailContacts.</summary>
+public sealed class QueryEmailContactsStatus401Exception : ApiException
+{
+  public QueryEmailContactsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from queryEmailContacts.</summary>
+public sealed class QueryEmailContactsStatus422Exception : ApiException
+{
+  public QueryEmailContactsStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from queryEmailContacts.</summary>
+public sealed class QueryEmailContactsStatus503Exception : ApiException
+{
+  public QueryEmailContactsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from deleteEmailContact.</summary>
+public sealed class DeleteEmailContactStatus401Exception : ApiException
+{
+  public DeleteEmailContactStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from deleteEmailContact.</summary>
+public sealed class DeleteEmailContactStatus404Exception : ApiException
+{
+  public DeleteEmailContactStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from deleteEmailContact.</summary>
+public sealed class DeleteEmailContactStatus503Exception : ApiException
+{
+  public DeleteEmailContactStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from getEmailContact.</summary>
+public sealed class GetEmailContactStatus401Exception : ApiException
+{
+  public GetEmailContactStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from getEmailContact.</summary>
+public sealed class GetEmailContactStatus404Exception : ApiException
+{
+  public GetEmailContactStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from getEmailContact.</summary>
+public sealed class GetEmailContactStatus503Exception : ApiException
+{
+  public GetEmailContactStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus401Exception : ApiException
+{
+  public UpdateEmailContactStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus404Exception : ApiException
+{
+  public UpdateEmailContactStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus409Exception : ApiException
+{
+  public UpdateEmailContactStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus422Exception : ApiException
+{
+  public UpdateEmailContactStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus429Exception : ApiException
+{
+  public UpdateEmailContactStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from updateEmailContact.</summary>
+public sealed class UpdateEmailContactStatus503Exception : ApiException
+{
+  public UpdateEmailContactStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from listEmailContactTopics.</summary>
+public sealed class ListEmailContactTopicsStatus401Exception : ApiException
+{
+  public ListEmailContactTopicsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from listEmailContactTopics.</summary>
+public sealed class ListEmailContactTopicsStatus404Exception : ApiException
+{
+  public ListEmailContactTopicsStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from listEmailContactTopics.</summary>
+public sealed class ListEmailContactTopicsStatus503Exception : ApiException
+{
+  public ListEmailContactTopicsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from updateEmailContactTopics.</summary>
+public sealed class UpdateEmailContactTopicsStatus401Exception : ApiException
+{
+  public UpdateEmailContactTopicsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from updateEmailContactTopics.</summary>
+public sealed class UpdateEmailContactTopicsStatus404Exception : ApiException
+{
+  public UpdateEmailContactTopicsStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from updateEmailContactTopics.</summary>
+public sealed class UpdateEmailContactTopicsStatus409Exception : ApiException
+{
+  public UpdateEmailContactTopicsStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from updateEmailContactTopics.</summary>
+public sealed class UpdateEmailContactTopicsStatus422Exception : ApiException
+{
+  public UpdateEmailContactTopicsStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from updateEmailContactTopics.</summary>
+public sealed class UpdateEmailContactTopicsStatus503Exception : ApiException
+{
+  public UpdateEmailContactTopicsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from listEmailDomains.</summary>
+public sealed class ListEmailDomainsStatus401Exception : ApiException
+{
+  public ListEmailDomainsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from listEmailDomains.</summary>
+public sealed class ListEmailDomainsStatus503Exception : ApiException
+{
+  public ListEmailDomainsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from createEmailDomain.</summary>
+public sealed class CreateEmailDomainStatus401Exception : ApiException
+{
+  public CreateEmailDomainStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from createEmailDomain.</summary>
+public sealed class CreateEmailDomainStatus403Exception : ApiException
+{
+  public CreateEmailDomainStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from createEmailDomain.</summary>
+public sealed class CreateEmailDomainStatus409Exception : ApiException
+{
+  public CreateEmailDomainStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from createEmailDomain.</summary>
+public sealed class CreateEmailDomainStatus422Exception : ApiException
+{
+  public CreateEmailDomainStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from createEmailDomain.</summary>
+public sealed class CreateEmailDomainStatus503Exception : ApiException
+{
+  public CreateEmailDomainStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from deleteEmailDomain.</summary>
+public sealed class DeleteEmailDomainStatus401Exception : ApiException
+{
+  public DeleteEmailDomainStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from deleteEmailDomain.</summary>
+public sealed class DeleteEmailDomainStatus403Exception : ApiException
+{
+  public DeleteEmailDomainStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from deleteEmailDomain.</summary>
+public sealed class DeleteEmailDomainStatus404Exception : ApiException
+{
+  public DeleteEmailDomainStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from deleteEmailDomain.</summary>
+public sealed class DeleteEmailDomainStatus409Exception : ApiException
+{
+  public DeleteEmailDomainStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from deleteEmailDomain.</summary>
+public sealed class DeleteEmailDomainStatus503Exception : ApiException
+{
+  public DeleteEmailDomainStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from getEmailDomain.</summary>
+public sealed class GetEmailDomainStatus401Exception : ApiException
+{
+  public GetEmailDomainStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from getEmailDomain.</summary>
+public sealed class GetEmailDomainStatus404Exception : ApiException
+{
+  public GetEmailDomainStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from getEmailDomain.</summary>
+public sealed class GetEmailDomainStatus503Exception : ApiException
+{
+  public GetEmailDomainStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus401Exception : ApiException
+{
+  public VerifyEmailDomainStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus403Exception : ApiException
+{
+  public VerifyEmailDomainStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus404Exception : ApiException
+{
+  public VerifyEmailDomainStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus409Exception : ApiException
+{
+  public VerifyEmailDomainStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus429Exception : ApiException
+{
+  public VerifyEmailDomainStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from verifyEmailDomain.</summary>
+public sealed class VerifyEmailDomainStatus503Exception : ApiException
+{
+  public VerifyEmailDomainStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from sendEmail.</summary>
+public sealed class SendEmailStatus401Exception : ApiException
+{
+  public SendEmailStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from sendEmail.</summary>
+public sealed class SendEmailStatus403Exception : ApiException
+{
+  public SendEmailStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from sendEmail.</summary>
+public sealed class SendEmailStatus409Exception : ApiException
+{
+  public SendEmailStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from sendEmail.</summary>
+public sealed class SendEmailStatus422Exception : ApiException
+{
+  public SendEmailStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 429 response from sendEmail.</summary>
+public sealed class SendEmailStatus429Exception : ApiException
+{
+  public SendEmailStatus429Exception(string responseBody, ErrorResponse? body) : base(429, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from sendEmail.</summary>
+public sealed class SendEmailStatus503Exception : ApiException
+{
+  public SendEmailStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from sendEmailBatch.</summary>
+public sealed class SendEmailBatchStatus401Exception : ApiException
+{
+  public SendEmailBatchStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from sendEmailBatch.</summary>
+public sealed class SendEmailBatchStatus403Exception : ApiException
+{
+  public SendEmailBatchStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from sendEmailBatch.</summary>
+public sealed class SendEmailBatchStatus422Exception : ApiException
+{
+  public SendEmailBatchStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from queryEmails.</summary>
+public sealed class QueryEmailsStatus401Exception : ApiException
+{
+  public QueryEmailsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 403 response from queryEmails.</summary>
+public sealed class QueryEmailsStatus403Exception : ApiException
+{
+  public QueryEmailsStatus403Exception(string responseBody, ErrorResponse? body) : base(403, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from queryEmails.</summary>
+public sealed class QueryEmailsStatus422Exception : ApiException
+{
+  public QueryEmailsStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from queryEmails.</summary>
+public sealed class QueryEmailsStatus503Exception : ApiException
+{
+  public QueryEmailsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
 /// <summary>Declared 401 response from cancelEmail.</summary>
 public sealed class CancelEmailStatus401Exception : ApiException
 {
@@ -729,6 +2553,102 @@ public sealed class GetEmailInboxStatus404Exception : ApiException
 public sealed class GetEmailInboxStatus503Exception : ApiException
 {
   public GetEmailInboxStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from addEmailInboxAlias.</summary>
+public sealed class AddEmailInboxAliasStatus401Exception : ApiException
+{
+  public AddEmailInboxAliasStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from addEmailInboxAlias.</summary>
+public sealed class AddEmailInboxAliasStatus404Exception : ApiException
+{
+  public AddEmailInboxAliasStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from addEmailInboxAlias.</summary>
+public sealed class AddEmailInboxAliasStatus409Exception : ApiException
+{
+  public AddEmailInboxAliasStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from addEmailInboxAlias.</summary>
+public sealed class AddEmailInboxAliasStatus422Exception : ApiException
+{
+  public AddEmailInboxAliasStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from addEmailInboxAlias.</summary>
+public sealed class AddEmailInboxAliasStatus503Exception : ApiException
+{
+  public AddEmailInboxAliasStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from removeEmailInboxAlias.</summary>
+public sealed class RemoveEmailInboxAliasStatus401Exception : ApiException
+{
+  public RemoveEmailInboxAliasStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from removeEmailInboxAlias.</summary>
+public sealed class RemoveEmailInboxAliasStatus404Exception : ApiException
+{
+  public RemoveEmailInboxAliasStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from removeEmailInboxAlias.</summary>
+public sealed class RemoveEmailInboxAliasStatus503Exception : ApiException
+{
+  public RemoveEmailInboxAliasStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
   
     public ErrorResponse? Body {
     get;
@@ -1829,6 +3749,174 @@ public sealed class MarkEmailThreadReadStatus503Exception : ApiException
   
 }
 
+/// <summary>Declared 401 response from listEmailTopics.</summary>
+public sealed class ListEmailTopicsStatus401Exception : ApiException
+{
+  public ListEmailTopicsStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from listEmailTopics.</summary>
+public sealed class ListEmailTopicsStatus503Exception : ApiException
+{
+  public ListEmailTopicsStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from createEmailTopic.</summary>
+public sealed class CreateEmailTopicStatus401Exception : ApiException
+{
+  public CreateEmailTopicStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from createEmailTopic.</summary>
+public sealed class CreateEmailTopicStatus409Exception : ApiException
+{
+  public CreateEmailTopicStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from createEmailTopic.</summary>
+public sealed class CreateEmailTopicStatus422Exception : ApiException
+{
+  public CreateEmailTopicStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from createEmailTopic.</summary>
+public sealed class CreateEmailTopicStatus503Exception : ApiException
+{
+  public CreateEmailTopicStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from getEmailTopic.</summary>
+public sealed class GetEmailTopicStatus401Exception : ApiException
+{
+  public GetEmailTopicStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from getEmailTopic.</summary>
+public sealed class GetEmailTopicStatus404Exception : ApiException
+{
+  public GetEmailTopicStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from getEmailTopic.</summary>
+public sealed class GetEmailTopicStatus503Exception : ApiException
+{
+  public GetEmailTopicStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 401 response from updateEmailTopic.</summary>
+public sealed class UpdateEmailTopicStatus401Exception : ApiException
+{
+  public UpdateEmailTopicStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 404 response from updateEmailTopic.</summary>
+public sealed class UpdateEmailTopicStatus404Exception : ApiException
+{
+  public UpdateEmailTopicStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 409 response from updateEmailTopic.</summary>
+public sealed class UpdateEmailTopicStatus409Exception : ApiException
+{
+  public UpdateEmailTopicStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 422 response from updateEmailTopic.</summary>
+public sealed class UpdateEmailTopicStatus422Exception : ApiException
+{
+  public UpdateEmailTopicStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
+/// <summary>Declared 503 response from updateEmailTopic.</summary>
+public sealed class UpdateEmailTopicStatus503Exception : ApiException
+{
+  public UpdateEmailTopicStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  
+    public ErrorResponse? Body {
+    get;
+
+  }
+  
+}
+
 /// <summary>Declared 401 response from getEmailUsage.</summary>
 public sealed class GetEmailUsageStatus401Exception : ApiException
 {
@@ -1865,2691 +3953,756 @@ public sealed class GetEmailUsageStatus503Exception : ApiException
   
 }
 
-/// <summary>Declared 401 response from listEmailWebhooks.</summary>
-public sealed class ListEmailWebhooksStatus401Exception : ApiException
+/// <summary>Declared 400 response from createPage.</summary>
+public sealed class CreatePageStatus400Exception : ApiException
 {
-  public ListEmailWebhooksStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from listEmailWebhooks.</summary>
-public sealed class ListEmailWebhooksStatus503Exception : ApiException
+/// <summary>Declared 401 response from createPage.</summary>
+public sealed class CreatePageStatus401Exception : ApiException
 {
-  public ListEmailWebhooksStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from createEmailWebhook.</summary>
-public sealed class CreateEmailWebhookStatus401Exception : ApiException
+/// <summary>Declared 403 response from createPage.</summary>
+public sealed class CreatePageStatus403Exception : ApiException
 {
-  public CreateEmailWebhookStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from createEmailWebhook.</summary>
-public sealed class CreateEmailWebhookStatus422Exception : ApiException
+/// <summary>Declared 404 response from createPage.</summary>
+public sealed class CreatePageStatus404Exception : ApiException
 {
-  public CreateEmailWebhookStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  public CreatePageStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from createEmailWebhook.</summary>
-public sealed class CreateEmailWebhookStatus503Exception : ApiException
+/// <summary>Declared 409 response from createPage.</summary>
+public sealed class CreatePageStatus409Exception : ApiException
 {
-  public CreateEmailWebhookStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from deleteEmailWebhook.</summary>
-public sealed class DeleteEmailWebhookStatus401Exception : ApiException
+/// <summary>Declared 413 response from createPage.</summary>
+public sealed class CreatePageStatus413Exception : ApiException
 {
-  public DeleteEmailWebhookStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from deleteEmailWebhook.</summary>
-public sealed class DeleteEmailWebhookStatus404Exception : ApiException
+/// <summary>Declared 415 response from createPage.</summary>
+public sealed class CreatePageStatus415Exception : ApiException
 {
-  public DeleteEmailWebhookStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  public CreatePageStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from deleteEmailWebhook.</summary>
-public sealed class DeleteEmailWebhookStatus503Exception : ApiException
+/// <summary>Declared 429 response from createPage.</summary>
+public sealed class CreatePageStatus429Exception : ApiException
 {
-  public DeleteEmailWebhookStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from updateEmailWebhook.</summary>
-public sealed class UpdateEmailWebhookStatus401Exception : ApiException
+/// <summary>Declared 503 response from createPage.</summary>
+public sealed class CreatePageStatus503Exception : ApiException
 {
-  public UpdateEmailWebhookStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from updateEmailWebhook.</summary>
-public sealed class UpdateEmailWebhookStatus404Exception : ApiException
+/// <summary>Declared 400 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus400Exception : ApiException
 {
-  public UpdateEmailWebhookStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  public ListPageCommentsStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from updateEmailWebhook.</summary>
-public sealed class UpdateEmailWebhookStatus422Exception : ApiException
+/// <summary>Declared 401 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus401Exception : ApiException
 {
-  public UpdateEmailWebhookStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  public ListPageCommentsStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from updateEmailWebhook.</summary>
-public sealed class UpdateEmailWebhookStatus503Exception : ApiException
+/// <summary>Declared 403 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus403Exception : ApiException
 {
-  public UpdateEmailWebhookStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public ListPageCommentsStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from listEmailWebhookDeliveries.</summary>
-public sealed class ListEmailWebhookDeliveriesStatus401Exception : ApiException
+/// <summary>Declared 404 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus404Exception : ApiException
 {
-  public ListEmailWebhookDeliveriesStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public ListPageCommentsStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from listEmailWebhookDeliveries.</summary>
-public sealed class ListEmailWebhookDeliveriesStatus422Exception : ApiException
+/// <summary>Declared 409 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus409Exception : ApiException
 {
-  public ListEmailWebhookDeliveriesStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  public ListPageCommentsStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from listEmailWebhookDeliveries.</summary>
-public sealed class ListEmailWebhookDeliveriesStatus503Exception : ApiException
+/// <summary>Declared 413 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus413Exception : ApiException
 {
-  public ListEmailWebhookDeliveriesStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public ListPageCommentsStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from replayEmailWebhookDelivery.</summary>
-public sealed class ReplayEmailWebhookDeliveryStatus401Exception : ApiException
+/// <summary>Declared 415 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus415Exception : ApiException
 {
-  public ReplayEmailWebhookDeliveryStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public ListPageCommentsStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from replayEmailWebhookDelivery.</summary>
-public sealed class ReplayEmailWebhookDeliveryStatus404Exception : ApiException
+/// <summary>Declared 429 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus429Exception : ApiException
 {
-  public ReplayEmailWebhookDeliveryStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  public ListPageCommentsStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 409 response from replayEmailWebhookDelivery.</summary>
-public sealed class ReplayEmailWebhookDeliveryStatus409Exception : ApiException
+/// <summary>Declared 503 response from listPageComments.</summary>
+public sealed class ListPageCommentsStatus503Exception : ApiException
 {
-  public ReplayEmailWebhookDeliveryStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  public ListPageCommentsStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from replayEmailWebhookDelivery.</summary>
-public sealed class ReplayEmailWebhookDeliveryStatus503Exception : ApiException
+/// <summary>Declared 400 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus400Exception : ApiException
 {
-  public ReplayEmailWebhookDeliveryStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageCommentStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from replayEmailWebhookRange.</summary>
-public sealed class ReplayEmailWebhookRangeStatus401Exception : ApiException
+/// <summary>Declared 401 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus401Exception : ApiException
 {
-  public ReplayEmailWebhookRangeStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageCommentStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from replayEmailWebhookRange.</summary>
-public sealed class ReplayEmailWebhookRangeStatus404Exception : ApiException
+/// <summary>Declared 403 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus403Exception : ApiException
 {
-  public ReplayEmailWebhookRangeStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  public CreatePageCommentStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 409 response from replayEmailWebhookRange.</summary>
-public sealed class ReplayEmailWebhookRangeStatus409Exception : ApiException
+/// <summary>Declared 404 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus404Exception : ApiException
 {
-  public ReplayEmailWebhookRangeStatus409Exception(string responseBody, ErrorResponse? body) : base(409, responseBody) => Body = body;
+  public CreatePageCommentStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from replayEmailWebhookRange.</summary>
-public sealed class ReplayEmailWebhookRangeStatus422Exception : ApiException
+/// <summary>Declared 409 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus409Exception : ApiException
 {
-  public ReplayEmailWebhookRangeStatus422Exception(string responseBody, ErrorResponse? body) : base(422, responseBody) => Body = body;
+  public CreatePageCommentStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from replayEmailWebhookRange.</summary>
-public sealed class ReplayEmailWebhookRangeStatus503Exception : ApiException
+/// <summary>Declared 413 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus413Exception : ApiException
 {
-  public ReplayEmailWebhookRangeStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageCommentStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from rotateEmailWebhookSecret.</summary>
-public sealed class RotateEmailWebhookSecretStatus401Exception : ApiException
+/// <summary>Declared 415 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus415Exception : ApiException
 {
-  public RotateEmailWebhookSecretStatus401Exception(string responseBody, ErrorResponse? body) : base(401, responseBody) => Body = body;
+  public CreatePageCommentStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from rotateEmailWebhookSecret.</summary>
-public sealed class RotateEmailWebhookSecretStatus404Exception : ApiException
+/// <summary>Declared 429 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus429Exception : ApiException
 {
-  public RotateEmailWebhookSecretStatus404Exception(string responseBody, ErrorResponse? body) : base(404, responseBody) => Body = body;
+  public CreatePageCommentStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from rotateEmailWebhookSecret.</summary>
-public sealed class RotateEmailWebhookSecretStatus503Exception : ApiException
+/// <summary>Declared 503 response from createPageComment.</summary>
+public sealed class CreatePageCommentStatus503Exception : ApiException
 {
-  public RotateEmailWebhookSecretStatus503Exception(string responseBody, ErrorResponse? body) : base(503, responseBody) => Body = body;
+  public CreatePageCommentStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ErrorResponse? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 400 response from getScheduleBookingPage.</summary>
-public sealed class GetScheduleBookingPageStatus400Exception : ApiException
+/// <summary>Declared 400 response from searchPages.</summary>
+public sealed class SearchPagesStatus400Exception : ApiException
 {
-  public GetScheduleBookingPageStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleBookingPage.</summary>
-public sealed class GetScheduleBookingPageStatus404Exception : ApiException
-{
-  public GetScheduleBookingPageStatus404Exception(string responseBody) : base(404, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleBookingPage.</summary>
-public sealed class GetScheduleBookingPageStatus503Exception : ApiException
-{
-  public GetScheduleBookingPageStatus503Exception(string responseBody) : base(503, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus400Exception : ApiException
-{
-  public ListScheduleBookingsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus401Exception : ApiException
-{
-  public ListScheduleBookingsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus403Exception : ApiException
-{
-  public ListScheduleBookingsStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus404Exception : ApiException
-{
-  public ListScheduleBookingsStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus409Exception : ApiException
-{
-  public ListScheduleBookingsStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus413Exception : ApiException
-{
-  public ListScheduleBookingsStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus415Exception : ApiException
-{
-  public ListScheduleBookingsStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus422Exception : ApiException
-{
-  public ListScheduleBookingsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from listScheduleBookings.</summary>
-public sealed class ListScheduleBookingsStatus503Exception : ApiException
-{
-  public ListScheduleBookingsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from createScheduleBooking.</summary>
-public sealed class CreateScheduleBookingStatus400Exception : ApiException
-{
-  public CreateScheduleBookingStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from createScheduleBooking.</summary>
-public sealed class CreateScheduleBookingStatus404Exception : ApiException
-{
-  public CreateScheduleBookingStatus404Exception(string responseBody) : base(404, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from createScheduleBooking.</summary>
-public sealed class CreateScheduleBookingStatus409Exception : ApiException
-{
-  public CreateScheduleBookingStatus409Exception(string responseBody) : base(409, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from createScheduleBooking.</summary>
-public sealed class CreateScheduleBookingStatus503Exception : ApiException
-{
-  public CreateScheduleBookingStatus503Exception(string responseBody) : base(503, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus400Exception : ApiException
-{
-  public GetScheduleBookingStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus401Exception : ApiException
-{
-  public GetScheduleBookingStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus403Exception : ApiException
-{
-  public GetScheduleBookingStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus404Exception : ApiException
-{
-  public GetScheduleBookingStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus409Exception : ApiException
-{
-  public GetScheduleBookingStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus413Exception : ApiException
-{
-  public GetScheduleBookingStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus415Exception : ApiException
-{
-  public GetScheduleBookingStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus422Exception : ApiException
-{
-  public GetScheduleBookingStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleBooking.</summary>
-public sealed class GetScheduleBookingStatus503Exception : ApiException
-{
-  public GetScheduleBookingStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus400Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus401Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus403Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus404Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus409Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus413Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus415Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus422Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from markScheduleBookingAttendance.</summary>
-public sealed class MarkScheduleBookingAttendanceStatus503Exception : ApiException
-{
-  public MarkScheduleBookingAttendanceStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus400Exception : ApiException
-{
-  public CancelScheduleBookingStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus401Exception : ApiException
-{
-  public CancelScheduleBookingStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus403Exception : ApiException
-{
-  public CancelScheduleBookingStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus404Exception : ApiException
-{
-  public CancelScheduleBookingStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus409Exception : ApiException
-{
-  public CancelScheduleBookingStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus413Exception : ApiException
-{
-  public CancelScheduleBookingStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus415Exception : ApiException
-{
-  public CancelScheduleBookingStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus422Exception : ApiException
-{
-  public CancelScheduleBookingStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from cancelScheduleBooking.</summary>
-public sealed class CancelScheduleBookingStatus503Exception : ApiException
-{
-  public CancelScheduleBookingStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus400Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus401Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus404Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus409Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus422Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleBookingFeedback.</summary>
-public sealed class GetScheduleBookingFeedbackStatus503Exception : ApiException
-{
-  public GetScheduleBookingFeedbackStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus400Exception : ApiException
-{
-  public RateScheduleBookingStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus401Exception : ApiException
-{
-  public RateScheduleBookingStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus404Exception : ApiException
-{
-  public RateScheduleBookingStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus409Exception : ApiException
-{
-  public RateScheduleBookingStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus422Exception : ApiException
-{
-  public RateScheduleBookingStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from rateScheduleBooking.</summary>
-public sealed class RateScheduleBookingStatus503Exception : ApiException
-{
-  public RateScheduleBookingStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus400Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus401Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus403Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus404Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus409Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus413Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus415Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus422Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from createScheduleBookingManagementLink.</summary>
-public sealed class CreateScheduleBookingManagementLinkStatus503Exception : ApiException
-{
-  public CreateScheduleBookingManagementLinkStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus400Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus401Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus404Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus409Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus422Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from rescheduleScheduleBooking.</summary>
-public sealed class RescheduleScheduleBookingStatus503Exception : ApiException
-{
-  public RescheduleScheduleBookingStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus400Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus401Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus404Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus409Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus422Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from listScheduleBookingSlots.</summary>
-public sealed class ListScheduleBookingSlotsStatus503Exception : ApiException
-{
-  public ListScheduleBookingSlotsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleBookingStatus.</summary>
-public sealed class GetScheduleBookingStatusStatus400Exception : ApiException
-{
-  public GetScheduleBookingStatusStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleBookingStatus.</summary>
-public sealed class GetScheduleBookingStatusStatus401Exception : ApiException
-{
-  public GetScheduleBookingStatusStatus401Exception(string responseBody) : base(401, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from getScheduleBookingStatus.</summary>
-public sealed class GetScheduleBookingStatusStatus409Exception : ApiException
-{
-  public GetScheduleBookingStatusStatus409Exception(string responseBody) : base(409, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleBookingStatus.</summary>
-public sealed class GetScheduleBookingStatusStatus503Exception : ApiException
-{
-  public GetScheduleBookingStatusStatus503Exception(string responseBody) : base(503, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus400Exception : ApiException
-{
-  public ListScheduleEventTypesStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus401Exception : ApiException
-{
-  public ListScheduleEventTypesStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus403Exception : ApiException
-{
-  public ListScheduleEventTypesStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus404Exception : ApiException
-{
-  public ListScheduleEventTypesStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus409Exception : ApiException
-{
-  public ListScheduleEventTypesStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus413Exception : ApiException
-{
-  public ListScheduleEventTypesStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus415Exception : ApiException
-{
-  public ListScheduleEventTypesStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus422Exception : ApiException
-{
-  public ListScheduleEventTypesStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from listScheduleEventTypes.</summary>
-public sealed class ListScheduleEventTypesStatus503Exception : ApiException
-{
-  public ListScheduleEventTypesStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus400Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus401Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus403Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus404Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus409Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus413Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus415Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus422Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from createScheduleEventType.</summary>
-public sealed class CreateScheduleEventTypeStatus503Exception : ApiException
-{
-  public CreateScheduleEventTypeStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus400Exception : ApiException
-{
-  public GetScheduleEventTypeStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus401Exception : ApiException
-{
-  public GetScheduleEventTypeStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus403Exception : ApiException
-{
-  public GetScheduleEventTypeStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus404Exception : ApiException
-{
-  public GetScheduleEventTypeStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus409Exception : ApiException
-{
-  public GetScheduleEventTypeStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus413Exception : ApiException
-{
-  public GetScheduleEventTypeStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus415Exception : ApiException
-{
-  public GetScheduleEventTypeStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus422Exception : ApiException
-{
-  public GetScheduleEventTypeStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleEventType.</summary>
-public sealed class GetScheduleEventTypeStatus503Exception : ApiException
-{
-  public GetScheduleEventTypeStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus400Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus401Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus403Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus404Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus409Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus413Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus415Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus422Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from replaceScheduleEventType.</summary>
-public sealed class ReplaceScheduleEventTypeStatus503Exception : ApiException
-{
-  public ReplaceScheduleEventTypeStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus400Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus401Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus403Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus404Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus409Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus413Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus415Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus422Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from listSchedulePrivateLinks.</summary>
-public sealed class ListSchedulePrivateLinksStatus503Exception : ApiException
-{
-  public ListSchedulePrivateLinksStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus400Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus401Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus403Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus404Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus409Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus413Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus415Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus422Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from issueSchedulePrivateLink.</summary>
-public sealed class IssueSchedulePrivateLinkStatus503Exception : ApiException
-{
-  public IssueSchedulePrivateLinkStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus400Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus401Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus403Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus404Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus409Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus413Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus415Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus422Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from revokeSchedulePrivateLink.</summary>
-public sealed class RevokeSchedulePrivateLinkStatus503Exception : ApiException
-{
-  public RevokeSchedulePrivateLinkStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus400Exception : ApiException
-{
-  public GetScheduleHostStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus401Exception : ApiException
-{
-  public GetScheduleHostStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus403Exception : ApiException
-{
-  public GetScheduleHostStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus404Exception : ApiException
-{
-  public GetScheduleHostStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 409 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus409Exception : ApiException
-{
-  public GetScheduleHostStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 413 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus413Exception : ApiException
-{
-  public GetScheduleHostStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 415 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus415Exception : ApiException
-{
-  public GetScheduleHostStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 422 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus422Exception : ApiException
-{
-  public GetScheduleHostStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleHost.</summary>
-public sealed class GetScheduleHostStatus503Exception : ApiException
-{
-  public GetScheduleHostStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus400Exception : ApiException
-{
-  public GetScheduleHostBookingLimitsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus401Exception : ApiException
-{
-  public GetScheduleHostBookingLimitsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus403Exception : ApiException
-{
-  public GetScheduleHostBookingLimitsStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
-  
-    public ScheduleApiError? Body {
-    get;
-
-  }
-  
-}
-
-/// <summary>Declared 404 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus404Exception : ApiException
-{
-  public GetScheduleHostBookingLimitsStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
+  public SearchPagesStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 409 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus409Exception : ApiException
+/// <summary>Declared 401 response from searchPages.</summary>
+public sealed class SearchPagesStatus401Exception : ApiException
 {
-  public GetScheduleHostBookingLimitsStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
+  public SearchPagesStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 413 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus413Exception : ApiException
+/// <summary>Declared 403 response from searchPages.</summary>
+public sealed class SearchPagesStatus403Exception : ApiException
 {
-  public GetScheduleHostBookingLimitsStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
+  public SearchPagesStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 415 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus415Exception : ApiException
+/// <summary>Declared 404 response from searchPages.</summary>
+public sealed class SearchPagesStatus404Exception : ApiException
 {
-  public GetScheduleHostBookingLimitsStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
+  public SearchPagesStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus422Exception : ApiException
+/// <summary>Declared 409 response from searchPages.</summary>
+public sealed class SearchPagesStatus409Exception : ApiException
 {
-  public GetScheduleHostBookingLimitsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
+  public SearchPagesStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from getScheduleHostBookingLimits.</summary>
-public sealed class GetScheduleHostBookingLimitsStatus503Exception : ApiException
+/// <summary>Declared 413 response from searchPages.</summary>
+public sealed class SearchPagesStatus413Exception : ApiException
 {
-  public GetScheduleHostBookingLimitsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
+  public SearchPagesStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 400 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus400Exception : ApiException
+/// <summary>Declared 415 response from searchPages.</summary>
+public sealed class SearchPagesStatus415Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
+  public SearchPagesStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus401Exception : ApiException
+/// <summary>Declared 429 response from searchPages.</summary>
+public sealed class SearchPagesStatus429Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
+  public SearchPagesStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 403 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus403Exception : ApiException
+/// <summary>Declared 503 response from searchPages.</summary>
+public sealed class SearchPagesStatus503Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
+  public SearchPagesStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 404 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus404Exception : ApiException
+/// <summary>Declared 400 response from getPage.</summary>
+public sealed class GetPageStatus400Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus404Exception(string responseBody, ScheduleApiError? body) : base(404, responseBody) => Body = body;
+  public GetPageStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 409 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus409Exception : ApiException
+/// <summary>Declared 401 response from getPage.</summary>
+public sealed class GetPageStatus401Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus409Exception(string responseBody, ScheduleApiError? body) : base(409, responseBody) => Body = body;
+  public GetPageStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 413 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus413Exception : ApiException
+/// <summary>Declared 403 response from getPage.</summary>
+public sealed class GetPageStatus403Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
+  public GetPageStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 415 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus415Exception : ApiException
+/// <summary>Declared 404 response from getPage.</summary>
+public sealed class GetPageStatus404Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
+  public GetPageStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus422Exception : ApiException
+/// <summary>Declared 409 response from getPage.</summary>
+public sealed class GetPageStatus409Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
+  public GetPageStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from updateScheduleHostBookingLimits.</summary>
-public sealed class UpdateScheduleHostBookingLimitsStatus503Exception : ApiException
+/// <summary>Declared 413 response from getPage.</summary>
+public sealed class GetPageStatus413Exception : ApiException
 {
-  public UpdateScheduleHostBookingLimitsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
+  public GetPageStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from getScheduleHostInsights.</summary>
-public sealed class GetScheduleHostInsightsStatus400Exception : ApiException
-{
-  public GetScheduleHostInsightsStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from getScheduleHostInsights.</summary>
-public sealed class GetScheduleHostInsightsStatus401Exception : ApiException
-{
-  public GetScheduleHostInsightsStatus401Exception(string responseBody) : base(401, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from getScheduleHostInsights.</summary>
-public sealed class GetScheduleHostInsightsStatus403Exception : ApiException
-{
-  public GetScheduleHostInsightsStatus403Exception(string responseBody) : base(403, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from getScheduleHostInsights.</summary>
-public sealed class GetScheduleHostInsightsStatus503Exception : ApiException
-{
-  public GetScheduleHostInsightsStatus503Exception(string responseBody) : base(503, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from exportScheduleHostInsightsCsv.</summary>
-public sealed class ExportScheduleHostInsightsCsvStatus400Exception : ApiException
-{
-  public ExportScheduleHostInsightsCsvStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from exportScheduleHostInsightsCsv.</summary>
-public sealed class ExportScheduleHostInsightsCsvStatus401Exception : ApiException
-{
-  public ExportScheduleHostInsightsCsvStatus401Exception(string responseBody) : base(401, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from exportScheduleHostInsightsCsv.</summary>
-public sealed class ExportScheduleHostInsightsCsvStatus403Exception : ApiException
-{
-  public ExportScheduleHostInsightsCsvStatus403Exception(string responseBody) : base(403, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from exportScheduleHostInsightsCsv.</summary>
-public sealed class ExportScheduleHostInsightsCsvStatus503Exception : ApiException
-{
-  public ExportScheduleHostInsightsCsvStatus503Exception(string responseBody) : base(503, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 400 response from listScheduleNotificationHistory.</summary>
-public sealed class ListScheduleNotificationHistoryStatus400Exception : ApiException
-{
-  public ListScheduleNotificationHistoryStatus400Exception(string responseBody) : base(400, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 401 response from listScheduleNotificationHistory.</summary>
-public sealed class ListScheduleNotificationHistoryStatus401Exception : ApiException
-{
-  public ListScheduleNotificationHistoryStatus401Exception(string responseBody) : base(401, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 403 response from listScheduleNotificationHistory.</summary>
-public sealed class ListScheduleNotificationHistoryStatus403Exception : ApiException
-{
-  public ListScheduleNotificationHistoryStatus403Exception(string responseBody) : base(403, responseBody) {
-
-  }
-  
-}
-
-/// <summary>Declared 503 response from listScheduleNotificationHistory.</summary>
-public sealed class ListScheduleNotificationHistoryStatus503Exception : ApiException
-{
-  public ListScheduleNotificationHistoryStatus503Exception(string responseBody) : base(503, responseBody) {
 
   }
   
 }
 
-/// <summary>Declared 400 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus400Exception : ApiException
+/// <summary>Declared 415 response from getPage.</summary>
+public sealed class GetPageStatus415Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
+  public GetPageStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus401Exception : ApiException
+/// <summary>Declared 429 response from getPage.</summary>
+public sealed class GetPageStatus429Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
+  public GetPageStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 403 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus403Exception : ApiException
+/// <summary>Declared 503 response from getPage.</summary>
+public sealed class GetPageStatus503Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
+  public GetPageStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 413 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus413Exception : ApiException
+/// <summary>Declared 400 response from updatePage.</summary>
+public sealed class UpdatePageStatus400Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
+  public UpdatePageStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 415 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus415Exception : ApiException
+/// <summary>Declared 401 response from updatePage.</summary>
+public sealed class UpdatePageStatus401Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
+  public UpdatePageStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus422Exception : ApiException
+/// <summary>Declared 403 response from updatePage.</summary>
+public sealed class UpdatePageStatus403Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
+  public UpdatePageStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from listScheduleNotificationSenders.</summary>
-public sealed class ListScheduleNotificationSendersStatus503Exception : ApiException
+/// <summary>Declared 404 response from updatePage.</summary>
+public sealed class UpdatePageStatus404Exception : ApiException
 {
-  public ListScheduleNotificationSendersStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
+  public UpdatePageStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 400 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus400Exception : ApiException
+/// <summary>Declared 409 response from updatePage.</summary>
+public sealed class UpdatePageStatus409Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
+  public UpdatePageStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus401Exception : ApiException
+/// <summary>Declared 413 response from updatePage.</summary>
+public sealed class UpdatePageStatus413Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
+  public UpdatePageStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 403 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus403Exception : ApiException
+/// <summary>Declared 415 response from updatePage.</summary>
+public sealed class UpdatePageStatus415Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
+  public UpdatePageStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 413 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus413Exception : ApiException
+/// <summary>Declared 429 response from updatePage.</summary>
+public sealed class UpdatePageStatus429Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
+  public UpdatePageStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 415 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus415Exception : ApiException
+/// <summary>Declared 503 response from updatePage.</summary>
+public sealed class UpdatePageStatus503Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
+  public UpdatePageStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus422Exception : ApiException
+/// <summary>Declared 400 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus400Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
+  public GetPageMarkdownStatus400Exception(string responseBody, PagesApiError? body) : base(400, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from getScheduleNotificationSettings.</summary>
-public sealed class GetScheduleNotificationSettingsStatus503Exception : ApiException
+/// <summary>Declared 401 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus401Exception : ApiException
 {
-  public GetScheduleNotificationSettingsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
+  public GetPageMarkdownStatus401Exception(string responseBody, PagesApiError? body) : base(401, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 400 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus400Exception : ApiException
+/// <summary>Declared 403 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus403Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus400Exception(string responseBody, ScheduleApiError? body) : base(400, responseBody) => Body = body;
+  public GetPageMarkdownStatus403Exception(string responseBody, PagesApiError? body) : base(403, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 401 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus401Exception : ApiException
+/// <summary>Declared 404 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus404Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus401Exception(string responseBody, ScheduleApiError? body) : base(401, responseBody) => Body = body;
+  public GetPageMarkdownStatus404Exception(string responseBody, PagesApiError? body) : base(404, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 403 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus403Exception : ApiException
+/// <summary>Declared 409 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus409Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus403Exception(string responseBody, ScheduleApiError? body) : base(403, responseBody) => Body = body;
+  public GetPageMarkdownStatus409Exception(string responseBody, PagesApiError? body) : base(409, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 413 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus413Exception : ApiException
+/// <summary>Declared 413 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus413Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus413Exception(string responseBody, ScheduleApiError? body) : base(413, responseBody) => Body = body;
+  public GetPageMarkdownStatus413Exception(string responseBody, PagesApiError? body) : base(413, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 415 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus415Exception : ApiException
+/// <summary>Declared 415 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus415Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus415Exception(string responseBody, ScheduleApiError? body) : base(415, responseBody) => Body = body;
+  public GetPageMarkdownStatus415Exception(string responseBody, PagesApiError? body) : base(415, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 422 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus422Exception : ApiException
+/// <summary>Declared 429 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus429Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus422Exception(string responseBody, ScheduleApiError? body) : base(422, responseBody) => Body = body;
+  public GetPageMarkdownStatus429Exception(string responseBody, PagesApiError? body) : base(429, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }
   
 }
 
-/// <summary>Declared 503 response from saveScheduleNotificationSettings.</summary>
-public sealed class SaveScheduleNotificationSettingsStatus503Exception : ApiException
+/// <summary>Declared 503 response from getPageMarkdown.</summary>
+public sealed class GetPageMarkdownStatus503Exception : ApiException
 {
-  public SaveScheduleNotificationSettingsStatus503Exception(string responseBody, ScheduleApiError? body) : base(503, responseBody) => Body = body;
+  public GetPageMarkdownStatus503Exception(string responseBody, PagesApiError? body) : base(503, responseBody) => Body = body;
   
-    public ScheduleApiError? Body {
+    public PagesApiError? Body {
     get;
 
   }

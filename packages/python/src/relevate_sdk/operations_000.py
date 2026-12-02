@@ -11,6 +11,52 @@ from .models import *
 
 
 class Operations000:
+    def delete_block(self, *, block_id: str) -> dict[str, Any]:
+        _poolster_path = "/blocks/{block_id}"
+        _poolster_path = _poolster_path.replace("{block_id}", quote(str(block_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (DeleteBlockStatus400Error, PagesApiError), 401: (DeleteBlockStatus401Error, PagesApiError), 403: (DeleteBlockStatus403Error, PagesApiError), 404: (DeleteBlockStatus404Error, PagesApiError), 409: (DeleteBlockStatus409Error, PagesApiError), 413: (DeleteBlockStatus413Error, PagesApiError), 415: (DeleteBlockStatus415Error, PagesApiError), 429: (DeleteBlockStatus429Error, PagesApiError), 503: (DeleteBlockStatus503Error, PagesApiError)}, retryable=True, response_operation="deleteBlock")
+        return cast(dict[str, Any], result)
+
+    def get_block(self, *, block_id: str) -> dict[str, Any]:
+        _poolster_path = "/blocks/{block_id}"
+        _poolster_path = _poolster_path.replace("{block_id}", quote(str(block_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetBlockStatus400Error, PagesApiError), 401: (GetBlockStatus401Error, PagesApiError), 403: (GetBlockStatus403Error, PagesApiError), 404: (GetBlockStatus404Error, PagesApiError), 409: (GetBlockStatus409Error, PagesApiError), 413: (GetBlockStatus413Error, PagesApiError), 415: (GetBlockStatus415Error, PagesApiError), 429: (GetBlockStatus429Error, PagesApiError), 503: (GetBlockStatus503Error, PagesApiError)}, retryable=True, response_operation="getBlock")
+        return cast(dict[str, Any], result)
+
+    def update_block(self, *, block_id: str, body: PagesBlockUpdate) -> dict[str, Any]:
+        _poolster_path = "/blocks/{block_id}"
+        _poolster_path = _poolster_path.replace("{block_id}", quote(str(block_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (UpdateBlockStatus400Error, PagesApiError), 401: (UpdateBlockStatus401Error, PagesApiError), 403: (UpdateBlockStatus403Error, PagesApiError), 404: (UpdateBlockStatus404Error, PagesApiError), 409: (UpdateBlockStatus409Error, PagesApiError), 413: (UpdateBlockStatus413Error, PagesApiError), 415: (UpdateBlockStatus415Error, PagesApiError), 429: (UpdateBlockStatus429Error, PagesApiError), 503: (UpdateBlockStatus503Error, PagesApiError)}, retryable=False, response_operation="updateBlock")
+        return cast(dict[str, Any], result)
+
+    def list_block_children(self, *, block_id: str, limit: int | None = None, after: str | None = None) -> dict[str, Any]:
+        _poolster_path = "/blocks/{block_id}/children"
+        _poolster_path = _poolster_path.replace("{block_id}", quote(str(block_id), safe=""))
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if after is not None:
+            _poolster_query["after"] = after
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListBlockChildrenStatus400Error, PagesApiError), 401: (ListBlockChildrenStatus401Error, PagesApiError), 403: (ListBlockChildrenStatus403Error, PagesApiError), 404: (ListBlockChildrenStatus404Error, PagesApiError), 409: (ListBlockChildrenStatus409Error, PagesApiError), 413: (ListBlockChildrenStatus413Error, PagesApiError), 415: (ListBlockChildrenStatus415Error, PagesApiError), 429: (ListBlockChildrenStatus429Error, PagesApiError), 503: (ListBlockChildrenStatus503Error, PagesApiError)}, retryable=True, response_operation="listBlockChildren")
+        return cast(dict[str, Any], result)
+
+    def append_block_children(self, *, block_id: str, idempotency_key: str | None = None, body: PagesBlockChildrenAppend) -> dict[str, Any]:
+        _poolster_path = "/blocks/{block_id}/children"
+        _poolster_path = _poolster_path.replace("{block_id}", quote(str(block_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = {}
+        if idempotency_key is not None:
+            _poolster_headers["Idempotency-Key"] = str(idempotency_key)
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (AppendBlockChildrenStatus400Error, PagesApiError), 401: (AppendBlockChildrenStatus401Error, PagesApiError), 403: (AppendBlockChildrenStatus403Error, PagesApiError), 404: (AppendBlockChildrenStatus404Error, PagesApiError), 409: (AppendBlockChildrenStatus409Error, PagesApiError), 413: (AppendBlockChildrenStatus413Error, PagesApiError), 415: (AppendBlockChildrenStatus415Error, PagesApiError), 429: (AppendBlockChildrenStatus429Error, PagesApiError), 503: (AppendBlockChildrenStatus503Error, PagesApiError)}, retryable=True, response_operation="appendBlockChildren")
+        return cast(dict[str, Any], result)
+
     def list_crm_lists(self, *, limit: int | None = None, after: str | None = None, object_id: str | None = None) -> CrmListsPage:
         _poolster_path = "/crm/lists"
         _poolster_query: dict[str, Any] | None = {}
@@ -429,6 +475,109 @@ class Operations000:
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (CheckEmailAuthStatus401Error, ErrorResponse), 403: (CheckEmailAuthStatus403Error, ErrorResponse), 503: (CheckEmailAuthStatus503Error, ErrorResponse)}, retryable=True, response_operation="checkEmailAuth")
         return AuthCheckResponse.from_dict(result) if isinstance(result, dict) else cast(AuthCheckResponse, result)
 
+    def list_email_campaigns(self, *, status: str | None = None, search: str | None = None, limit: int | None = None, offset: int | None = None) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns"
+        _poolster_query: dict[str, Any] | None = {}
+        if status is not None:
+            _poolster_query["status"] = status
+        if search is not None:
+            _poolster_query["search"] = search
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if offset is not None:
+            _poolster_query["offset"] = offset
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListEmailCampaignsStatus400Error, ErrorResponse), 401: (ListEmailCampaignsStatus401Error, ErrorResponse), 403: (ListEmailCampaignsStatus403Error, ErrorResponse), 404: (ListEmailCampaignsStatus404Error, ErrorResponse), 409: (ListEmailCampaignsStatus409Error, ErrorResponse), 422: (ListEmailCampaignsStatus422Error, ErrorResponse), 429: (ListEmailCampaignsStatus429Error, ErrorResponse), 503: (ListEmailCampaignsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailCampaigns")
+        return cast(dict[str, Any], result)
+
+    def create_email_campaign(self, *, body: EmailCampaignCreate) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreateEmailCampaignStatus400Error, ErrorResponse), 401: (CreateEmailCampaignStatus401Error, ErrorResponse), 403: (CreateEmailCampaignStatus403Error, ErrorResponse), 404: (CreateEmailCampaignStatus404Error, ErrorResponse), 409: (CreateEmailCampaignStatus409Error, ErrorResponse), 422: (CreateEmailCampaignStatus422Error, ErrorResponse), 429: (CreateEmailCampaignStatus429Error, ErrorResponse), 503: (CreateEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def list_email_campaign_options(self) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/options"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListEmailCampaignOptionsStatus400Error, ErrorResponse), 401: (ListEmailCampaignOptionsStatus401Error, ErrorResponse), 403: (ListEmailCampaignOptionsStatus403Error, ErrorResponse), 404: (ListEmailCampaignOptionsStatus404Error, ErrorResponse), 409: (ListEmailCampaignOptionsStatus409Error, ErrorResponse), 422: (ListEmailCampaignOptionsStatus422Error, ErrorResponse), 429: (ListEmailCampaignOptionsStatus429Error, ErrorResponse), 503: (ListEmailCampaignOptionsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailCampaignOptions")
+        return cast(dict[str, Any], result)
+
+    def get_email_campaign(self, *, campaign_id: str, include_html: bool | None = None) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = {}
+        if include_html is not None:
+            _poolster_query["include_html"] = include_html
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetEmailCampaignStatus400Error, ErrorResponse), 401: (GetEmailCampaignStatus401Error, ErrorResponse), 403: (GetEmailCampaignStatus403Error, ErrorResponse), 404: (GetEmailCampaignStatus404Error, ErrorResponse), 409: (GetEmailCampaignStatus409Error, ErrorResponse), 422: (GetEmailCampaignStatus422Error, ErrorResponse), 429: (GetEmailCampaignStatus429Error, ErrorResponse), 503: (GetEmailCampaignStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def update_email_campaign(self, *, campaign_id: str, body: EmailCampaignUpdate) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (UpdateEmailCampaignStatus400Error, ErrorResponse), 401: (UpdateEmailCampaignStatus401Error, ErrorResponse), 403: (UpdateEmailCampaignStatus403Error, ErrorResponse), 404: (UpdateEmailCampaignStatus404Error, ErrorResponse), 409: (UpdateEmailCampaignStatus409Error, ErrorResponse), 422: (UpdateEmailCampaignStatus422Error, ErrorResponse), 429: (UpdateEmailCampaignStatus429Error, ErrorResponse), 503: (UpdateEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def get_email_campaign_audience(self, *, campaign_id: str) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/audience"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetEmailCampaignAudienceStatus400Error, ErrorResponse), 401: (GetEmailCampaignAudienceStatus401Error, ErrorResponse), 403: (GetEmailCampaignAudienceStatus403Error, ErrorResponse), 404: (GetEmailCampaignAudienceStatus404Error, ErrorResponse), 409: (GetEmailCampaignAudienceStatus409Error, ErrorResponse), 422: (GetEmailCampaignAudienceStatus422Error, ErrorResponse), 429: (GetEmailCampaignAudienceStatus429Error, ErrorResponse), 503: (GetEmailCampaignAudienceStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailCampaignAudience")
+        return cast(dict[str, Any], result)
+
+    def cancel_email_campaign(self, *, campaign_id: str) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/cancel"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (CancelEmailCampaignStatus400Error, ErrorResponse), 401: (CancelEmailCampaignStatus401Error, ErrorResponse), 403: (CancelEmailCampaignStatus403Error, ErrorResponse), 404: (CancelEmailCampaignStatus404Error, ErrorResponse), 409: (CancelEmailCampaignStatus409Error, ErrorResponse), 422: (CancelEmailCampaignStatus422Error, ErrorResponse), 429: (CancelEmailCampaignStatus429Error, ErrorResponse), 503: (CancelEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="cancelEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def duplicate_email_campaign(self, *, campaign_id: str, body: EmailCampaignDuplicate) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/duplicate"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (DuplicateEmailCampaignStatus400Error, ErrorResponse), 401: (DuplicateEmailCampaignStatus401Error, ErrorResponse), 403: (DuplicateEmailCampaignStatus403Error, ErrorResponse), 404: (DuplicateEmailCampaignStatus404Error, ErrorResponse), 409: (DuplicateEmailCampaignStatus409Error, ErrorResponse), 422: (DuplicateEmailCampaignStatus422Error, ErrorResponse), 429: (DuplicateEmailCampaignStatus429Error, ErrorResponse), 503: (DuplicateEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="duplicateEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def resend_email_campaign(self, *, campaign_id: str, body: EmailCampaignResend) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/resend"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (ResendEmailCampaignStatus400Error, ErrorResponse), 401: (ResendEmailCampaignStatus401Error, ErrorResponse), 403: (ResendEmailCampaignStatus403Error, ErrorResponse), 404: (ResendEmailCampaignStatus404Error, ErrorResponse), 409: (ResendEmailCampaignStatus409Error, ErrorResponse), 422: (ResendEmailCampaignStatus422Error, ErrorResponse), 429: (ResendEmailCampaignStatus429Error, ErrorResponse), 503: (ResendEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="resendEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def request_email_campaign_review(self, *, campaign_id: str) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/review"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (RequestEmailCampaignReviewStatus400Error, ErrorResponse), 401: (RequestEmailCampaignReviewStatus401Error, ErrorResponse), 403: (RequestEmailCampaignReviewStatus403Error, ErrorResponse), 404: (RequestEmailCampaignReviewStatus404Error, ErrorResponse), 409: (RequestEmailCampaignReviewStatus409Error, ErrorResponse), 422: (RequestEmailCampaignReviewStatus422Error, ErrorResponse), 429: (RequestEmailCampaignReviewStatus429Error, ErrorResponse), 503: (RequestEmailCampaignReviewStatus503Error, ErrorResponse)}, retryable=False, response_operation="requestEmailCampaignReview")
+        return cast(dict[str, Any], result)
+
+    def schedule_email_campaign(self, *, campaign_id: str, body: EmailCampaignSchedule) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/schedule"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (ScheduleEmailCampaignStatus400Error, ErrorResponse), 401: (ScheduleEmailCampaignStatus401Error, ErrorResponse), 403: (ScheduleEmailCampaignStatus403Error, ErrorResponse), 404: (ScheduleEmailCampaignStatus404Error, ErrorResponse), 409: (ScheduleEmailCampaignStatus409Error, ErrorResponse), 422: (ScheduleEmailCampaignStatus422Error, ErrorResponse), 429: (ScheduleEmailCampaignStatus429Error, ErrorResponse), 503: (ScheduleEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="scheduleEmailCampaign")
+        return cast(dict[str, Any], result)
+
+    def unschedule_email_campaign(self, *, campaign_id: str) -> dict[str, Any]:
+        _poolster_path = "/email/campaigns/{campaign_id}/unschedule"
+        _poolster_path = _poolster_path.replace("{campaign_id}", quote(str(campaign_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (UnscheduleEmailCampaignStatus400Error, ErrorResponse), 401: (UnscheduleEmailCampaignStatus401Error, ErrorResponse), 403: (UnscheduleEmailCampaignStatus403Error, ErrorResponse), 404: (UnscheduleEmailCampaignStatus404Error, ErrorResponse), 409: (UnscheduleEmailCampaignStatus409Error, ErrorResponse), 422: (UnscheduleEmailCampaignStatus422Error, ErrorResponse), 429: (UnscheduleEmailCampaignStatus429Error, ErrorResponse), 503: (UnscheduleEmailCampaignStatus503Error, ErrorResponse)}, retryable=False, response_operation="unscheduleEmailCampaign")
+        return cast(dict[str, Any], result)
+
     def list_email_contacts(self, *, limit: int | None = None) -> ContactListResponse:
         _poolster_path = "/email/contacts"
         _poolster_query: dict[str, Any] | None = {}
@@ -442,7 +591,7 @@ class Operations000:
         _poolster_path = "/email/contacts"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailContactStatus401Error, ErrorResponse), 422: (CreateEmailContactStatus422Error, ErrorResponse), 503: (CreateEmailContactStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailContact")
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailContactStatus401Error, ErrorResponse), 409: (CreateEmailContactStatus409Error, ErrorResponse), 422: (CreateEmailContactStatus422Error, ErrorResponse), 429: (CreateEmailContactStatus429Error, ErrorResponse), 503: (CreateEmailContactStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailContact")
         return ContactResponse.from_dict(result) if isinstance(result, dict) else cast(ContactResponse, result)
 
     def query_email_contacts(self, *, body: ContactQuery) -> ContactQueryResponse:
@@ -473,8 +622,24 @@ class Operations000:
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailContactStatus401Error, ErrorResponse), 404: (UpdateEmailContactStatus404Error, ErrorResponse), 422: (UpdateEmailContactStatus422Error, ErrorResponse), 503: (UpdateEmailContactStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailContact")
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailContactStatus401Error, ErrorResponse), 404: (UpdateEmailContactStatus404Error, ErrorResponse), 409: (UpdateEmailContactStatus409Error, ErrorResponse), 422: (UpdateEmailContactStatus422Error, ErrorResponse), 429: (UpdateEmailContactStatus429Error, ErrorResponse), 503: (UpdateEmailContactStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailContact")
         return ContactResponse.from_dict(result) if isinstance(result, dict) else cast(ContactResponse, result)
+
+    def list_email_contact_topics(self, *, id: str) -> ContactTopicListResponse:
+        _poolster_path = "/email/contacts/{id}/topics"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailContactTopicsStatus401Error, ErrorResponse), 404: (ListEmailContactTopicsStatus404Error, ErrorResponse), 503: (ListEmailContactTopicsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailContactTopics")
+        return ContactTopicListResponse.from_dict(result) if isinstance(result, dict) else cast(ContactTopicListResponse, result)
+
+    def update_email_contact_topics(self, *, id: str, body: UpdateContactTopics) -> ContactTopicListResponse:
+        _poolster_path = "/email/contacts/{id}/topics"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailContactTopicsStatus401Error, ErrorResponse), 404: (UpdateEmailContactTopicsStatus404Error, ErrorResponse), 409: (UpdateEmailContactTopicsStatus409Error, ErrorResponse), 422: (UpdateEmailContactTopicsStatus422Error, ErrorResponse), 503: (UpdateEmailContactTopicsStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailContactTopics")
+        return ContactTopicListResponse.from_dict(result) if isinstance(result, dict) else cast(ContactTopicListResponse, result)
 
     def list_email_domains(self, *, limit: int | None = None) -> DomainListResponse:
         _poolster_path = "/email/domains"
@@ -673,6 +838,23 @@ class Operations000:
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailInboxStatus401Error, ErrorResponse), 404: (GetEmailInboxStatus404Error, ErrorResponse), 503: (GetEmailInboxStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailInbox")
         return InboxResponse.from_dict(result) if isinstance(result, dict) else cast(InboxResponse, result)
 
+    def add_email_inbox_alias(self, *, inbox_id: str, body: AddInboxAlias) -> InboxAliasResponse:
+        _poolster_path = "/email/inboxes/{inbox_id}/aliases"
+        _poolster_path = _poolster_path.replace("{inbox_id}", quote(str(inbox_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (AddEmailInboxAliasStatus401Error, ErrorResponse), 404: (AddEmailInboxAliasStatus404Error, ErrorResponse), 409: (AddEmailInboxAliasStatus409Error, ErrorResponse), 422: (AddEmailInboxAliasStatus422Error, ErrorResponse), 503: (AddEmailInboxAliasStatus503Error, ErrorResponse)}, retryable=False, response_operation="addEmailInboxAlias")
+        return InboxAliasResponse.from_dict(result) if isinstance(result, dict) else cast(InboxAliasResponse, result)
+
+    def remove_email_inbox_alias(self, *, inbox_id: str, alias_id: str) -> None:
+        _poolster_path = "/email/inboxes/{inbox_id}/aliases/{alias_id}"
+        _poolster_path = _poolster_path.replace("{inbox_id}", quote(str(inbox_id), safe=""))
+        _poolster_path = _poolster_path.replace("{alias_id}", quote(str(alias_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (RemoveEmailInboxAliasStatus401Error, ErrorResponse), 404: (RemoveEmailInboxAliasStatus404Error, ErrorResponse), 503: (RemoveEmailInboxAliasStatus503Error, ErrorResponse)}, retryable=True, response_operation="removeEmailInboxAlias")
+        return cast(None, result)
+
     def send_email_inbox_message(self, *, inbox_id: str, body: InboxMessage) -> None:
         _poolster_path = "/email/inboxes/{inbox_id}/messages"
         _poolster_path = _poolster_path.replace("{inbox_id}", quote(str(inbox_id), safe=""))
@@ -712,189 +894,5 @@ class Operations000:
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailLabelsStatus401Error, ErrorResponse), 503: (ListEmailLabelsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailLabels")
-        return cast(None, result)
-
-    def create_email_label(self, *, body: LabelInput) -> None:
-        _poolster_path = "/email/labels"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailLabelStatus401Error, ErrorResponse), 409: (CreateEmailLabelStatus409Error, ErrorResponse), 422: (CreateEmailLabelStatus422Error, ErrorResponse), 503: (CreateEmailLabelStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailLabel")
-        return cast(None, result)
-
-    def delete_email_label(self, *, label_id: str) -> None:
-        _poolster_path = "/email/labels/{label_id}"
-        _poolster_path = _poolster_path.replace("{label_id}", quote(str(label_id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteEmailLabelStatus401Error, ErrorResponse), 404: (DeleteEmailLabelStatus404Error, ErrorResponse), 503: (DeleteEmailLabelStatus503Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailLabel")
-        return cast(None, result)
-
-    def list_email_segments(self, *, limit: int | None = None) -> SegmentListResponse:
-        _poolster_path = "/email/segments"
-        _poolster_query: dict[str, Any] | None = {}
-        if limit is not None:
-            _poolster_query["limit"] = limit
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSegmentsStatus401Error, ErrorResponse), 503: (ListEmailSegmentsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSegments")
-        return SegmentListResponse.from_dict(result) if isinstance(result, dict) else cast(SegmentListResponse, result)
-
-    def get_email_segment(self, *, id: str) -> SegmentResponse:
-        _poolster_path = "/email/segments/{id}"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSegmentStatus401Error, ErrorResponse), 404: (GetEmailSegmentStatus404Error, ErrorResponse), 503: (GetEmailSegmentStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSegment")
-        return SegmentResponse.from_dict(result) if isinstance(result, dict) else cast(SegmentResponse, result)
-
-    def list_email_sender_identities(self, *, limit: int | None = None) -> SenderIdentityListResponse:
-        _poolster_path = "/email/sender-identities"
-        _poolster_query: dict[str, Any] | None = {}
-        if limit is not None:
-            _poolster_query["limit"] = limit
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSenderIdentitiesStatus401Error, ErrorResponse), 503: (ListEmailSenderIdentitiesStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSenderIdentities")
-        return SenderIdentityListResponse.from_dict(result) if isinstance(result, dict) else cast(SenderIdentityListResponse, result)
-
-    def get_email_sender_identity(self, *, id: str) -> SenderIdentityResponse:
-        _poolster_path = "/email/sender-identities/{id}"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSenderIdentityStatus401Error, ErrorResponse), 404: (GetEmailSenderIdentityStatus404Error, ErrorResponse), 503: (GetEmailSenderIdentityStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSenderIdentity")
-        return SenderIdentityResponse.from_dict(result) if isinstance(result, dict) else cast(SenderIdentityResponse, result)
-
-    def list_email_suppressions(self, *, limit: int | None = None, offset: int | None = None, reason: str | None = None, scope: str | None = None, address: str | None = None, status: str | None = None) -> SuppressionListResponse:
-        _poolster_path = "/email/suppressions"
-        _poolster_query: dict[str, Any] | None = {}
-        if limit is not None:
-            _poolster_query["limit"] = limit
-        if offset is not None:
-            _poolster_query["offset"] = offset
-        if reason is not None:
-            _poolster_query["reason"] = reason
-        if scope is not None:
-            _poolster_query["scope"] = scope
-        if address is not None:
-            _poolster_query["address"] = address
-        if status is not None:
-            _poolster_query["status"] = status
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSuppressionsStatus401Error, ErrorResponse), 403: (ListEmailSuppressionsStatus403Error, ErrorResponse), 422: (ListEmailSuppressionsStatus422Error, ErrorResponse), 503: (ListEmailSuppressionsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSuppressions")
-        return SuppressionListResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionListResponse, result)
-
-    def create_email_suppression(self, *, body: NewSuppression) -> SuppressionResponse:
-        _poolster_path = "/email/suppressions"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailSuppressionStatus401Error, ErrorResponse), 403: (CreateEmailSuppressionStatus403Error, ErrorResponse), 422: (CreateEmailSuppressionStatus422Error, ErrorResponse), 503: (CreateEmailSuppressionStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailSuppression")
-        return SuppressionResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionResponse, result)
-
-    def create_email_suppression_batch(self, *, body: SuppressionBatchRequest) -> SuppressionBatchResponse:
-        _poolster_path = "/email/suppressions/batch"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailSuppressionBatchStatus401Error, ErrorResponse), 403: (CreateEmailSuppressionBatchStatus403Error, ErrorResponse), 422: (CreateEmailSuppressionBatchStatus422Error, ErrorResponse), 503: (CreateEmailSuppressionBatchStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailSuppressionBatch")
-        return SuppressionBatchResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionBatchResponse, result)
-
-    def delete_email_suppression(self, *, address: str) -> SuppressionRemovalResponse:
-        _poolster_path = "/email/suppressions/{address}"
-        _poolster_path = _poolster_path.replace("{address}", quote(str(address), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteEmailSuppressionStatus401Error, ErrorResponse), 403: (DeleteEmailSuppressionStatus403Error, ErrorResponse), 404: (DeleteEmailSuppressionStatus404Error, ErrorResponse), 409: (DeleteEmailSuppressionStatus409Error, ErrorResponse), 422: (DeleteEmailSuppressionStatus422Error, ErrorResponse), 503: (DeleteEmailSuppressionStatus503Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailSuppression")
-        return SuppressionRemovalResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionRemovalResponse, result)
-
-    def get_email_suppression(self, *, address: str) -> SuppressionResponse:
-        _poolster_path = "/email/suppressions/{address}"
-        _poolster_path = _poolster_path.replace("{address}", quote(str(address), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSuppressionStatus401Error, ErrorResponse), 403: (GetEmailSuppressionStatus403Error, ErrorResponse), 404: (GetEmailSuppressionStatus404Error, ErrorResponse), 422: (GetEmailSuppressionStatus422Error, ErrorResponse), 503: (GetEmailSuppressionStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSuppression")
-        return SuppressionResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionResponse, result)
-
-    def list_email_templates(self) -> None:
-        _poolster_path = "/email/templates"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailTemplatesStatus401Error, ErrorResponse), 403: (ListEmailTemplatesStatus403Error, ErrorResponse)}, retryable=True, response_operation="listEmailTemplates")
-        return cast(None, result)
-
-    def create_email_template(self, *, body: CreateTemplateRequest) -> None:
-        _poolster_path = "/email/templates"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailTemplateStatus401Error, ErrorResponse), 403: (CreateEmailTemplateStatus403Error, ErrorResponse), 409: (CreateEmailTemplateStatus409Error, ErrorResponse), 422: (CreateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="createEmailTemplate")
-        return cast(None, result)
-
-    def delete_email_template(self, *, template: str) -> None:
-        _poolster_path = "/email/templates/{template}"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (DeleteEmailTemplateStatus404Error, ErrorResponse), 409: (DeleteEmailTemplateStatus409Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailTemplate")
-        return cast(None, result)
-
-    def get_email_template(self, *, template: str, version: int | None = None, draft: bool | None = None) -> None:
-        _poolster_path = "/email/templates/{template}"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = {}
-        if version is not None:
-            _poolster_query["version"] = version
-        if draft is not None:
-            _poolster_query["draft"] = draft
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (GetEmailTemplateStatus404Error, ErrorResponse), 409: (GetEmailTemplateStatus409Error, ErrorResponse), 422: (GetEmailTemplateStatus422Error, ErrorResponse)}, retryable=True, response_operation="getEmailTemplate")
-        return cast(None, result)
-
-    def update_email_template(self, *, template: str, body: UpdateTemplateRequest) -> None:
-        _poolster_path = "/email/templates/{template}"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={404: (UpdateEmailTemplateStatus404Error, ErrorResponse), 409: (UpdateEmailTemplateStatus409Error, ErrorResponse), 422: (UpdateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="updateEmailTemplate")
-        return cast(None, result)
-
-    def duplicate_email_template(self, *, template: str, body: None | DuplicateTemplateRequest | None = None) -> None:
-        _poolster_path = "/email/templates/{template}/duplicate"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (DuplicateEmailTemplateStatus401Error, ErrorResponse), 403: (DuplicateEmailTemplateStatus403Error, ErrorResponse), 404: (DuplicateEmailTemplateStatus404Error, ErrorResponse), 409: (DuplicateEmailTemplateStatus409Error, ErrorResponse), 422: (DuplicateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="duplicateEmailTemplate")
-        return cast(None, result)
-
-    def publish_email_template(self, *, template: str) -> None:
-        _poolster_path = "/email/templates/{template}/publish"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (PublishEmailTemplateStatus404Error, ErrorResponse), 422: (PublishEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="publishEmailTemplate")
-        return cast(None, result)
-
-    def render_email_template(self, *, template: str, body: RenderRequest) -> None:
-        _poolster_path = "/email/templates/{template}/render"
-        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={404: (RenderEmailTemplateStatus404Error, ErrorResponse), 409: (RenderEmailTemplateStatus409Error, ErrorResponse), 422: (RenderEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="renderEmailTemplate")
-        return cast(None, result)
-
-    def get_email_thread(self, *, thread_id: str, limit: int | None = None, before: str | None = None) -> ThreadResponse:
-        _poolster_path = "/email/threads/{thread_id}"
-        _poolster_path = _poolster_path.replace("{thread_id}", quote(str(thread_id), safe=""))
-        _poolster_query: dict[str, Any] | None = {}
-        if limit is not None:
-            _poolster_query["limit"] = limit
-        if before is not None:
-            _poolster_query["before"] = before
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailThreadStatus401Error, ErrorResponse), 404: (GetEmailThreadStatus404Error, ErrorResponse), 422: (GetEmailThreadStatus422Error, ErrorResponse), 503: (GetEmailThreadStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailThread")
-        return ThreadResponse.from_dict(result) if isinstance(result, dict) else cast(ThreadResponse, result)
-
-    def update_email_thread(self, *, thread_id: str, body: ThreadUpdate) -> None:
-        _poolster_path = "/email/threads/{thread_id}"
-        _poolster_path = _poolster_path.replace("{thread_id}", quote(str(thread_id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailThreadStatus401Error, ErrorResponse), 404: (UpdateEmailThreadStatus404Error, ErrorResponse), 422: (UpdateEmailThreadStatus422Error, ErrorResponse), 503: (UpdateEmailThreadStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailThread")
         return cast(None, result)
 

@@ -162,7 +162,7 @@ func decodeGetScheduleHostError(requestError error) error {
 }
 
 // GetScheduleHost invokes GET /schedule/hosts/{actor}.
-func (client *Client) GetScheduleHost(ctx context.Context, input *GetScheduleHostRequest) (*ScheduleConfiguration, error) {
+func (client *Client) GetScheduleHost(ctx context.Context, input *GetScheduleHostRequest) (*ScheduleConfigurationResponse, error) {
 	if input == nil {
 		input = &GetScheduleHostRequest{}
 	}
@@ -175,7 +175,7 @@ func (client *Client) GetScheduleHost(ctx context.Context, input *GetScheduleHos
 	if err != nil {
 		return nil, decodeGetScheduleHostError(err)
 	}
-	var response ScheduleConfiguration
+	var response ScheduleConfigurationResponse
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeGetScheduleHostError(err)
 	}

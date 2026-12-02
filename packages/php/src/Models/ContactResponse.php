@@ -15,6 +15,7 @@ final class ContactResponse implements JsonSerializable
     public function __construct(
         public readonly string $apiVersion,
         public readonly Contact $data,
+        public readonly mixed $confirmation = null,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
     }
@@ -24,8 +25,9 @@ final class ContactResponse implements JsonSerializable
     {
         $instance = new self(
             apiVersion: (string) $data['api_version'],
+            confirmation: array_key_exists('confirmation', $data) && $data['confirmation'] !== null ? $data['confirmation'] : null,
             data: Contact::fromArray($data['data']),
-            additionalProperties: array_diff_key($data, array_fill_keys(['api_version', 'data'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['api_version', 'confirmation', 'data'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -35,7 +37,7 @@ final class ContactResponse implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['api_version', 'data'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['api_version', 'confirmation', 'data'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -45,8 +47,9 @@ final class ContactResponse implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['api_version', 'data'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['api_version', 'confirmation', 'data'], true));
         $value['api_version'] = $this->apiVersion;
+        if ($this->confirmation !== null || in_array('confirmation', $this->poolsterPresentFields ?? [], true)) { $value['confirmation'] = $this->confirmation; }
         $value['data'] = $this->data;
         return (object) $value;
     }

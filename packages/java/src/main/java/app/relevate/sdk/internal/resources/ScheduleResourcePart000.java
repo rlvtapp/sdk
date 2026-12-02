@@ -20,22 +20,12 @@ public class ScheduleResourcePart000 {
 
     protected ScheduleResourcePart000(Client client) { this.client = client; }
 
-    public SchedulePublicEvent getScheduleBookingPage(Client.GetScheduleBookingPageRequest input) {
-  
-        return client.getScheduleBookingPage(input);
-    }
-
     public ScheduleHostBookingList listScheduleBookings(Client.ListScheduleBookingsRequest input) {
   
         return client.listScheduleBookings(input);
     }
 
-    public SchedulePublicBookingCreated createScheduleBooking(Client.CreateScheduleBookingRequest input) {
-  
-        return client.createScheduleBooking(input);
-    }
-
-    public JsonNode getScheduleBooking(Client.GetScheduleBookingRequest input) {
+    public ScheduleHostBookingDetail getScheduleBooking(Client.GetScheduleBookingRequest input) {
   
         return client.getScheduleBooking(input);
     }
@@ -45,19 +35,9 @@ public class ScheduleResourcePart000 {
         return client.markScheduleBookingAttendance(input);
     }
 
-    public JsonNode cancelScheduleBooking(Client.CancelScheduleBookingRequest input) {
+    public ScheduleHostCancelResult cancelScheduleBooking(Client.CancelScheduleBookingRequest input) {
   
         return client.cancelScheduleBooking(input);
-    }
-
-    public ScheduleFeedbackResponse getScheduleBookingFeedback(Client.GetScheduleBookingFeedbackRequest input) {
-  
-        return client.getScheduleBookingFeedback(input);
-    }
-
-    public ScheduleFeedbackSavedResponse rateScheduleBooking(Client.RateScheduleBookingRequest input) {
-  
-        return client.rateScheduleBooking(input);
     }
 
     public ScheduleHostManagementLink createScheduleBookingManagementLink(Client.CreateScheduleBookingManagementLinkRequest input) {
@@ -65,27 +45,12 @@ public class ScheduleResourcePart000 {
         return client.createScheduleBookingManagementLink(input);
     }
 
-    public ScheduleManagedRescheduleResponse rescheduleScheduleBooking(Client.RescheduleScheduleBookingRequest input) {
-  
-        return client.rescheduleScheduleBooking(input);
-    }
-
-    public ScheduleManagedSlotsResponse listScheduleBookingSlots(Client.ListScheduleBookingSlotsRequest input) {
-  
-        return client.listScheduleBookingSlots(input);
-    }
-
-    public SchedulePublicBookingStatus getScheduleBookingStatus(Client.GetScheduleBookingStatusRequest input) {
-  
-        return client.getScheduleBookingStatus(input);
-    }
-
     public ScheduleEventTypeList listScheduleEventTypes(Client.ListScheduleEventTypesRequest input) {
   
         return client.listScheduleEventTypes(input);
     }
 
-    public ScheduleSaveResult createScheduleEventType(Client.CreateScheduleEventTypeRequest input) {
+    public ScheduleEventTypeItem createScheduleEventType(Client.CreateScheduleEventTypeRequest input) {
   
         return client.createScheduleEventType(input);
     }
@@ -95,7 +60,7 @@ public class ScheduleResourcePart000 {
         return client.getScheduleEventType(input);
     }
 
-    public ScheduleSaveResult replaceScheduleEventType(Client.ReplaceScheduleEventTypeRequest input) {
+    public ScheduleEventTypeItem replaceScheduleEventType(Client.ReplaceScheduleEventTypeRequest input) {
   
         return client.replaceScheduleEventType(input);
     }
@@ -115,7 +80,7 @@ public class ScheduleResourcePart000 {
         return client.revokeSchedulePrivateLink(input);
     }
 
-    public ScheduleConfiguration getScheduleHost(Client.GetScheduleHostRequest input) {
+    public ScheduleConfigurationResponse getScheduleHost(Client.GetScheduleHostRequest input) {
   
         return client.getScheduleHost(input);
     }
@@ -125,7 +90,7 @@ public class ScheduleResourcePart000 {
         return client.getScheduleHostBookingLimits(input);
     }
 
-    public ScheduleHostCapacityPolicy updateScheduleHostBookingLimits(Client.UpdateScheduleHostBookingLimitsRequest input) {
+    public ScheduleHostCapacityPolicyResponse updateScheduleHostBookingLimits(Client.UpdateScheduleHostBookingLimitsRequest input) {
   
         return client.updateScheduleHostBookingLimits(input);
     }
@@ -165,12 +130,12 @@ public class ScheduleResourcePart000 {
         return client.listScheduleSchedules(input);
     }
 
-    public ScheduleSaveResult createScheduleAvailability(Client.CreateScheduleAvailabilityRequest input) {
+    public ScheduleAvailabilityItem createScheduleAvailability(Client.CreateScheduleAvailabilityRequest input) {
   
         return client.createScheduleAvailability(input);
     }
 
-    public ScheduleSaveResult deleteScheduleAvailability(Client.DeleteScheduleAvailabilityRequest input) {
+    public ScheduleDeleteResult deleteScheduleAvailability(Client.DeleteScheduleAvailabilityRequest input) {
   
         return client.deleteScheduleAvailability(input);
     }
@@ -180,59 +145,14 @@ public class ScheduleResourcePart000 {
         return client.getScheduleAvailability(input);
     }
 
-    public ScheduleSaveResult replaceScheduleAvailability(Client.ReplaceScheduleAvailabilityRequest input) {
+    public ScheduleAvailabilityItem replaceScheduleAvailability(Client.ReplaceScheduleAvailabilityRequest input) {
   
         return client.replaceScheduleAvailability(input);
-    }
-
-    public SchedulePublicSlots listScheduleSlots(Client.ListScheduleSlotsRequest input) {
-  
-        return client.listScheduleSlots(input);
     }
 
     public ScheduleAvailabilityDiagnosticResponse diagnoseScheduleSlot(Client.DiagnoseScheduleSlotRequest input) {
   
         return client.diagnoseScheduleSlot(input);
-    }
-
-    public ScheduleWebhookListResponse listScheduleWebhooks() {
-  
-        return client.listScheduleWebhooks();
-    }
-
-    public ScheduleWebhookCreateResponse createScheduleWebhook(Client.CreateScheduleWebhookRequest input) {
-  
-        return client.createScheduleWebhook(input);
-    }
-
-    public ScheduleWebhookResponse updateScheduleWebhook(Client.UpdateScheduleWebhookRequest input) {
-  
-        return client.updateScheduleWebhook(input);
-    }
-
-    public ScheduleWebhookDeliveryListResponse listScheduleWebhookDeliveries(Client.ListScheduleWebhookDeliveriesRequest input) {
-  
-        return client.listScheduleWebhookDeliveries(input);
-    }
-
-    public ScheduleWebhookRotateResponse rotateScheduleWebhookSecret(Client.RotateScheduleWebhookSecretRequest input) {
-  
-        return client.rotateScheduleWebhookSecret(input);
-    }
-
-    public ScheduleWorkflowListResponse listScheduleWorkflows() {
-  
-        return client.listScheduleWorkflows();
-    }
-
-    public ScheduleWorkflowResponse getScheduleWorkflow(Client.GetScheduleWorkflowRequest input) {
-  
-        return client.getScheduleWorkflow(input);
-    }
-
-    public ScheduleWorkflowResponse changeScheduleWorkflowState(Client.ChangeScheduleWorkflowStateRequest input) {
-  
-        return client.changeScheduleWorkflowState(input);
     }
 
 }

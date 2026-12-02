@@ -5,13 +5,13 @@
  */
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
-import type { ScheduleConfiguration } from '../ScheduleConfiguration.js'
+import type { ScheduleConfigurationResponse } from '../ScheduleConfigurationResponse.js'
 
 export type GetScheduleHostPath = {
   actor: string
 }
 
-export type GetScheduleHostStatus200 = ScheduleConfiguration
+export type GetScheduleHostStatus200 = ScheduleConfigurationResponse
 
 export type GetScheduleHostStatus400 = ScheduleApiError
 

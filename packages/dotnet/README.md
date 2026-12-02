@@ -15,13 +15,13 @@ var client = new PoolsterClient(httpClient, new PoolsterClientOptions
 ## Flat client
 
 ```csharp
-await client.ListCrmListsAsync(/* typed arguments */);
+await client.DeleteBlockAsync(/* typed arguments */);
 ```
 
 ## Namespaced client
 
 ```csharp
-await client.APIKeys.ListCrmListsAsync(/* typed arguments */);
+await client.APIKeys.DeleteBlockAsync(/* typed arguments */);
 ```
 
 The namespaced example applies to packages generated with `SdkClientStyle::Namespaced`; direct `PoolsterClient` methods remain available in that mode. See [STYLE_GUIDE.md](STYLE_GUIDE.md) for selection guidance.

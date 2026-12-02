@@ -32,6 +32,7 @@ class ScheduleEventType:
     calendar_title: str | None | None = None
     cancellation_notice_minutes: int | None = None
     capacity_limits: dict[str, Any] | None = None
+    host_handle: str | None | None = None
     max_active_bookings_per_booker: int | None | None = None
     reschedule_notice_minutes: int | None = None
     success_redirect: ScheduleSuccessRedirect | None | None = None
@@ -54,6 +55,7 @@ class ScheduleEventType:
             capacity_limits=decode_model_value(value.get("capacity_limits"), ("object", {"day": ("object", {"count": None, "minutes": None}), "month": ("object", {"count": None, "minutes": None}), "week": ("object", {"count": None, "minutes": None})})),
             description=value["description"],
             duration_minutes=value["duration_minutes"],
+            host_handle=value.get("host_handle"),
             id=value["id"],
             max_active_bookings_per_booker=value.get("max_active_bookings_per_booker"),
             minimum_notice_minutes=value["minimum_notice_minutes"],
@@ -65,7 +67,7 @@ class ScheduleEventType:
             state=value["state"],
             success_redirect=value.get("success_redirect"),
             visibility=value.get("visibility"),
-            additional_properties={key: item for key, item in value.items() if key not in ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "host_handle", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

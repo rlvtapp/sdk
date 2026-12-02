@@ -9,43 +9,53 @@ import (
 // WebhooksService groups Webhooks operations.
 type WebhooksService struct { client *Client }
 
-// ListEmail invokes ListEmailWebhooks through the Webhooks namespace.
-func (service *WebhooksService) ListEmail(ctx context.Context) (*WebhookListResponse, error) {
-	return service.client.ListEmailWebhooks(ctx)
+// List invokes ListWebhooks through the Webhooks namespace.
+func (service *WebhooksService) List(ctx context.Context) (*WebhookListResponse, error) {
+	return service.client.ListWebhooks(ctx)
 }
 
-// CreateEmail invokes CreateEmailWebhook through the Webhooks namespace.
-func (service *WebhooksService) CreateEmail(ctx context.Context, input *CreateEmailWebhookRequest) (*CreateWebhookResponse, error) {
-	return service.client.CreateEmailWebhook(ctx, input)
+// Create invokes CreateWebhook through the Webhooks namespace.
+func (service *WebhooksService) Create(ctx context.Context, input *CreateWebhookRequest) (*WebhookSecretResponse, error) {
+	return service.client.CreateWebhook(ctx, input)
 }
 
-// DeleteEmail invokes DeleteEmailWebhook through the Webhooks namespace.
-func (service *WebhooksService) DeleteEmail(ctx context.Context, input *DeleteEmailWebhookRequest) error {
-	return service.client.DeleteEmailWebhook(ctx, input)
+// Delete invokes DeleteWebhook through the Webhooks namespace.
+func (service *WebhooksService) Delete(ctx context.Context, input *DeleteWebhookRequest) (*WebhookDeleteResponse, error) {
+	return service.client.DeleteWebhook(ctx, input)
 }
 
-// UpdateEmail invokes UpdateEmailWebhook through the Webhooks namespace.
-func (service *WebhooksService) UpdateEmail(ctx context.Context, input *UpdateEmailWebhookRequest) (*WebhookResponse, error) {
-	return service.client.UpdateEmailWebhook(ctx, input)
+// Get invokes GetWebhook through the Webhooks namespace.
+func (service *WebhooksService) Get(ctx context.Context, input *GetWebhookRequest) (*WebhookResponse, error) {
+	return service.client.GetWebhook(ctx, input)
 }
 
-// ListEmailWebhookDeliveries invokes ListEmailWebhookDeliveries through the Webhooks namespace.
-func (service *WebhooksService) ListEmailWebhookDeliveries(ctx context.Context, input *ListEmailWebhookDeliveriesRequest) (*WebhookDeliveryListResponse, error) {
-	return service.client.ListEmailWebhookDeliveries(ctx, input)
+// Update invokes UpdateWebhook through the Webhooks namespace.
+func (service *WebhooksService) Update(ctx context.Context, input *UpdateWebhookRequest) (*WebhookResponse, error) {
+	return service.client.UpdateWebhook(ctx, input)
 }
 
-// ReplayEmailWebhookDelivery invokes ReplayEmailWebhookDelivery through the Webhooks namespace.
-func (service *WebhooksService) ReplayEmailWebhookDelivery(ctx context.Context, input *ReplayEmailWebhookDeliveryRequest) error {
-	return service.client.ReplayEmailWebhookDelivery(ctx, input)
+// ListWebhookDeliveries invokes ListWebhookDeliveries through the Webhooks namespace.
+func (service *WebhooksService) ListWebhookDeliveries(ctx context.Context, input *ListWebhookDeliveriesRequest) (*WebhookDeliveryListResponse, error) {
+	return service.client.ListWebhookDeliveries(ctx, input)
 }
 
-// ReplayEmailWebhookRange invokes ReplayEmailWebhookRange through the Webhooks namespace.
-func (service *WebhooksService) ReplayEmailWebhookRange(ctx context.Context, input *ReplayEmailWebhookRangeRequest) error {
-	return service.client.ReplayEmailWebhookRange(ctx, input)
+// ReplayWebhookDelivery invokes ReplayWebhookDelivery through the Webhooks namespace.
+func (service *WebhooksService) ReplayWebhookDelivery(ctx context.Context, input *ReplayWebhookDeliveryRequest) (*WebhookDeliveryResponse, error) {
+	return service.client.ReplayWebhookDelivery(ctx, input)
 }
 
-// RotateEmailWebhookSecret invokes RotateEmailWebhookSecret through the Webhooks namespace.
-func (service *WebhooksService) RotateEmailWebhookSecret(ctx context.Context, input *RotateEmailWebhookSecretRequest) error {
-	return service.client.RotateEmailWebhookSecret(ctx, input)
+// ReplayFailedWebhookDeliveries invokes ReplayFailedWebhookDeliveries through the Webhooks namespace.
+func (service *WebhooksService) ReplayFailedWebhookDeliveries(ctx context.Context, input *ReplayFailedWebhookDeliveriesRequest) (*WebhookReplayResponse, error) {
+	return service.client.ReplayFailedWebhookDeliveries(ctx, input)
+}
+
+// RotateWebhookSecret invokes RotateWebhookSecret through the Webhooks namespace.
+func (service *WebhooksService) RotateWebhookSecret(ctx context.Context, input *RotateWebhookSecretRequest) (*WebhookSecretResponse, error) {
+	return service.client.RotateWebhookSecret(ctx, input)
+}
+
+// SendWebhookTest invokes SendWebhookTest through the Webhooks namespace.
+func (service *WebhooksService) SendWebhookTest(ctx context.Context, input *SendWebhookTestRequest) (*WebhookTestResponse, error) {
+	return service.client.SendWebhookTest(ctx, input)
 }
 

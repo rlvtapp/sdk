@@ -3,6 +3,26 @@
 import { http, HttpResponse, delay } from 'msw';
 
 export const handlers = [
+  http.all("*/blocks/:block_id", async ({ request, params }) => {
+    if (request.method !== "DELETE") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"has_children\":true,\"id\":\"sample\",\"object\":\"block\",\"type\":\"paragraph\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/blocks/:block_id", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"has_children\":true,\"id\":\"sample\",\"object\":\"block\",\"type\":\"paragraph\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/blocks/:block_id", async ({ request, params }) => {
+    if (request.method !== "PATCH") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"has_children\":true,\"id\":\"sample\",\"object\":\"block\",\"type\":\"paragraph\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/blocks/:block_id/children", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/blocks/:block_id/children", async ({ request, params }) => {
+    if (request.method !== "PATCH") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
   http.all("*/crm/lists", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
@@ -191,6 +211,54 @@ export const handlers = [
     if (request.method !== "GET") return undefined;
     return new HttpResponse(null, { status: 200, headers: {} });
   }),
+  http.all("*/email/campaigns", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"campaigns\":[],\"total\":0}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval\":\"sample\",\"id\":\"sample\",\"name\":\"sample\",\"status\":\"sample\",\"url\":\"sample\"}}", { status: 201, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/options", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"segments\":[],\"senders\":[],\"topics\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval\":\"sample\",\"id\":\"sample\",\"name\":\"sample\",\"status\":\"sample\",\"url\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id", async ({ request, params }) => {
+    if (request.method !== "PATCH") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval\":\"sample\",\"id\":\"sample\",\"name\":\"sample\",\"status\":\"sample\",\"url\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/audience", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"eligible\":0,\"selected\":0}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/cancel", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"cancelled\":0,\"departed\":0}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/duplicate", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval\":\"sample\",\"id\":\"sample\",\"name\":\"sample\",\"status\":\"sample\",\"url\":\"sample\"}}", { status: 201, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/resend", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval\":\"sample\",\"id\":\"sample\",\"name\":\"sample\",\"status\":\"sample\",\"url\":\"sample\"}}", { status: 201, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/review", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"approval_tier\":\"member\",\"audience_count\":0,\"state\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/schedule", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"recipient_count\":0,\"state\":\"scheduled\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/campaigns/:campaign_id/unschedule", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"state\":\"approved\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
   http.all("*/email/contacts", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
@@ -214,6 +282,14 @@ export const handlers = [
   http.all("*/email/contacts/:id", async ({ request, params }) => {
     if (request.method !== "PATCH") return undefined;
     return new HttpResponse(null, { status: 200, headers: {} });
+  }),
+  http.all("*/email/contacts/:id/topics", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/contacts/:id/topics", async ({ request, params }) => {
+    if (request.method !== "PATCH") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/email/domains", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
@@ -306,6 +382,14 @@ export const handlers = [
   http.all("*/email/inboxes/:inbox_id", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse(null, { status: 200, headers: {} });
+  }),
+  http.all("*/email/inboxes/:inbox_id/aliases", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse(null, { status: 201, headers: {} });
+  }),
+  http.all("*/email/inboxes/:inbox_id/aliases/:alias_id", async ({ request, params }) => {
+    if (request.method !== "DELETE") return undefined;
+    return new HttpResponse(null, { status: 204, headers: {} });
   }),
   http.all("*/email/inboxes/:inbox_id/messages", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
@@ -411,53 +495,61 @@ export const handlers = [
     if (request.method !== "POST") return undefined;
     return new HttpResponse(null, { status: 204, headers: {} });
   }),
+  http.all("*/email/topics", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/email/topics", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse(null, { status: 201, headers: {} });
+  }),
+  http.all("*/email/topics/:id", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse(null, { status: 200, headers: {} });
+  }),
+  http.all("*/email/topics/:id", async ({ request, params }) => {
+    if (request.method !== "PATCH") return undefined;
+    return new HttpResponse(null, { status: 200, headers: {} });
+  }),
   http.all("*/email/usage", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse(null, { status: 200, headers: {} });
   }),
-  http.all("*/email/webhooks", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/email/webhooks", async ({ request, params }) => {
+  http.all("*/pages", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse(null, { status: 200, headers: {} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"created_time\":\"2024-01-02T03:04:05Z\",\"id\":\"sample\",\"in_trash\":true,\"last_edited_time\":\"2024-01-02T03:04:05Z\",\"object\":\"page\",\"parent\":{\"type\":\"workspace\"},\"properties\":{}}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/email/webhooks/:webhook_id", async ({ request, params }) => {
-    if (request.method !== "DELETE") return undefined;
-    return new HttpResponse(null, { status: 204, headers: {} });
+  http.all("*/pages/comments", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/email/webhooks/:webhook_id", async ({ request, params }) => {
+  http.all("*/pages/comments", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"discussion_id\":\"sample\",\"id\":\"sample\",\"object\":\"comment\",\"rich_text\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/pages/search", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/pages/:page_id", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"created_time\":\"2024-01-02T03:04:05Z\",\"id\":\"sample\",\"in_trash\":true,\"last_edited_time\":\"2024-01-02T03:04:05Z\",\"object\":\"page\",\"parent\":{\"type\":\"workspace\"},\"properties\":{}}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/pages/:page_id", async ({ request, params }) => {
     if (request.method !== "PATCH") return undefined;
-    return new HttpResponse(null, { status: 200, headers: {} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"created_time\":\"2024-01-02T03:04:05Z\",\"id\":\"sample\",\"in_trash\":true,\"last_edited_time\":\"2024-01-02T03:04:05Z\",\"object\":\"page\",\"parent\":{\"type\":\"workspace\"},\"properties\":{}}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/email/webhooks/:webhook_id/deliveries", async ({ request, params }) => {
+  http.all("*/pages/:page_id/markdown", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"id\":\"sample\",\"markdown\":\"sample\",\"object\":\"page_markdown\",\"truncated\":true}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/email/webhooks/:webhook_id/deliveries/:delivery_id/replay", async ({ request, params }) => {
+  http.all("*/pages/:page_id/move", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse(null, { status: 200, headers: {} });
-  }),
-  http.all("*/email/webhooks/:webhook_id/replay", async ({ request, params }) => {
-    if (request.method !== "POST") return undefined;
-    return new HttpResponse(null, { status: 200, headers: {} });
-  }),
-  http.all("*/email/webhooks/:webhook_id/rotate-secret", async ({ request, params }) => {
-    if (request.method !== "POST") return undefined;
-    return new HttpResponse(null, { status: 200, headers: {} });
-  }),
-  http.all("*/schedule/booking-pages/:workspace/:event", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"bookingAvailable\":true,\"bookingUnavailableReason\":\"sample\",\"event\":{\"allowBookingViewSwitch\":true,\"bookingHorizonDays\":0,\"bookingQuestions\":[],\"bookingView\":\"month\",\"description\":\"sample\",\"durationMinutes\":0,\"location\":\"sample\",\"name\":\"sample\"},\"organizationLogo\":\"sample\",\"organizationName\":\"sample\",\"timezone\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"created_time\":\"2024-01-02T03:04:05Z\",\"id\":\"sample\",\"in_trash\":true,\"last_edited_time\":\"2024-01-02T03:04:05Z\",\"object\":\"page\",\"parent\":{\"type\":\"workspace\"},\"properties\":{}}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/bookings", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"hasMore\":true,\"items\":[],\"page\":0}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/schedule/bookings", async ({ request, params }) => {
-    if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"data\":{\"conferenceUrl\":\"https://example.com/\",\"end\":0,\"eventName\":\"sample\",\"id\":\"sample\",\"managementUrl\":\"https://example.com/\",\"name\":\"sample\",\"start\":0,\"state\":\"sample\",\"successRedirectUrl\":\"https://example.com/\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"hasMore\":true,\"items\":[],\"nextCursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/bookings/:id", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
@@ -471,37 +563,17 @@ export const handlers = [
     if (request.method !== "POST") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"revision\":1,\"state\":\"cancelling\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/bookings/:id/feedback", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"eligible\":true,\"rating\":1}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/schedule/bookings/:id/feedback", async ({ request, params }) => {
-    if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"data\":{\"rating\":1}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
   http.all("*/schedule/bookings/:id/management-link", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"url\":\"https://example.com/\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/bookings/:id/reschedule", async ({ request, params }) => {
-    if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"data\":{\"id\":\"sample\",\"revision\":0,\"state\":\"confirmed\"}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/schedule/bookings/:id/slots", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"slots\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/schedule/bookings/:id/status", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"conferenceUrl\":\"https://example.com/\",\"state\":\"sample\",\"successRedirectUrl\":\"https://example.com/\"}}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
   http.all("*/schedule/event-types", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/event-types", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"id\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse(null, { status: 200, headers: {} });
   }),
   http.all("*/schedule/event-types/:id", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
@@ -509,7 +581,7 @@ export const handlers = [
   }),
   http.all("*/schedule/event-types/:id", async ({ request, params }) => {
     if (request.method !== "PUT") return undefined;
-    return new HttpResponse("{\"id\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse(null, { status: 200, headers: {} });
   }),
   http.all("*/schedule/event-types/:id/private-links", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
@@ -525,15 +597,15 @@ export const handlers = [
   }),
   http.all("*/schedule/hosts/:actor", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"availability_schedules\":[],\"event_types\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"availability_schedules\":[],\"event_types\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/hosts/:actor/booking-limits", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"limits\":{},\"revision\":1,\"timezone\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"limits\":{},\"revision\":1,\"timezone\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/hosts/:actor/booking-limits", async ({ request, params }) => {
     if (request.method !== "PUT") return undefined;
-    return new HttpResponse("{\"limits\":{},\"revision\":1,\"timezone\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"limits\":{},\"revision\":1,\"timezone\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/hosts/:actor/insights", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
@@ -553,70 +625,74 @@ export const handlers = [
   }),
   http.all("*/schedule/notification-settings", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"enabled\":true,\"notifyHost\":true,\"projectId\":\"sample\",\"reminder1h\":true,\"reminder24h\":true,\"senderIdentityId\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"enabled\":true,\"notifyHost\":true,\"projectId\":\"sample\",\"senderIdentityId\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/notification-settings", async ({ request, params }) => {
     if (request.method !== "PUT") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"enabled\":true,\"notifyHost\":true,\"projectId\":\"sample\",\"reminder1h\":true,\"reminder24h\":true,\"senderIdentityId\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"enabled\":true,\"notifyHost\":true,\"projectId\":\"sample\",\"senderIdentityId\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/schedules", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[],\"page\":{\"limit\":0,\"next_cursor\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/schedules", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"id\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"date_overrides\":[],\"id\":\"sample\",\"name\":\"sample\",\"revision\":1,\"timezone\":\"sample\",\"weekly_intervals\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/schedules/:id", async ({ request, params }) => {
     if (request.method !== "DELETE") return undefined;
-    return new HttpResponse("{\"id\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"deleted\":true,\"id\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/schedules/:id", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"date_overrides\":[],\"id\":\"sample\",\"name\":\"sample\",\"revision\":1,\"timezone\":\"sample\",\"weekly_intervals\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"date_overrides\":[],\"id\":\"sample\",\"name\":\"sample\",\"revision\":1,\"timezone\":\"sample\",\"weekly_intervals\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/schedules/:id", async ({ request, params }) => {
     if (request.method !== "PUT") return undefined;
-    return new HttpResponse("{\"id\":\"sample\"}", { status: 200, headers: {"content-type":"application/json"} });
-  }),
-  http.all("*/schedule/slots", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"data\":{\"slots\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"date_overrides\":[],\"id\":\"sample\",\"name\":\"sample\",\"revision\":1,\"timezone\":\"sample\",\"weekly_intervals\":[]}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
   http.all("*/schedule/slots/diagnose", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"available\":true,\"blockers\":[],\"capacityBlockers\":[],\"checkedAt\":0,\"date\":\"2024-01-02\",\"limitations\":[],\"link\":\"sample\",\"start\":\"2024-01-02T03:04:05Z\",\"timezone\":\"sample\",\"verification\":\"complete\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/webhooks", async ({ request, params }) => {
+  http.all("*/webhooks", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/webhooks", async ({ request, params }) => {
+  http.all("*/webhooks", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"signingSecret\":\"sample\",\"subscription\":{\"createdAt\":\"2024-01-02T03:04:05Z\",\"eventTypes\":[\"schedule.booking.created\"],\"id\":\"sample\",\"status\":\"active\",\"updatedAt\":\"2024-01-02T03:04:05Z\",\"url\":\"https://example.com/\"}}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse(null, { status: 200, headers: {} });
   }),
-  http.all("*/schedule/webhooks/:id", async ({ request, params }) => {
+  http.all("*/webhooks/:id", async ({ request, params }) => {
+    if (request.method !== "DELETE") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{}}", { status: 200, headers: {"content-type":"application/json"} });
+  }),
+  http.all("*/webhooks/:id", async ({ request, params }) => {
+    if (request.method !== "GET") return undefined;
+    return new HttpResponse(null, { status: 200, headers: {} });
+  }),
+  http.all("*/webhooks/:id", async ({ request, params }) => {
     if (request.method !== "PATCH") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"createdAt\":\"2024-01-02T03:04:05Z\",\"eventTypes\":[\"schedule.booking.created\"],\"id\":\"sample\",\"status\":\"active\",\"updatedAt\":\"2024-01-02T03:04:05Z\",\"url\":\"https://example.com/\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse(null, { status: 200, headers: {} });
   }),
-  http.all("*/schedule/webhooks/:id/deliveries", async ({ request, params }) => {
+  http.all("*/webhooks/:id/deliveries", async ({ request, params }) => {
     if (request.method !== "GET") return undefined;
     return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/webhooks/:id/rotate-secret", async ({ request, params }) => {
+  http.all("*/webhooks/:id/deliveries/:delivery_id/replay", async ({ request, params }) => {
     if (request.method !== "POST") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"signingSecret\":\"sample\"}}", { status: 200, headers: {"content-type":"application/json"} });
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"attempts\":0,\"created_at\":\"2024-01-02T03:04:05Z\",\"event_id\":\"sample\",\"event_type\":\"sample\",\"id\":\"sample\",\"replay_count\":0,\"state\":\"pending\"}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/workflows", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":[]}", { status: 200, headers: {"content-type":"application/json"} });
+  http.all("*/webhooks/:id/replay", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
-  http.all("*/schedule/workflows/:id", async ({ request, params }) => {
-    if (request.method !== "GET") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"definition\":{},\"id\":\"sample\",\"name\":\"sample\",\"ownerUserId\":\"sample\",\"revision\":1,\"state\":\"draft\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  http.all("*/webhooks/:id/rotate-secret", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse(null, { status: 200, headers: {} });
   }),
-  http.all("*/schedule/workflows/:id/state", async ({ request, params }) => {
-    if (request.method !== "PUT") return undefined;
-    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{\"definition\":{},\"id\":\"sample\",\"name\":\"sample\",\"ownerUserId\":\"sample\",\"revision\":1,\"state\":\"draft\"}}", { status: 200, headers: {"content-type":"application/json"} });
+  http.all("*/webhooks/:id/test", async ({ request, params }) => {
+    if (request.method !== "POST") return undefined;
+    return new HttpResponse("{\"api_version\":\"sample\",\"data\":{}}", { status: 200, headers: {"content-type":"application/json"} });
   }),
 ];

@@ -8,7 +8,5 @@ export type ScheduleNotificationSettings = {
   enabled: boolean
   notifyHost: boolean
   projectId: string
-  reminder1h: boolean
-  reminder24h: boolean
   senderIdentityId: string
 }

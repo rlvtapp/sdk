@@ -5,15 +5,16 @@
  */
 
 export type WebhookDelivery = {
-  attempt_count: number
+  attempts: number
+  completed_at?: string | null
   created_at: string
   event_id: string
   event_type: string
   id: string
-  last_attempt_at?: string | null
   last_error?: string | null
+  last_response_status?: number | null
   next_attempt_at?: string | null
-  payload: unknown
-  state: string
+  replay_count: number
+  state: 'pending' | 'in_flight' | 'succeeded' | 'dead'
   [key: string]: unknown
 }

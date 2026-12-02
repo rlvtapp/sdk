@@ -5,14 +5,8 @@ defmodule RelevateSdk.Resources.Schedule.Chunk0000 do
 
   alias RelevateSdk.{API, Client}
 
-  @spec get_schedule_booking_page(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def get_schedule_booking_page(client, options \\ []), do: API.get_schedule_booking_page(client, options)
-
   @spec list_schedule_bookings(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def list_schedule_bookings(client, options \\ []), do: API.list_schedule_bookings(client, options)
-
-  @spec create_schedule_booking(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def create_schedule_booking(client, options \\ []), do: API.create_schedule_booking(client, options)
 
   @spec get_schedule_booking(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def get_schedule_booking(client, options \\ []), do: API.get_schedule_booking(client, options)
@@ -23,23 +17,8 @@ defmodule RelevateSdk.Resources.Schedule.Chunk0000 do
   @spec cancel_schedule_booking(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def cancel_schedule_booking(client, options \\ []), do: API.cancel_schedule_booking(client, options)
 
-  @spec get_schedule_booking_feedback(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def get_schedule_booking_feedback(client, options \\ []), do: API.get_schedule_booking_feedback(client, options)
-
-  @spec rate_schedule_booking(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def rate_schedule_booking(client, options \\ []), do: API.rate_schedule_booking(client, options)
-
   @spec create_schedule_booking_management_link(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def create_schedule_booking_management_link(client, options \\ []), do: API.create_schedule_booking_management_link(client, options)
-
-  @spec reschedule_schedule_booking(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def reschedule_schedule_booking(client, options \\ []), do: API.reschedule_schedule_booking(client, options)
-
-  @spec list_schedule_booking_slots(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def list_schedule_booking_slots(client, options \\ []), do: API.list_schedule_booking_slots(client, options)
-
-  @spec get_schedule_booking_status(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
-  def get_schedule_booking_status(client, options \\ []), do: API.get_schedule_booking_status(client, options)
 
   @spec list_schedule_event_types(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def list_schedule_event_types(client, options \\ []), do: API.list_schedule_event_types(client, options)
@@ -79,4 +58,25 @@ defmodule RelevateSdk.Resources.Schedule.Chunk0000 do
 
   @spec list_schedule_notification_history(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
   def list_schedule_notification_history(client, options \\ []), do: API.list_schedule_notification_history(client, options)
+
+  @spec list_schedule_notification_senders(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def list_schedule_notification_senders(client, options \\ []), do: API.list_schedule_notification_senders(client, options)
+
+  @spec get_schedule_notification_settings(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def get_schedule_notification_settings(client, options \\ []), do: API.get_schedule_notification_settings(client, options)
+
+  @spec save_schedule_notification_settings(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def save_schedule_notification_settings(client, options \\ []), do: API.save_schedule_notification_settings(client, options)
+
+  @spec list_schedule_schedules(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def list_schedule_schedules(client, options \\ []), do: API.list_schedule_schedules(client, options)
+
+  @spec create_schedule_availability(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def create_schedule_availability(client, options \\ []), do: API.create_schedule_availability(client, options)
+
+  @spec delete_schedule_availability(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def delete_schedule_availability(client, options \\ []), do: API.delete_schedule_availability(client, options)
+
+  @spec get_schedule_availability(Client.t(), keyword()) :: {:ok, term()} | {:error, term()}
+  def get_schedule_availability(client, options \\ []), do: API.get_schedule_availability(client, options)
 end

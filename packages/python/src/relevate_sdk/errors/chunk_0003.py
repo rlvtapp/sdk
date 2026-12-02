@@ -3,6 +3,276 @@ from __future__ import annotations
 from ..runtime import ApiError
 from ..models import *
 
+class ArchiveCrmRecordStatus503Error(ApiError):
+    """Declared 503 error response for `archiveCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus400Error(ApiError):
+    """Declared 400 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus401Error(ApiError):
+    """Declared 401 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus403Error(ApiError):
+    """Declared 403 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus404Error(ApiError):
+    """Declared 404 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus409Error(ApiError):
+    """Declared 409 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus413Error(ApiError):
+    """Declared 413 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus415Error(ApiError):
+    """Declared 415 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmRecordStatus503Error(ApiError):
+    """Declared 503 error response for `getCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus400Error(ApiError):
+    """Declared 400 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus401Error(ApiError):
+    """Declared 401 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus403Error(ApiError):
+    """Declared 403 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus404Error(ApiError):
+    """Declared 404 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus409Error(ApiError):
+    """Declared 409 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus413Error(ApiError):
+    """Declared 413 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus415Error(ApiError):
+    """Declared 415 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmRecordStatus503Error(ApiError):
+    """Declared 503 error response for `updateCrmRecord`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus400Error(ApiError):
+    """Declared 400 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus401Error(ApiError):
+    """Declared 401 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus403Error(ApiError):
+    """Declared 403 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus404Error(ApiError):
+    """Declared 404 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus409Error(ApiError):
+    """Declared 409 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus413Error(ApiError):
+    """Declared 413 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus415Error(ApiError):
+    """Declared 415 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmActivitiesStatus503Error(ApiError):
+    """Declared 503 error response for `listCrmActivities`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus400Error(ApiError):
+    """Declared 400 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus401Error(ApiError):
+    """Declared 401 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus403Error(ApiError):
+    """Declared 403 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus404Error(ApiError):
+    """Declared 404 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus409Error(ApiError):
+    """Declared 409 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus413Error(ApiError):
+    """Declared 413 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus415Error(ApiError):
+    """Declared 415 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmNotesStatus503Error(ApiError):
+    """Declared 503 error response for `listCrmNotes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus400Error(ApiError):
+    """Declared 400 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus401Error(ApiError):
+    """Declared 401 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus403Error(ApiError):
+    """Declared 403 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus404Error(ApiError):
+    """Declared 404 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus409Error(ApiError):
+    """Declared 409 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus413Error(ApiError):
+    """Declared 413 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus415Error(ApiError):
+    """Declared 415 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmNoteStatus503Error(ApiError):
+    """Declared 503 error response for `createCrmNote`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmTasksStatus400Error(ApiError):
+    """Declared 400 error response for `listCrmTasks`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmTasksStatus401Error(ApiError):
+    """Declared 401 error response for `listCrmTasks`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmTasksStatus403Error(ApiError):
+    """Declared 403 error response for `listCrmTasks`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmTasksStatus404Error(ApiError):
+    """Declared 404 error response for `listCrmTasks`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
 class ListCrmTasksStatus409Error(ApiError):
     """Declared 409 error response for `listCrmTasks`."""
 
@@ -333,274 +603,4 @@ class CheckEmailAuthStatus503Error(ApiError):
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailContactsStatus401Error(ApiError):
-    """Declared 401 error response for `listEmailContacts`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListEmailContactsStatus503Error(ApiError):
-    """Declared 503 error response for `listEmailContacts`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailContactStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailContactStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailContactStatus503Error(ApiError):
-    """Declared 503 error response for `createEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class QueryEmailContactsStatus401Error(ApiError):
-    """Declared 401 error response for `queryEmailContacts`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class QueryEmailContactsStatus422Error(ApiError):
-    """Declared 422 error response for `queryEmailContacts`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class QueryEmailContactsStatus503Error(ApiError):
-    """Declared 503 error response for `queryEmailContacts`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailContactStatus401Error(ApiError):
-    """Declared 401 error response for `deleteEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailContactStatus404Error(ApiError):
-    """Declared 404 error response for `deleteEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailContactStatus503Error(ApiError):
-    """Declared 503 error response for `deleteEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailContactStatus401Error(ApiError):
-    """Declared 401 error response for `getEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailContactStatus404Error(ApiError):
-    """Declared 404 error response for `getEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailContactStatus503Error(ApiError):
-    """Declared 503 error response for `getEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateEmailContactStatus401Error(ApiError):
-    """Declared 401 error response for `updateEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateEmailContactStatus404Error(ApiError):
-    """Declared 404 error response for `updateEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateEmailContactStatus422Error(ApiError):
-    """Declared 422 error response for `updateEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateEmailContactStatus503Error(ApiError):
-    """Declared 503 error response for `updateEmailContact`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListEmailDomainsStatus401Error(ApiError):
-    """Declared 401 error response for `listEmailDomains`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListEmailDomainsStatus503Error(ApiError):
-    """Declared 503 error response for `listEmailDomains`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailDomainStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailDomainStatus403Error(ApiError):
-    """Declared 403 error response for `createEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailDomainStatus409Error(ApiError):
-    """Declared 409 error response for `createEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailDomainStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateEmailDomainStatus503Error(ApiError):
-    """Declared 503 error response for `createEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailDomainStatus401Error(ApiError):
-    """Declared 401 error response for `deleteEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailDomainStatus403Error(ApiError):
-    """Declared 403 error response for `deleteEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailDomainStatus404Error(ApiError):
-    """Declared 404 error response for `deleteEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailDomainStatus409Error(ApiError):
-    """Declared 409 error response for `deleteEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class DeleteEmailDomainStatus503Error(ApiError):
-    """Declared 503 error response for `deleteEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailDomainStatus401Error(ApiError):
-    """Declared 401 error response for `getEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailDomainStatus404Error(ApiError):
-    """Declared 404 error response for `getEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetEmailDomainStatus503Error(ApiError):
-    """Declared 503 error response for `getEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus401Error(ApiError):
-    """Declared 401 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus403Error(ApiError):
-    """Declared 403 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus404Error(ApiError):
-    """Declared 404 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus409Error(ApiError):
-    """Declared 409 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus429Error(ApiError):
-    """Declared 429 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class VerifyEmailDomainStatus503Error(ApiError):
-    """Declared 503 error response for `verifyEmailDomain`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus401Error(ApiError):
-    """Declared 401 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus403Error(ApiError):
-    """Declared 403 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus409Error(ApiError):
-    """Declared 409 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus422Error(ApiError):
-    """Declared 422 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus429Error(ApiError):
-    """Declared 429 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class SendEmailStatus503Error(ApiError):
-    """Declared 503 error response for `sendEmail`."""
-
-    body: ErrorResponse
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-__all__ = ["ListCrmTasksStatus409Error","ListCrmTasksStatus413Error","ListCrmTasksStatus415Error","ListCrmTasksStatus503Error","CreateCrmTaskStatus400Error","CreateCrmTaskStatus401Error","CreateCrmTaskStatus403Error","CreateCrmTaskStatus404Error","CreateCrmTaskStatus409Error","CreateCrmTaskStatus413Error","CreateCrmTaskStatus415Error","CreateCrmTaskStatus503Error","DeleteCrmTaskStatus400Error","DeleteCrmTaskStatus401Error","DeleteCrmTaskStatus403Error","DeleteCrmTaskStatus404Error","DeleteCrmTaskStatus409Error","DeleteCrmTaskStatus413Error","DeleteCrmTaskStatus415Error","DeleteCrmTaskStatus503Error","GetCrmTaskStatus400Error","GetCrmTaskStatus401Error","GetCrmTaskStatus403Error","GetCrmTaskStatus404Error","GetCrmTaskStatus409Error","GetCrmTaskStatus413Error","GetCrmTaskStatus415Error","GetCrmTaskStatus503Error","UpdateCrmTaskStatus400Error","UpdateCrmTaskStatus401Error","UpdateCrmTaskStatus403Error","UpdateCrmTaskStatus404Error","UpdateCrmTaskStatus409Error","UpdateCrmTaskStatus413Error","UpdateCrmTaskStatus415Error","UpdateCrmTaskStatus503Error","ListEmailApiKeysStatus401Error","ListEmailApiKeysStatus403Error","ListEmailApiKeysStatus503Error","CreateEmailApiKeyStatus401Error","CreateEmailApiKeyStatus403Error","CreateEmailApiKeyStatus409Error","CreateEmailApiKeyStatus422Error","CreateEmailApiKeyStatus503Error","RevokeEmailApiKeyStatus401Error","RevokeEmailApiKeyStatus403Error","RevokeEmailApiKeyStatus404Error","RevokeEmailApiKeyStatus503Error","GetEmailAttachmentStatus401Error","GetEmailAttachmentStatus404Error","GetEmailAttachmentStatus409Error","GetEmailAttachmentStatus503Error","CheckEmailAuthStatus401Error","CheckEmailAuthStatus403Error","CheckEmailAuthStatus503Error","ListEmailContactsStatus401Error","ListEmailContactsStatus503Error","CreateEmailContactStatus401Error","CreateEmailContactStatus422Error","CreateEmailContactStatus503Error","QueryEmailContactsStatus401Error","QueryEmailContactsStatus422Error","QueryEmailContactsStatus503Error","DeleteEmailContactStatus401Error","DeleteEmailContactStatus404Error","DeleteEmailContactStatus503Error","GetEmailContactStatus401Error","GetEmailContactStatus404Error","GetEmailContactStatus503Error","UpdateEmailContactStatus401Error","UpdateEmailContactStatus404Error","UpdateEmailContactStatus422Error","UpdateEmailContactStatus503Error","ListEmailDomainsStatus401Error","ListEmailDomainsStatus503Error","CreateEmailDomainStatus401Error","CreateEmailDomainStatus403Error","CreateEmailDomainStatus409Error","CreateEmailDomainStatus422Error","CreateEmailDomainStatus503Error","DeleteEmailDomainStatus401Error","DeleteEmailDomainStatus403Error","DeleteEmailDomainStatus404Error","DeleteEmailDomainStatus409Error","DeleteEmailDomainStatus503Error","GetEmailDomainStatus401Error","GetEmailDomainStatus404Error","GetEmailDomainStatus503Error","VerifyEmailDomainStatus401Error","VerifyEmailDomainStatus403Error","VerifyEmailDomainStatus404Error","VerifyEmailDomainStatus409Error","VerifyEmailDomainStatus429Error","VerifyEmailDomainStatus503Error","SendEmailStatus401Error","SendEmailStatus403Error","SendEmailStatus409Error","SendEmailStatus422Error","SendEmailStatus429Error","SendEmailStatus503Error"]
+__all__ = ["ArchiveCrmRecordStatus503Error","GetCrmRecordStatus400Error","GetCrmRecordStatus401Error","GetCrmRecordStatus403Error","GetCrmRecordStatus404Error","GetCrmRecordStatus409Error","GetCrmRecordStatus413Error","GetCrmRecordStatus415Error","GetCrmRecordStatus503Error","UpdateCrmRecordStatus400Error","UpdateCrmRecordStatus401Error","UpdateCrmRecordStatus403Error","UpdateCrmRecordStatus404Error","UpdateCrmRecordStatus409Error","UpdateCrmRecordStatus413Error","UpdateCrmRecordStatus415Error","UpdateCrmRecordStatus503Error","ListCrmActivitiesStatus400Error","ListCrmActivitiesStatus401Error","ListCrmActivitiesStatus403Error","ListCrmActivitiesStatus404Error","ListCrmActivitiesStatus409Error","ListCrmActivitiesStatus413Error","ListCrmActivitiesStatus415Error","ListCrmActivitiesStatus503Error","ListCrmNotesStatus400Error","ListCrmNotesStatus401Error","ListCrmNotesStatus403Error","ListCrmNotesStatus404Error","ListCrmNotesStatus409Error","ListCrmNotesStatus413Error","ListCrmNotesStatus415Error","ListCrmNotesStatus503Error","CreateCrmNoteStatus400Error","CreateCrmNoteStatus401Error","CreateCrmNoteStatus403Error","CreateCrmNoteStatus404Error","CreateCrmNoteStatus409Error","CreateCrmNoteStatus413Error","CreateCrmNoteStatus415Error","CreateCrmNoteStatus503Error","ListCrmTasksStatus400Error","ListCrmTasksStatus401Error","ListCrmTasksStatus403Error","ListCrmTasksStatus404Error","ListCrmTasksStatus409Error","ListCrmTasksStatus413Error","ListCrmTasksStatus415Error","ListCrmTasksStatus503Error","CreateCrmTaskStatus400Error","CreateCrmTaskStatus401Error","CreateCrmTaskStatus403Error","CreateCrmTaskStatus404Error","CreateCrmTaskStatus409Error","CreateCrmTaskStatus413Error","CreateCrmTaskStatus415Error","CreateCrmTaskStatus503Error","DeleteCrmTaskStatus400Error","DeleteCrmTaskStatus401Error","DeleteCrmTaskStatus403Error","DeleteCrmTaskStatus404Error","DeleteCrmTaskStatus409Error","DeleteCrmTaskStatus413Error","DeleteCrmTaskStatus415Error","DeleteCrmTaskStatus503Error","GetCrmTaskStatus400Error","GetCrmTaskStatus401Error","GetCrmTaskStatus403Error","GetCrmTaskStatus404Error","GetCrmTaskStatus409Error","GetCrmTaskStatus413Error","GetCrmTaskStatus415Error","GetCrmTaskStatus503Error","UpdateCrmTaskStatus400Error","UpdateCrmTaskStatus401Error","UpdateCrmTaskStatus403Error","UpdateCrmTaskStatus404Error","UpdateCrmTaskStatus409Error","UpdateCrmTaskStatus413Error","UpdateCrmTaskStatus415Error","UpdateCrmTaskStatus503Error","ListEmailApiKeysStatus401Error","ListEmailApiKeysStatus403Error","ListEmailApiKeysStatus503Error","CreateEmailApiKeyStatus401Error","CreateEmailApiKeyStatus403Error","CreateEmailApiKeyStatus409Error","CreateEmailApiKeyStatus422Error","CreateEmailApiKeyStatus503Error","RevokeEmailApiKeyStatus401Error","RevokeEmailApiKeyStatus403Error","RevokeEmailApiKeyStatus404Error","RevokeEmailApiKeyStatus503Error","GetEmailAttachmentStatus401Error","GetEmailAttachmentStatus404Error","GetEmailAttachmentStatus409Error","GetEmailAttachmentStatus503Error","CheckEmailAuthStatus401Error","CheckEmailAuthStatus403Error","CheckEmailAuthStatus503Error"]

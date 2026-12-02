@@ -8,6 +8,7 @@ import (
 
 type ContactResponse struct {
 	APIVersion string `json:"api_version"`
+	Confirmation *json.RawMessage `json:"confirmation,omitempty"`
 	Data Contact `json:"data"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -16,6 +17,7 @@ func (model *ContactResponse) UnmarshalJSON(data []byte) error {
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"api_version")
+delete(fields,"confirmation")
 delete(fields,"data")
 for key,raw:=range fields {var value json.RawMessage;if err:=json.Unmarshal(raw,&value);err!=nil {return err};model.AdditionalProperties[key]=value}
 return nil

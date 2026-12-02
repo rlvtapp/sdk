@@ -7,14 +7,18 @@ import (
 )
 
 type ScheduleAvailabilityList struct {
+	APIVersion string `json:"api_version"`
 	Data []json.RawMessage `json:"data"`
+	Page map[string]any `json:"page"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
 func (model *ScheduleAvailabilityList) UnmarshalJSON(data []byte) error {
  type plain ScheduleAvailabilityList; var decoded plain; if err:=json.Unmarshal(data,&decoded);err!=nil {return err}; *model=ScheduleAvailabilityList(decoded)
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
 model.AdditionalProperties=map[string]json.RawMessage{}
+delete(fields,"api_version")
 delete(fields,"data")
+delete(fields,"page")
 for key,raw:=range fields {var value json.RawMessage;if err:=json.Unmarshal(raw,&value);err!=nil {return err};model.AdditionalProperties[key]=value}
 return nil
 }

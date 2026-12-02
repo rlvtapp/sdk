@@ -6,13 +6,12 @@
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
 import type { ScheduleHostBookingDetail } from '../ScheduleHostBookingDetail.js'
-import type { ScheduleManagedBookingResponse } from '../ScheduleManagedBookingResponse.js'
 
 export type GetScheduleBookingPath = {
   id: string
 }
 
-export type GetScheduleBookingStatus200 = ScheduleHostBookingDetail | ScheduleManagedBookingResponse
+export type GetScheduleBookingStatus200 = ScheduleHostBookingDetail
 
 export type GetScheduleBookingStatus400 = ScheduleApiError
 

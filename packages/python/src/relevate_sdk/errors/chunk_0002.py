@@ -3,6 +3,276 @@ from __future__ import annotations
 from ..runtime import ApiError
 from ..models import *
 
+class DeleteCrmObjectStatus404Error(ApiError):
+    """Declared 404 error response for `deleteCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectStatus409Error(ApiError):
+    """Declared 409 error response for `deleteCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectStatus413Error(ApiError):
+    """Declared 413 error response for `deleteCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectStatus415Error(ApiError):
+    """Declared 415 error response for `deleteCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectStatus503Error(ApiError):
+    """Declared 503 error response for `deleteCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus400Error(ApiError):
+    """Declared 400 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus401Error(ApiError):
+    """Declared 401 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus403Error(ApiError):
+    """Declared 403 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus404Error(ApiError):
+    """Declared 404 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus409Error(ApiError):
+    """Declared 409 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus413Error(ApiError):
+    """Declared 413 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus415Error(ApiError):
+    """Declared 415 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class GetCrmObjectStatus503Error(ApiError):
+    """Declared 503 error response for `getCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus400Error(ApiError):
+    """Declared 400 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus401Error(ApiError):
+    """Declared 401 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus403Error(ApiError):
+    """Declared 403 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus404Error(ApiError):
+    """Declared 404 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus409Error(ApiError):
+    """Declared 409 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus413Error(ApiError):
+    """Declared 413 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus415Error(ApiError):
+    """Declared 415 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class UpdateCrmObjectStatus503Error(ApiError):
+    """Declared 503 error response for `updateCrmObject`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus400Error(ApiError):
+    """Declared 400 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus401Error(ApiError):
+    """Declared 401 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus403Error(ApiError):
+    """Declared 403 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus404Error(ApiError):
+    """Declared 404 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus409Error(ApiError):
+    """Declared 409 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus413Error(ApiError):
+    """Declared 413 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus415Error(ApiError):
+    """Declared 415 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListCrmObjectAttributesStatus503Error(ApiError):
+    """Declared 503 error response for `listCrmObjectAttributes`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus400Error(ApiError):
+    """Declared 400 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus401Error(ApiError):
+    """Declared 401 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus403Error(ApiError):
+    """Declared 403 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus404Error(ApiError):
+    """Declared 404 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus409Error(ApiError):
+    """Declared 409 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus413Error(ApiError):
+    """Declared 413 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus415Error(ApiError):
+    """Declared 415 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateCrmObjectAttributeStatus503Error(ApiError):
+    """Declared 503 error response for `createCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus400Error(ApiError):
+    """Declared 400 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus401Error(ApiError):
+    """Declared 401 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus403Error(ApiError):
+    """Declared 403 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus404Error(ApiError):
+    """Declared 404 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus409Error(ApiError):
+    """Declared 409 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus413Error(ApiError):
+    """Declared 413 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus415Error(ApiError):
+    """Declared 415 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class DeleteCrmObjectAttributeStatus503Error(ApiError):
+    """Declared 503 error response for `deleteCrmObjectAttribute`."""
+
+    body: CrmApiError
+    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
 class UpdateCrmObjectAttributeStatus400Error(ApiError):
     """Declared 400 error response for `updateCrmObjectAttribute`."""
 
@@ -333,274 +603,4 @@ class ArchiveCrmRecordStatus415Error(ApiError):
     body: CrmApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ArchiveCrmRecordStatus503Error(ApiError):
-    """Declared 503 error response for `archiveCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus400Error(ApiError):
-    """Declared 400 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus401Error(ApiError):
-    """Declared 401 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus403Error(ApiError):
-    """Declared 403 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus404Error(ApiError):
-    """Declared 404 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus409Error(ApiError):
-    """Declared 409 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus413Error(ApiError):
-    """Declared 413 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus415Error(ApiError):
-    """Declared 415 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class GetCrmRecordStatus503Error(ApiError):
-    """Declared 503 error response for `getCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus400Error(ApiError):
-    """Declared 400 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus401Error(ApiError):
-    """Declared 401 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus403Error(ApiError):
-    """Declared 403 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus404Error(ApiError):
-    """Declared 404 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus409Error(ApiError):
-    """Declared 409 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus413Error(ApiError):
-    """Declared 413 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus415Error(ApiError):
-    """Declared 415 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class UpdateCrmRecordStatus503Error(ApiError):
-    """Declared 503 error response for `updateCrmRecord`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus400Error(ApiError):
-    """Declared 400 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus401Error(ApiError):
-    """Declared 401 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus403Error(ApiError):
-    """Declared 403 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus404Error(ApiError):
-    """Declared 404 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus409Error(ApiError):
-    """Declared 409 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus413Error(ApiError):
-    """Declared 413 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus415Error(ApiError):
-    """Declared 415 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmActivitiesStatus503Error(ApiError):
-    """Declared 503 error response for `listCrmActivities`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus400Error(ApiError):
-    """Declared 400 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus401Error(ApiError):
-    """Declared 401 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus403Error(ApiError):
-    """Declared 403 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus404Error(ApiError):
-    """Declared 404 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus409Error(ApiError):
-    """Declared 409 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus413Error(ApiError):
-    """Declared 413 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus415Error(ApiError):
-    """Declared 415 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmNotesStatus503Error(ApiError):
-    """Declared 503 error response for `listCrmNotes`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus400Error(ApiError):
-    """Declared 400 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus401Error(ApiError):
-    """Declared 401 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus403Error(ApiError):
-    """Declared 403 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus404Error(ApiError):
-    """Declared 404 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus409Error(ApiError):
-    """Declared 409 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus413Error(ApiError):
-    """Declared 413 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus415Error(ApiError):
-    """Declared 415 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class CreateCrmNoteStatus503Error(ApiError):
-    """Declared 503 error response for `createCrmNote`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmTasksStatus400Error(ApiError):
-    """Declared 400 error response for `listCrmTasks`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmTasksStatus401Error(ApiError):
-    """Declared 401 error response for `listCrmTasks`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmTasksStatus403Error(ApiError):
-    """Declared 403 error response for `listCrmTasks`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-class ListCrmTasksStatus404Error(ApiError):
-    """Declared 404 error response for `listCrmTasks`."""
-
-    body: CrmApiError
-    __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
-
-__all__ = ["UpdateCrmObjectAttributeStatus400Error","UpdateCrmObjectAttributeStatus401Error","UpdateCrmObjectAttributeStatus403Error","UpdateCrmObjectAttributeStatus404Error","UpdateCrmObjectAttributeStatus409Error","UpdateCrmObjectAttributeStatus413Error","UpdateCrmObjectAttributeStatus415Error","UpdateCrmObjectAttributeStatus503Error","PreviewCrmObjectDeletionStatus400Error","PreviewCrmObjectDeletionStatus401Error","PreviewCrmObjectDeletionStatus403Error","PreviewCrmObjectDeletionStatus404Error","PreviewCrmObjectDeletionStatus409Error","PreviewCrmObjectDeletionStatus413Error","PreviewCrmObjectDeletionStatus415Error","PreviewCrmObjectDeletionStatus503Error","GetCrmObjectQualityStatus400Error","GetCrmObjectQualityStatus401Error","GetCrmObjectQualityStatus403Error","GetCrmObjectQualityStatus404Error","GetCrmObjectQualityStatus409Error","GetCrmObjectQualityStatus413Error","GetCrmObjectQualityStatus415Error","GetCrmObjectQualityStatus503Error","ListCrmRecordsStatus400Error","ListCrmRecordsStatus401Error","ListCrmRecordsStatus403Error","ListCrmRecordsStatus404Error","ListCrmRecordsStatus409Error","ListCrmRecordsStatus413Error","ListCrmRecordsStatus415Error","ListCrmRecordsStatus503Error","CreateCrmRecordStatus400Error","CreateCrmRecordStatus401Error","CreateCrmRecordStatus403Error","CreateCrmRecordStatus404Error","CreateCrmRecordStatus409Error","CreateCrmRecordStatus413Error","CreateCrmRecordStatus415Error","CreateCrmRecordStatus503Error","UpsertCrmRecordStatus400Error","UpsertCrmRecordStatus401Error","UpsertCrmRecordStatus403Error","UpsertCrmRecordStatus404Error","UpsertCrmRecordStatus409Error","UpsertCrmRecordStatus413Error","UpsertCrmRecordStatus415Error","UpsertCrmRecordStatus503Error","ArchiveCrmRecordStatus400Error","ArchiveCrmRecordStatus401Error","ArchiveCrmRecordStatus403Error","ArchiveCrmRecordStatus404Error","ArchiveCrmRecordStatus409Error","ArchiveCrmRecordStatus413Error","ArchiveCrmRecordStatus415Error","ArchiveCrmRecordStatus503Error","GetCrmRecordStatus400Error","GetCrmRecordStatus401Error","GetCrmRecordStatus403Error","GetCrmRecordStatus404Error","GetCrmRecordStatus409Error","GetCrmRecordStatus413Error","GetCrmRecordStatus415Error","GetCrmRecordStatus503Error","UpdateCrmRecordStatus400Error","UpdateCrmRecordStatus401Error","UpdateCrmRecordStatus403Error","UpdateCrmRecordStatus404Error","UpdateCrmRecordStatus409Error","UpdateCrmRecordStatus413Error","UpdateCrmRecordStatus415Error","UpdateCrmRecordStatus503Error","ListCrmActivitiesStatus400Error","ListCrmActivitiesStatus401Error","ListCrmActivitiesStatus403Error","ListCrmActivitiesStatus404Error","ListCrmActivitiesStatus409Error","ListCrmActivitiesStatus413Error","ListCrmActivitiesStatus415Error","ListCrmActivitiesStatus503Error","ListCrmNotesStatus400Error","ListCrmNotesStatus401Error","ListCrmNotesStatus403Error","ListCrmNotesStatus404Error","ListCrmNotesStatus409Error","ListCrmNotesStatus413Error","ListCrmNotesStatus415Error","ListCrmNotesStatus503Error","CreateCrmNoteStatus400Error","CreateCrmNoteStatus401Error","CreateCrmNoteStatus403Error","CreateCrmNoteStatus404Error","CreateCrmNoteStatus409Error","CreateCrmNoteStatus413Error","CreateCrmNoteStatus415Error","CreateCrmNoteStatus503Error","ListCrmTasksStatus400Error","ListCrmTasksStatus401Error","ListCrmTasksStatus403Error","ListCrmTasksStatus404Error"]
+__all__ = ["DeleteCrmObjectStatus404Error","DeleteCrmObjectStatus409Error","DeleteCrmObjectStatus413Error","DeleteCrmObjectStatus415Error","DeleteCrmObjectStatus503Error","GetCrmObjectStatus400Error","GetCrmObjectStatus401Error","GetCrmObjectStatus403Error","GetCrmObjectStatus404Error","GetCrmObjectStatus409Error","GetCrmObjectStatus413Error","GetCrmObjectStatus415Error","GetCrmObjectStatus503Error","UpdateCrmObjectStatus400Error","UpdateCrmObjectStatus401Error","UpdateCrmObjectStatus403Error","UpdateCrmObjectStatus404Error","UpdateCrmObjectStatus409Error","UpdateCrmObjectStatus413Error","UpdateCrmObjectStatus415Error","UpdateCrmObjectStatus503Error","ListCrmObjectAttributesStatus400Error","ListCrmObjectAttributesStatus401Error","ListCrmObjectAttributesStatus403Error","ListCrmObjectAttributesStatus404Error","ListCrmObjectAttributesStatus409Error","ListCrmObjectAttributesStatus413Error","ListCrmObjectAttributesStatus415Error","ListCrmObjectAttributesStatus503Error","CreateCrmObjectAttributeStatus400Error","CreateCrmObjectAttributeStatus401Error","CreateCrmObjectAttributeStatus403Error","CreateCrmObjectAttributeStatus404Error","CreateCrmObjectAttributeStatus409Error","CreateCrmObjectAttributeStatus413Error","CreateCrmObjectAttributeStatus415Error","CreateCrmObjectAttributeStatus503Error","DeleteCrmObjectAttributeStatus400Error","DeleteCrmObjectAttributeStatus401Error","DeleteCrmObjectAttributeStatus403Error","DeleteCrmObjectAttributeStatus404Error","DeleteCrmObjectAttributeStatus409Error","DeleteCrmObjectAttributeStatus413Error","DeleteCrmObjectAttributeStatus415Error","DeleteCrmObjectAttributeStatus503Error","UpdateCrmObjectAttributeStatus400Error","UpdateCrmObjectAttributeStatus401Error","UpdateCrmObjectAttributeStatus403Error","UpdateCrmObjectAttributeStatus404Error","UpdateCrmObjectAttributeStatus409Error","UpdateCrmObjectAttributeStatus413Error","UpdateCrmObjectAttributeStatus415Error","UpdateCrmObjectAttributeStatus503Error","PreviewCrmObjectDeletionStatus400Error","PreviewCrmObjectDeletionStatus401Error","PreviewCrmObjectDeletionStatus403Error","PreviewCrmObjectDeletionStatus404Error","PreviewCrmObjectDeletionStatus409Error","PreviewCrmObjectDeletionStatus413Error","PreviewCrmObjectDeletionStatus415Error","PreviewCrmObjectDeletionStatus503Error","GetCrmObjectQualityStatus400Error","GetCrmObjectQualityStatus401Error","GetCrmObjectQualityStatus403Error","GetCrmObjectQualityStatus404Error","GetCrmObjectQualityStatus409Error","GetCrmObjectQualityStatus413Error","GetCrmObjectQualityStatus415Error","GetCrmObjectQualityStatus503Error","ListCrmRecordsStatus400Error","ListCrmRecordsStatus401Error","ListCrmRecordsStatus403Error","ListCrmRecordsStatus404Error","ListCrmRecordsStatus409Error","ListCrmRecordsStatus413Error","ListCrmRecordsStatus415Error","ListCrmRecordsStatus503Error","CreateCrmRecordStatus400Error","CreateCrmRecordStatus401Error","CreateCrmRecordStatus403Error","CreateCrmRecordStatus404Error","CreateCrmRecordStatus409Error","CreateCrmRecordStatus413Error","CreateCrmRecordStatus415Error","CreateCrmRecordStatus503Error","UpsertCrmRecordStatus400Error","UpsertCrmRecordStatus401Error","UpsertCrmRecordStatus403Error","UpsertCrmRecordStatus404Error","UpsertCrmRecordStatus409Error","UpsertCrmRecordStatus413Error","UpsertCrmRecordStatus415Error","UpsertCrmRecordStatus503Error","ArchiveCrmRecordStatus400Error","ArchiveCrmRecordStatus401Error","ArchiveCrmRecordStatus403Error","ArchiveCrmRecordStatus404Error","ArchiveCrmRecordStatus409Error","ArchiveCrmRecordStatus413Error","ArchiveCrmRecordStatus415Error"]

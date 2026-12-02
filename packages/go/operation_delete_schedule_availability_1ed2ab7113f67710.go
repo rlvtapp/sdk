@@ -163,7 +163,7 @@ func decodeDeleteScheduleAvailabilityError(requestError error) error {
 }
 
 // DeleteScheduleAvailability invokes DELETE /schedule/schedules/{id}.
-func (client *Client) DeleteScheduleAvailability(ctx context.Context, input *DeleteScheduleAvailabilityRequest) (*ScheduleSaveResult, error) {
+func (client *Client) DeleteScheduleAvailability(ctx context.Context, input *DeleteScheduleAvailabilityRequest) (*ScheduleDeleteResult, error) {
 	if input == nil {
 		input = &DeleteScheduleAvailabilityRequest{}
 	}
@@ -176,7 +176,7 @@ func (client *Client) DeleteScheduleAvailability(ctx context.Context, input *Del
 	if err != nil {
 		return nil, decodeDeleteScheduleAvailabilityError(err)
 	}
-	var response ScheduleSaveResult
+	var response ScheduleDeleteResult
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeDeleteScheduleAvailabilityError(err)
 	}

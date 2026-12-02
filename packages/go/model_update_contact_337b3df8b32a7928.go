@@ -8,9 +8,12 @@ import (
 
 type UpdateContact struct {
 	Attributes *map[string]any `json:"attributes,omitempty"`
+	Consent *json.RawMessage `json:"consent,omitempty"`
 	FirstName *string `json:"first_name,omitempty"`
 	LastName *string `json:"last_name,omitempty"`
 	Locale *string `json:"locale,omitempty"`
+	MarketingStatus *json.RawMessage `json:"marketing_status,omitempty"`
+	Topics *[]TopicChoice `json:"topics,omitempty"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 	poolsterNullFields map[string]bool
 }
@@ -22,11 +25,15 @@ if raw,ok:=fields["attributes"];ok && string(raw)=="null" {model.poolsterNullFie
 if raw,ok:=fields["first_name"];ok && string(raw)=="null" {model.poolsterNullFields["first_name"]=true}
 if raw,ok:=fields["last_name"];ok && string(raw)=="null" {model.poolsterNullFields["last_name"]=true}
 if raw,ok:=fields["locale"];ok && string(raw)=="null" {model.poolsterNullFields["locale"]=true}
+if raw,ok:=fields["topics"];ok && string(raw)=="null" {model.poolsterNullFields["topics"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"attributes")
+delete(fields,"consent")
 delete(fields,"first_name")
 delete(fields,"last_name")
 delete(fields,"locale")
+delete(fields,"marketing_status")
+delete(fields,"topics")
 for key,raw:=range fields {var value json.RawMessage;if err:=json.Unmarshal(raw,&value);err!=nil {return err};model.AdditionalProperties[key]=value}
 return nil
 }
@@ -38,5 +45,6 @@ if model.poolsterNullFields["attributes"] && model.Attributes==nil {fields["attr
 if model.poolsterNullFields["first_name"] && model.FirstName==nil {fields["first_name"]=json.RawMessage("null")}
 if model.poolsterNullFields["last_name"] && model.LastName==nil {fields["last_name"]=json.RawMessage("null")}
 if model.poolsterNullFields["locale"] && model.Locale==nil {fields["locale"]=json.RawMessage("null")}
+if model.poolsterNullFields["topics"] && model.Topics==nil {fields["topics"]=json.RawMessage("null")}
 return json.Marshal(fields)
 }

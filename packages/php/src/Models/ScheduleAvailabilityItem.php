@@ -13,6 +13,7 @@ final class ScheduleAvailabilityItem implements JsonSerializable
     private ?array $poolsterPresentFields = null;
 
     public function __construct(
+        public readonly string $apiVersion,
         public readonly mixed $data,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
@@ -22,8 +23,9 @@ final class ScheduleAvailabilityItem implements JsonSerializable
     public static function fromArray(array $data): self
     {
         $instance = new self(
+            apiVersion: (string) $data['api_version'],
             data: $data['data'],
-            additionalProperties: array_diff_key($data, array_fill_keys(['data'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['api_version', 'data'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -33,7 +35,7 @@ final class ScheduleAvailabilityItem implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['data'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['api_version', 'data'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -43,7 +45,8 @@ final class ScheduleAvailabilityItem implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['data'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['api_version', 'data'], true));
+        $value['api_version'] = $this->apiVersion;
         $value['data'] = $this->data;
         return (object) $value;
     }

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Relevate\Sdk\Resources;
 
 use Relevate\Sdk\Client;
+use Relevate\Sdk\Models\AddInboxAlias;
 use Relevate\Sdk\Models\AttachmentResponse;
 use Relevate\Sdk\Models\CreateInbox;
 use Relevate\Sdk\Models\ErrorResponse;
 use Relevate\Sdk\Models\ForwardRequest;
+use Relevate\Sdk\Models\InboxAliasResponse;
 use Relevate\Sdk\Models\InboxListResponse;
 use Relevate\Sdk\Models\InboxMessage;
 use Relevate\Sdk\Models\InboxResponse;
@@ -62,6 +64,16 @@ trait InboxesResourceOperations000
     public function getEmailInbox(string $inboxId): InboxResponse
     {
         return $this->client->getEmailInbox($inboxId);
+    }
+
+    public function addEmailInboxAlias(string $inboxId, AddInboxAlias $body): InboxAliasResponse
+    {
+        return $this->client->addEmailInboxAlias($inboxId, $body);
+    }
+
+    public function removeEmailInboxAlias(string $inboxId, string $aliasId): void
+    {
+        $this->client->removeEmailInboxAlias($inboxId, $aliasId);
     }
 
     public function sendEmailInboxMessage(string $inboxId, InboxMessage $body): void

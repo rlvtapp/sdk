@@ -15,6 +15,8 @@ import java.util.Map;
 
 public record ContactResponse(
         @JsonProperty("api_version") String apiVersion,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("confirmation") JsonNode confirmation,
         @JsonProperty("data") Contact data,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties
 ) {
@@ -22,10 +24,11 @@ public record ContactResponse(
     additionalProperties = additionalProperties == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(additionalProperties));
     
         if (additionalProperties.containsKey("api_version")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("confirmation")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("data")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public ContactResponse(String apiVersion, Contact data) {
-  this(apiVersion, data, Map.of());
+    public ContactResponse(String apiVersion, JsonNode confirmation, Contact data) {
+  this(apiVersion, confirmation, data, Map.of());
 
 }
 }

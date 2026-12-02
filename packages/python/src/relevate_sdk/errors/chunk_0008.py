@@ -3,586 +3,604 @@ from __future__ import annotations
 from ..runtime import ApiError
 from ..models import *
 
-class ListScheduleSchedulesStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleSchedules`."""
+class MovePageStatus400Error(ApiError):
+    """Declared 400 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus400Error(ApiError):
-    """Declared 400 error response for `createScheduleAvailability`."""
+class MovePageStatus401Error(ApiError):
+    """Declared 401 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus401Error(ApiError):
-    """Declared 401 error response for `createScheduleAvailability`."""
+class MovePageStatus403Error(ApiError):
+    """Declared 403 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus403Error(ApiError):
-    """Declared 403 error response for `createScheduleAvailability`."""
+class MovePageStatus404Error(ApiError):
+    """Declared 404 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus404Error(ApiError):
-    """Declared 404 error response for `createScheduleAvailability`."""
+class MovePageStatus409Error(ApiError):
+    """Declared 409 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus409Error(ApiError):
-    """Declared 409 error response for `createScheduleAvailability`."""
+class MovePageStatus413Error(ApiError):
+    """Declared 413 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus413Error(ApiError):
-    """Declared 413 error response for `createScheduleAvailability`."""
+class MovePageStatus415Error(ApiError):
+    """Declared 415 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus415Error(ApiError):
-    """Declared 415 error response for `createScheduleAvailability`."""
+class MovePageStatus429Error(ApiError):
+    """Declared 429 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus422Error(ApiError):
-    """Declared 422 error response for `createScheduleAvailability`."""
+class MovePageStatus503Error(ApiError):
+    """Declared 503 error response for `movePage`."""
 
-    body: ScheduleApiError
+    body: PagesApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleAvailabilityStatus503Error(ApiError):
-    """Declared 503 error response for `createScheduleAvailability`."""
+class ListScheduleBookingsStatus400Error(ApiError):
+    """Declared 400 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus400Error(ApiError):
-    """Declared 400 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus401Error(ApiError):
+    """Declared 401 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus401Error(ApiError):
-    """Declared 401 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus403Error(ApiError):
+    """Declared 403 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus403Error(ApiError):
-    """Declared 403 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus404Error(ApiError):
+    """Declared 404 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus404Error(ApiError):
-    """Declared 404 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus409Error(ApiError):
+    """Declared 409 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus409Error(ApiError):
-    """Declared 409 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus413Error(ApiError):
+    """Declared 413 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus413Error(ApiError):
-    """Declared 413 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus415Error(ApiError):
+    """Declared 415 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus415Error(ApiError):
-    """Declared 415 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus422Error(ApiError):
+    """Declared 422 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus422Error(ApiError):
-    """Declared 422 error response for `deleteScheduleAvailability`."""
+class ListScheduleBookingsStatus503Error(ApiError):
+    """Declared 503 error response for `listScheduleBookings`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteScheduleAvailabilityStatus503Error(ApiError):
-    """Declared 503 error response for `deleteScheduleAvailability`."""
+class GetScheduleBookingStatus400Error(ApiError):
+    """Declared 400 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus401Error(ApiError):
+    """Declared 401 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus401Error(ApiError):
-    """Declared 401 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus403Error(ApiError):
+    """Declared 403 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus403Error(ApiError):
-    """Declared 403 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus404Error(ApiError):
+    """Declared 404 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus404Error(ApiError):
-    """Declared 404 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus409Error(ApiError):
+    """Declared 409 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus409Error(ApiError):
-    """Declared 409 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus413Error(ApiError):
+    """Declared 413 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus413Error(ApiError):
-    """Declared 413 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus415Error(ApiError):
+    """Declared 415 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus415Error(ApiError):
-    """Declared 415 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus422Error(ApiError):
+    """Declared 422 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus422Error(ApiError):
-    """Declared 422 error response for `getScheduleAvailability`."""
+class GetScheduleBookingStatus503Error(ApiError):
+    """Declared 503 error response for `getScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleAvailabilityStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus400Error(ApiError):
+    """Declared 400 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus400Error(ApiError):
-    """Declared 400 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus401Error(ApiError):
+    """Declared 401 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus401Error(ApiError):
-    """Declared 401 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus403Error(ApiError):
+    """Declared 403 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus403Error(ApiError):
-    """Declared 403 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus404Error(ApiError):
+    """Declared 404 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus404Error(ApiError):
-    """Declared 404 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus409Error(ApiError):
+    """Declared 409 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus409Error(ApiError):
-    """Declared 409 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus413Error(ApiError):
+    """Declared 413 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus413Error(ApiError):
-    """Declared 413 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus415Error(ApiError):
+    """Declared 415 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus415Error(ApiError):
-    """Declared 415 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus422Error(ApiError):
+    """Declared 422 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus422Error(ApiError):
-    """Declared 422 error response for `replaceScheduleAvailability`."""
+class MarkScheduleBookingAttendanceStatus503Error(ApiError):
+    """Declared 503 error response for `markScheduleBookingAttendance`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleAvailabilityStatus503Error(ApiError):
-    """Declared 503 error response for `replaceScheduleAvailability`."""
+class CancelScheduleBookingStatus400Error(ApiError):
+    """Declared 400 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleSlotsStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleSlots`."""
+class CancelScheduleBookingStatus401Error(ApiError):
+    """Declared 401 error response for `cancelScheduleBooking`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleSlotsStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleSlots`."""
+class CancelScheduleBookingStatus403Error(ApiError):
+    """Declared 403 error response for `cancelScheduleBooking`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleSlotsStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleSlots`."""
+class CancelScheduleBookingStatus404Error(ApiError):
+    """Declared 404 error response for `cancelScheduleBooking`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus400Error(ApiError):
-    """Declared 400 error response for `diagnoseScheduleSlot`."""
+class CancelScheduleBookingStatus409Error(ApiError):
+    """Declared 409 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus401Error(ApiError):
-    """Declared 401 error response for `diagnoseScheduleSlot`."""
+class CancelScheduleBookingStatus413Error(ApiError):
+    """Declared 413 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus403Error(ApiError):
-    """Declared 403 error response for `diagnoseScheduleSlot`."""
+class CancelScheduleBookingStatus415Error(ApiError):
+    """Declared 415 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus404Error(ApiError):
-    """Declared 404 error response for `diagnoseScheduleSlot`."""
+class CancelScheduleBookingStatus422Error(ApiError):
+    """Declared 422 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus409Error(ApiError):
-    """Declared 409 error response for `diagnoseScheduleSlot`."""
+class CancelScheduleBookingStatus503Error(ApiError):
+    """Declared 503 error response for `cancelScheduleBooking`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus413Error(ApiError):
-    """Declared 413 error response for `diagnoseScheduleSlot`."""
+class CreateScheduleBookingManagementLinkStatus400Error(ApiError):
+    """Declared 400 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus415Error(ApiError):
-    """Declared 415 error response for `diagnoseScheduleSlot`."""
+class CreateScheduleBookingManagementLinkStatus401Error(ApiError):
+    """Declared 401 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus422Error(ApiError):
-    """Declared 422 error response for `diagnoseScheduleSlot`."""
+class CreateScheduleBookingManagementLinkStatus403Error(ApiError):
+    """Declared 403 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DiagnoseScheduleSlotStatus503Error(ApiError):
-    """Declared 503 error response for `diagnoseScheduleSlot`."""
+class CreateScheduleBookingManagementLinkStatus404Error(ApiError):
+    """Declared 404 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleWebhooks`."""
+class CreateScheduleBookingManagementLinkStatus409Error(ApiError):
+    """Declared 409 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleWebhooks`."""
+class CreateScheduleBookingManagementLinkStatus413Error(ApiError):
+    """Declared 413 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus403Error(ApiError):
-    """Declared 403 error response for `listScheduleWebhooks`."""
+class CreateScheduleBookingManagementLinkStatus415Error(ApiError):
+    """Declared 415 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleWebhooks`."""
+class CreateScheduleBookingManagementLinkStatus422Error(ApiError):
+    """Declared 422 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleWebhooks`."""
+class CreateScheduleBookingManagementLinkStatus503Error(ApiError):
+    """Declared 503 error response for `createScheduleBookingManagementLink`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus413Error(ApiError):
-    """Declared 413 error response for `listScheduleWebhooks`."""
+class ListScheduleEventTypesStatus400Error(ApiError):
+    """Declared 400 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus415Error(ApiError):
-    """Declared 415 error response for `listScheduleWebhooks`."""
+class ListScheduleEventTypesStatus401Error(ApiError):
+    """Declared 401 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus422Error(ApiError):
-    """Declared 422 error response for `listScheduleWebhooks`."""
+class ListScheduleEventTypesStatus403Error(ApiError):
+    """Declared 403 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhooksStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleWebhooks`."""
+class ListScheduleEventTypesStatus404Error(ApiError):
+    """Declared 404 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus400Error(ApiError):
-    """Declared 400 error response for `createScheduleWebhook`."""
+class ListScheduleEventTypesStatus409Error(ApiError):
+    """Declared 409 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus401Error(ApiError):
-    """Declared 401 error response for `createScheduleWebhook`."""
+class ListScheduleEventTypesStatus413Error(ApiError):
+    """Declared 413 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus403Error(ApiError):
-    """Declared 403 error response for `createScheduleWebhook`."""
+class ListScheduleEventTypesStatus415Error(ApiError):
+    """Declared 415 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus404Error(ApiError):
-    """Declared 404 error response for `createScheduleWebhook`."""
+class ListScheduleEventTypesStatus422Error(ApiError):
+    """Declared 422 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus409Error(ApiError):
-    """Declared 409 error response for `createScheduleWebhook`."""
+class ListScheduleEventTypesStatus503Error(ApiError):
+    """Declared 503 error response for `listScheduleEventTypes`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus413Error(ApiError):
-    """Declared 413 error response for `createScheduleWebhook`."""
+class CreateScheduleEventTypeStatus400Error(ApiError):
+    """Declared 400 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus415Error(ApiError):
-    """Declared 415 error response for `createScheduleWebhook`."""
+class CreateScheduleEventTypeStatus401Error(ApiError):
+    """Declared 401 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus422Error(ApiError):
-    """Declared 422 error response for `createScheduleWebhook`."""
+class CreateScheduleEventTypeStatus403Error(ApiError):
+    """Declared 403 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleWebhookStatus503Error(ApiError):
-    """Declared 503 error response for `createScheduleWebhook`."""
+class CreateScheduleEventTypeStatus404Error(ApiError):
+    """Declared 404 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus400Error(ApiError):
-    """Declared 400 error response for `updateScheduleWebhook`."""
+class CreateScheduleEventTypeStatus409Error(ApiError):
+    """Declared 409 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus401Error(ApiError):
-    """Declared 401 error response for `updateScheduleWebhook`."""
+class CreateScheduleEventTypeStatus413Error(ApiError):
+    """Declared 413 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus403Error(ApiError):
-    """Declared 403 error response for `updateScheduleWebhook`."""
+class CreateScheduleEventTypeStatus415Error(ApiError):
+    """Declared 415 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus404Error(ApiError):
-    """Declared 404 error response for `updateScheduleWebhook`."""
+class CreateScheduleEventTypeStatus422Error(ApiError):
+    """Declared 422 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus409Error(ApiError):
-    """Declared 409 error response for `updateScheduleWebhook`."""
+class CreateScheduleEventTypeStatus503Error(ApiError):
+    """Declared 503 error response for `createScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus413Error(ApiError):
-    """Declared 413 error response for `updateScheduleWebhook`."""
+class GetScheduleEventTypeStatus400Error(ApiError):
+    """Declared 400 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus415Error(ApiError):
-    """Declared 415 error response for `updateScheduleWebhook`."""
+class GetScheduleEventTypeStatus401Error(ApiError):
+    """Declared 401 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus422Error(ApiError):
-    """Declared 422 error response for `updateScheduleWebhook`."""
+class GetScheduleEventTypeStatus403Error(ApiError):
+    """Declared 403 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateScheduleWebhookStatus503Error(ApiError):
-    """Declared 503 error response for `updateScheduleWebhook`."""
+class GetScheduleEventTypeStatus404Error(ApiError):
+    """Declared 404 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleWebhookDeliveries`."""
+class GetScheduleEventTypeStatus409Error(ApiError):
+    """Declared 409 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleWebhookDeliveries`."""
+class GetScheduleEventTypeStatus413Error(ApiError):
+    """Declared 413 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus403Error(ApiError):
-    """Declared 403 error response for `listScheduleWebhookDeliveries`."""
+class GetScheduleEventTypeStatus415Error(ApiError):
+    """Declared 415 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleWebhookDeliveries`."""
+class GetScheduleEventTypeStatus422Error(ApiError):
+    """Declared 422 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleWebhookDeliveries`."""
+class GetScheduleEventTypeStatus503Error(ApiError):
+    """Declared 503 error response for `getScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus413Error(ApiError):
-    """Declared 413 error response for `listScheduleWebhookDeliveries`."""
+class ReplaceScheduleEventTypeStatus400Error(ApiError):
+    """Declared 400 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus415Error(ApiError):
-    """Declared 415 error response for `listScheduleWebhookDeliveries`."""
+class ReplaceScheduleEventTypeStatus401Error(ApiError):
+    """Declared 401 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus422Error(ApiError):
-    """Declared 422 error response for `listScheduleWebhookDeliveries`."""
+class ReplaceScheduleEventTypeStatus403Error(ApiError):
+    """Declared 403 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWebhookDeliveriesStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleWebhookDeliveries`."""
+class ReplaceScheduleEventTypeStatus404Error(ApiError):
+    """Declared 404 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus400Error(ApiError):
-    """Declared 400 error response for `rotateScheduleWebhookSecret`."""
+class ReplaceScheduleEventTypeStatus409Error(ApiError):
+    """Declared 409 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus401Error(ApiError):
-    """Declared 401 error response for `rotateScheduleWebhookSecret`."""
+class ReplaceScheduleEventTypeStatus413Error(ApiError):
+    """Declared 413 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus403Error(ApiError):
-    """Declared 403 error response for `rotateScheduleWebhookSecret`."""
+class ReplaceScheduleEventTypeStatus415Error(ApiError):
+    """Declared 415 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus404Error(ApiError):
-    """Declared 404 error response for `rotateScheduleWebhookSecret`."""
+class ReplaceScheduleEventTypeStatus422Error(ApiError):
+    """Declared 422 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus409Error(ApiError):
-    """Declared 409 error response for `rotateScheduleWebhookSecret`."""
+class ReplaceScheduleEventTypeStatus503Error(ApiError):
+    """Declared 503 error response for `replaceScheduleEventType`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus413Error(ApiError):
-    """Declared 413 error response for `rotateScheduleWebhookSecret`."""
+class ListSchedulePrivateLinksStatus400Error(ApiError):
+    """Declared 400 error response for `listSchedulePrivateLinks`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus415Error(ApiError):
-    """Declared 415 error response for `rotateScheduleWebhookSecret`."""
+class ListSchedulePrivateLinksStatus401Error(ApiError):
+    """Declared 401 error response for `listSchedulePrivateLinks`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus422Error(ApiError):
-    """Declared 422 error response for `rotateScheduleWebhookSecret`."""
+class ListSchedulePrivateLinksStatus403Error(ApiError):
+    """Declared 403 error response for `listSchedulePrivateLinks`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateScheduleWebhookSecretStatus503Error(ApiError):
-    """Declared 503 error response for `rotateScheduleWebhookSecret`."""
+class ListSchedulePrivateLinksStatus404Error(ApiError):
+    """Declared 404 error response for `listSchedulePrivateLinks`."""
 
     body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListSchedulePrivateLinksStatus409Error(ApiError):
+    """Declared 409 error response for `listSchedulePrivateLinks`."""
 
-class ListScheduleWorkflowsStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleWorkflows`."""
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListSchedulePrivateLinksStatus413Error(ApiError):
+    """Declared 413 error response for `listSchedulePrivateLinks`."""
 
-class ListScheduleWorkflowsStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleWorkflows`."""
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListSchedulePrivateLinksStatus415Error(ApiError):
+    """Declared 415 error response for `listSchedulePrivateLinks`."""
 
-class ListScheduleWorkflowsStatus403Error(ApiError):
-    """Declared 403 error response for `listScheduleWorkflows`."""
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWorkflowsStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleWorkflows`."""
+class ListSchedulePrivateLinksStatus422Error(ApiError):
+    """Declared 422 error response for `listSchedulePrivateLinks`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWorkflowsStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleWorkflows`."""
+class ListSchedulePrivateLinksStatus503Error(ApiError):
+    """Declared 503 error response for `listSchedulePrivateLinks`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleWorkflowsStatus413Error(ApiError):
-    """Declared 413 error response for `listScheduleWorkflows`."""
+class IssueSchedulePrivateLinkStatus400Error(ApiError):
+    """Declared 400 error response for `issueSchedulePrivateLink`."""
+
+    body: ScheduleApiError
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-__all__ = ["ListScheduleSchedulesStatus503Error","CreateScheduleAvailabilityStatus400Error","CreateScheduleAvailabilityStatus401Error","CreateScheduleAvailabilityStatus403Error","CreateScheduleAvailabilityStatus404Error","CreateScheduleAvailabilityStatus409Error","CreateScheduleAvailabilityStatus413Error","CreateScheduleAvailabilityStatus415Error","CreateScheduleAvailabilityStatus422Error","CreateScheduleAvailabilityStatus503Error","DeleteScheduleAvailabilityStatus400Error","DeleteScheduleAvailabilityStatus401Error","DeleteScheduleAvailabilityStatus403Error","DeleteScheduleAvailabilityStatus404Error","DeleteScheduleAvailabilityStatus409Error","DeleteScheduleAvailabilityStatus413Error","DeleteScheduleAvailabilityStatus415Error","DeleteScheduleAvailabilityStatus422Error","DeleteScheduleAvailabilityStatus503Error","GetScheduleAvailabilityStatus400Error","GetScheduleAvailabilityStatus401Error","GetScheduleAvailabilityStatus403Error","GetScheduleAvailabilityStatus404Error","GetScheduleAvailabilityStatus409Error","GetScheduleAvailabilityStatus413Error","GetScheduleAvailabilityStatus415Error","GetScheduleAvailabilityStatus422Error","GetScheduleAvailabilityStatus503Error","ReplaceScheduleAvailabilityStatus400Error","ReplaceScheduleAvailabilityStatus401Error","ReplaceScheduleAvailabilityStatus403Error","ReplaceScheduleAvailabilityStatus404Error","ReplaceScheduleAvailabilityStatus409Error","ReplaceScheduleAvailabilityStatus413Error","ReplaceScheduleAvailabilityStatus415Error","ReplaceScheduleAvailabilityStatus422Error","ReplaceScheduleAvailabilityStatus503Error","ListScheduleSlotsStatus400Error","ListScheduleSlotsStatus404Error","ListScheduleSlotsStatus503Error","DiagnoseScheduleSlotStatus400Error","DiagnoseScheduleSlotStatus401Error","DiagnoseScheduleSlotStatus403Error","DiagnoseScheduleSlotStatus404Error","DiagnoseScheduleSlotStatus409Error","DiagnoseScheduleSlotStatus413Error","DiagnoseScheduleSlotStatus415Error","DiagnoseScheduleSlotStatus422Error","DiagnoseScheduleSlotStatus503Error","ListScheduleWebhooksStatus400Error","ListScheduleWebhooksStatus401Error","ListScheduleWebhooksStatus403Error","ListScheduleWebhooksStatus404Error","ListScheduleWebhooksStatus409Error","ListScheduleWebhooksStatus413Error","ListScheduleWebhooksStatus415Error","ListScheduleWebhooksStatus422Error","ListScheduleWebhooksStatus503Error","CreateScheduleWebhookStatus400Error","CreateScheduleWebhookStatus401Error","CreateScheduleWebhookStatus403Error","CreateScheduleWebhookStatus404Error","CreateScheduleWebhookStatus409Error","CreateScheduleWebhookStatus413Error","CreateScheduleWebhookStatus415Error","CreateScheduleWebhookStatus422Error","CreateScheduleWebhookStatus503Error","UpdateScheduleWebhookStatus400Error","UpdateScheduleWebhookStatus401Error","UpdateScheduleWebhookStatus403Error","UpdateScheduleWebhookStatus404Error","UpdateScheduleWebhookStatus409Error","UpdateScheduleWebhookStatus413Error","UpdateScheduleWebhookStatus415Error","UpdateScheduleWebhookStatus422Error","UpdateScheduleWebhookStatus503Error","ListScheduleWebhookDeliveriesStatus400Error","ListScheduleWebhookDeliveriesStatus401Error","ListScheduleWebhookDeliveriesStatus403Error","ListScheduleWebhookDeliveriesStatus404Error","ListScheduleWebhookDeliveriesStatus409Error","ListScheduleWebhookDeliveriesStatus413Error","ListScheduleWebhookDeliveriesStatus415Error","ListScheduleWebhookDeliveriesStatus422Error","ListScheduleWebhookDeliveriesStatus503Error","RotateScheduleWebhookSecretStatus400Error","RotateScheduleWebhookSecretStatus401Error","RotateScheduleWebhookSecretStatus403Error","RotateScheduleWebhookSecretStatus404Error","RotateScheduleWebhookSecretStatus409Error","RotateScheduleWebhookSecretStatus413Error","RotateScheduleWebhookSecretStatus415Error","RotateScheduleWebhookSecretStatus422Error","RotateScheduleWebhookSecretStatus503Error","ListScheduleWorkflowsStatus400Error","ListScheduleWorkflowsStatus401Error","ListScheduleWorkflowsStatus403Error","ListScheduleWorkflowsStatus404Error","ListScheduleWorkflowsStatus409Error","ListScheduleWorkflowsStatus413Error"]
+__all__ = ["MovePageStatus400Error","MovePageStatus401Error","MovePageStatus403Error","MovePageStatus404Error","MovePageStatus409Error","MovePageStatus413Error","MovePageStatus415Error","MovePageStatus429Error","MovePageStatus503Error","ListScheduleBookingsStatus400Error","ListScheduleBookingsStatus401Error","ListScheduleBookingsStatus403Error","ListScheduleBookingsStatus404Error","ListScheduleBookingsStatus409Error","ListScheduleBookingsStatus413Error","ListScheduleBookingsStatus415Error","ListScheduleBookingsStatus422Error","ListScheduleBookingsStatus503Error","GetScheduleBookingStatus400Error","GetScheduleBookingStatus401Error","GetScheduleBookingStatus403Error","GetScheduleBookingStatus404Error","GetScheduleBookingStatus409Error","GetScheduleBookingStatus413Error","GetScheduleBookingStatus415Error","GetScheduleBookingStatus422Error","GetScheduleBookingStatus503Error","MarkScheduleBookingAttendanceStatus400Error","MarkScheduleBookingAttendanceStatus401Error","MarkScheduleBookingAttendanceStatus403Error","MarkScheduleBookingAttendanceStatus404Error","MarkScheduleBookingAttendanceStatus409Error","MarkScheduleBookingAttendanceStatus413Error","MarkScheduleBookingAttendanceStatus415Error","MarkScheduleBookingAttendanceStatus422Error","MarkScheduleBookingAttendanceStatus503Error","CancelScheduleBookingStatus400Error","CancelScheduleBookingStatus401Error","CancelScheduleBookingStatus403Error","CancelScheduleBookingStatus404Error","CancelScheduleBookingStatus409Error","CancelScheduleBookingStatus413Error","CancelScheduleBookingStatus415Error","CancelScheduleBookingStatus422Error","CancelScheduleBookingStatus503Error","CreateScheduleBookingManagementLinkStatus400Error","CreateScheduleBookingManagementLinkStatus401Error","CreateScheduleBookingManagementLinkStatus403Error","CreateScheduleBookingManagementLinkStatus404Error","CreateScheduleBookingManagementLinkStatus409Error","CreateScheduleBookingManagementLinkStatus413Error","CreateScheduleBookingManagementLinkStatus415Error","CreateScheduleBookingManagementLinkStatus422Error","CreateScheduleBookingManagementLinkStatus503Error","ListScheduleEventTypesStatus400Error","ListScheduleEventTypesStatus401Error","ListScheduleEventTypesStatus403Error","ListScheduleEventTypesStatus404Error","ListScheduleEventTypesStatus409Error","ListScheduleEventTypesStatus413Error","ListScheduleEventTypesStatus415Error","ListScheduleEventTypesStatus422Error","ListScheduleEventTypesStatus503Error","CreateScheduleEventTypeStatus400Error","CreateScheduleEventTypeStatus401Error","CreateScheduleEventTypeStatus403Error","CreateScheduleEventTypeStatus404Error","CreateScheduleEventTypeStatus409Error","CreateScheduleEventTypeStatus413Error","CreateScheduleEventTypeStatus415Error","CreateScheduleEventTypeStatus422Error","CreateScheduleEventTypeStatus503Error","GetScheduleEventTypeStatus400Error","GetScheduleEventTypeStatus401Error","GetScheduleEventTypeStatus403Error","GetScheduleEventTypeStatus404Error","GetScheduleEventTypeStatus409Error","GetScheduleEventTypeStatus413Error","GetScheduleEventTypeStatus415Error","GetScheduleEventTypeStatus422Error","GetScheduleEventTypeStatus503Error","ReplaceScheduleEventTypeStatus400Error","ReplaceScheduleEventTypeStatus401Error","ReplaceScheduleEventTypeStatus403Error","ReplaceScheduleEventTypeStatus404Error","ReplaceScheduleEventTypeStatus409Error","ReplaceScheduleEventTypeStatus413Error","ReplaceScheduleEventTypeStatus415Error","ReplaceScheduleEventTypeStatus422Error","ReplaceScheduleEventTypeStatus503Error","ListSchedulePrivateLinksStatus400Error","ListSchedulePrivateLinksStatus401Error","ListSchedulePrivateLinksStatus403Error","ListSchedulePrivateLinksStatus404Error","ListSchedulePrivateLinksStatus409Error","ListSchedulePrivateLinksStatus413Error","ListSchedulePrivateLinksStatus415Error","ListSchedulePrivateLinksStatus422Error","ListSchedulePrivateLinksStatus503Error","IssueSchedulePrivateLinkStatus400Error"]

@@ -6,7 +6,5 @@ type ScheduleNotificationSettings struct {
 	Enabled bool `json:"enabled"`
 	NotifyHost bool `json:"notifyHost"`
 	ProjectID string `json:"projectId"`
-	Reminder1h bool `json:"reminder1h"`
-	Reminder24h bool `json:"reminder24h"`
 	SenderIdentityID string `json:"senderIdentityId"`
 }

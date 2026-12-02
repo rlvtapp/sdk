@@ -60,6 +60,16 @@ public class InboxesResourcePart000 {
         return client.getEmailInbox(input);
     }
 
+    public InboxAliasResponse addEmailInboxAlias(Client.AddEmailInboxAliasRequest input) {
+  
+        return client.addEmailInboxAlias(input);
+    }
+
+    public void removeEmailInboxAlias(Client.RemoveEmailInboxAliasRequest input) {
+  
+        client.removeEmailInboxAlias(input);
+    }
+
     public void sendEmailInboxMessage(Client.SendEmailInboxMessageRequest input) {
   
         client.sendEmailInboxMessage(input);

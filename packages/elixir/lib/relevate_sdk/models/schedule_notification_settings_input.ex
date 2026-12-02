@@ -4,15 +4,13 @@ defmodule RelevateSdk.Models.ScheduleNotificationSettingsInput do
   @moduledoc "Generated model for ScheduleNotificationSettingsInput."
   alias RelevateSdk.JSON
 
-  @enforce_keys [:enabled, :project_id, :reminder1h, :reminder24h, :sender_identity_id]
-  defstruct [:enabled, :notify_host, :project_id, :reminder1h, :reminder24h, :sender_identity_id, poolster_present_fields: nil]
+  @enforce_keys [:enabled, :project_id, :sender_identity_id]
+  defstruct [:enabled, :notify_host, :project_id, :sender_identity_id, poolster_present_fields: nil]
 
   @type t :: %__MODULE__{
     enabled: boolean(),
     notify_host: boolean() | nil,
     project_id: String.t(),
-    reminder1h: boolean(),
-    reminder24h: boolean(),
     sender_identity_id: String.t(),
     poolster_present_fields: [String.t()] | nil,
   }
@@ -23,11 +21,9 @@ defmodule RelevateSdk.Models.ScheduleNotificationSettingsInput do
       {"enabled", model.enabled},
       {"notifyHost", model.notify_host},
       {"projectId", model.project_id},
-      {"reminder1h", model.reminder1h},
-      {"reminder24h", model.reminder24h},
       {"senderIdentityId", model.sender_identity_id},
     ]
-    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["enabled", "projectId", "reminder1h", "reminder24h", "senderIdentityId"] and key not in (model.poolster_present_fields || []) end)
+    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["enabled", "projectId", "senderIdentityId"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
   end
 
@@ -35,7 +31,7 @@ defmodule RelevateSdk.Models.ScheduleNotificationSettingsInput do
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["enabled", "notifyHost", "projectId", "reminder1h", "reminder24h", "senderIdentityId"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["enabled", "notifyHost", "projectId", "senderIdentityId"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -45,8 +41,6 @@ defmodule RelevateSdk.Models.ScheduleNotificationSettingsInput do
       enabled: Map.get(map, "enabled"),
       notify_host: Map.get(map, "notifyHost"),
       project_id: Map.get(map, "projectId"),
-      reminder1h: Map.get(map, "reminder1h"),
-      reminder24h: Map.get(map, "reminder24h"),
       sender_identity_id: Map.get(map, "senderIdentityId"),
       poolster_present_fields: Map.keys(map),
     }

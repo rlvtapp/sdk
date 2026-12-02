@@ -42,6 +42,7 @@ export type ScheduleEventType = {
 }
   description: string
   duration_minutes: number
+  host_handle?: string | null
   id: string
   max_active_bookings_per_booker?: number | null
   minimum_notice_minutes: number

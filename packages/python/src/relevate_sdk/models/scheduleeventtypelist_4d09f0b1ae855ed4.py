@@ -13,15 +13,19 @@ if TYPE_CHECKING:
 
 @dataclass
 class ScheduleEventTypeList:
+    api_version: str
     data: list[dict[str, Any]]
+    page: dict[str, Any]
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "ScheduleEventTypeList":
         instance = cls(
+            api_version=value["api_version"],
             data=decode_model_value(value["data"], ("array", None)),
-            additional_properties={key: item for key, item in value.items() if key not in ["data"]},
+            page=decode_model_value(value["page"], ("object", {"limit": None, "next_cursor": None})),
+            additional_properties={key: item for key, item in value.items() if key not in ["api_version", "data", "page"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

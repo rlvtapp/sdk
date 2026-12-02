@@ -4,8 +4,11 @@
  * Source: text content
  */
 
+import type { InboxAlias } from './InboxAlias.js'
+
 export type Inbox = {
   address: string
+  aliases: InboxAlias[]
   can_send: boolean
   created_at: string
   created_via: string

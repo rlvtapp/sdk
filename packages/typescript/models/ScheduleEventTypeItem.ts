@@ -7,6 +7,7 @@
 import type { ScheduleEventType } from './ScheduleEventType.js'
 
 export type ScheduleEventTypeItem = {
+  api_version: string
   data: ScheduleEventType & {
   host_id?: string
   [key: string]: unknown

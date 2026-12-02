@@ -5,14 +5,14 @@
  */
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
+import type { ScheduleAvailabilityItem } from '../ScheduleAvailabilityItem.js'
 import type { ScheduleAvailabilityUpdate } from '../ScheduleAvailabilityUpdate.js'
-import type { ScheduleSaveResult } from '../ScheduleSaveResult.js'
 
 export type ReplaceScheduleAvailabilityPath = {
   id: string
 }
 
-export type ReplaceScheduleAvailabilityStatus200 = ScheduleSaveResult
+export type ReplaceScheduleAvailabilityStatus200 = ScheduleAvailabilityItem
 
 export type ReplaceScheduleAvailabilityStatus400 = ScheduleApiError
 

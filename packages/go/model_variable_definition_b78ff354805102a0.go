@@ -8,7 +8,6 @@ import (
 
 type VariableDefinition struct {
 	Description *string `json:"description,omitempty"`
-	Example *string `json:"example,omitempty"`
 	Fallback *string `json:"fallback,omitempty"`
 	Name string `json:"name"`
 	Required *bool `json:"required,omitempty"`
@@ -21,11 +20,9 @@ func (model *VariableDefinition) UnmarshalJSON(data []byte) error {
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
 model.poolsterNullFields=map[string]bool{}
 if raw,ok:=fields["description"];ok && string(raw)=="null" {model.poolsterNullFields["description"]=true}
-if raw,ok:=fields["example"];ok && string(raw)=="null" {model.poolsterNullFields["example"]=true}
 if raw,ok:=fields["fallback"];ok && string(raw)=="null" {model.poolsterNullFields["fallback"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"description")
-delete(fields,"example")
 delete(fields,"fallback")
 delete(fields,"name")
 delete(fields,"required")
@@ -38,7 +35,6 @@ func (model VariableDefinition) MarshalJSON() ([]byte,error) {
 for key,value:=range model.AdditionalProperties {if _,exists:=fields[key];exists {continue};raw,err:=json.Marshal(value);if err!=nil {return nil,err};fields[key]=raw}
 
 if model.poolsterNullFields["description"] && model.Description==nil {fields["description"]=json.RawMessage("null")}
-if model.poolsterNullFields["example"] && model.Example==nil {fields["example"]=json.RawMessage("null")}
 if model.poolsterNullFields["fallback"] && model.Fallback==nil {fields["fallback"]=json.RawMessage("null")}
 return json.Marshal(fields)
 }

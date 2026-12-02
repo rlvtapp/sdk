@@ -39,6 +39,12 @@ public sealed partial class InboxesResource
     /// <summary>Invokes GET /email/inboxes/{inbox_id}.</summary>
     public Task<InboxResponse> GetEmailInboxAsync(string inboxId, CancellationToken cancellationToken = default) => _client.GetEmailInboxAsync(inboxId, cancellationToken);
 
+    /// <summary>Invokes POST /email/inboxes/{inbox_id}/aliases.</summary>
+    public Task<InboxAliasResponse> AddEmailInboxAliasAsync(string inboxId, AddInboxAlias body, CancellationToken cancellationToken = default) => _client.AddEmailInboxAliasAsync(inboxId, body, cancellationToken);
+
+    /// <summary>Invokes DELETE /email/inboxes/{inbox_id}/aliases/{alias_id}.</summary>
+    public Task RemoveEmailInboxAliasAsync(string inboxId, string aliasId, CancellationToken cancellationToken = default) => _client.RemoveEmailInboxAliasAsync(inboxId, aliasId, cancellationToken);
+
     /// <summary>Invokes POST /email/inboxes/{inbox_id}/messages.</summary>
     public Task SendEmailInboxMessageAsync(string inboxId, InboxMessage body, CancellationToken cancellationToken = default) => _client.SendEmailInboxMessageAsync(inboxId, body, cancellationToken);
 

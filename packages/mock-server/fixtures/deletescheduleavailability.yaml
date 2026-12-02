@@ -8,4 +8,4 @@ then:
   header:
     - name: 'content-type'
       value: 'application/json'
-  json_body: '{"id":"mock"}'
+  json_body: '{"api_version":"mock","data":{"deleted":true,"id":"mock"}}'

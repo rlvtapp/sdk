@@ -7,15 +7,16 @@ import (
 )
 
 type WebhookDelivery struct {
-	AttemptCount int64 `json:"attempt_count"`
+	Attempts int64 `json:"attempts"`
+	CompletedAt *string `json:"completed_at,omitempty"`
 	CreatedAt string `json:"created_at"`
 	EventID string `json:"event_id"`
 	EventType string `json:"event_type"`
 	ID string `json:"id"`
-	LastAttemptAt *string `json:"last_attempt_at,omitempty"`
 	LastError *string `json:"last_error,omitempty"`
+	LastResponseStatus *int64 `json:"last_response_status,omitempty"`
 	NextAttemptAt *string `json:"next_attempt_at,omitempty"`
-	Payload any `json:"payload"`
+	ReplayCount int64 `json:"replay_count"`
 	State string `json:"state"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 	poolsterNullFields map[string]bool
@@ -24,19 +25,21 @@ func (model *WebhookDelivery) UnmarshalJSON(data []byte) error {
  type plain WebhookDelivery; var decoded plain; if err:=json.Unmarshal(data,&decoded);err!=nil {return err}; *model=WebhookDelivery(decoded)
  var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
 model.poolsterNullFields=map[string]bool{}
-if raw,ok:=fields["last_attempt_at"];ok && string(raw)=="null" {model.poolsterNullFields["last_attempt_at"]=true}
+if raw,ok:=fields["completed_at"];ok && string(raw)=="null" {model.poolsterNullFields["completed_at"]=true}
 if raw,ok:=fields["last_error"];ok && string(raw)=="null" {model.poolsterNullFields["last_error"]=true}
+if raw,ok:=fields["last_response_status"];ok && string(raw)=="null" {model.poolsterNullFields["last_response_status"]=true}
 if raw,ok:=fields["next_attempt_at"];ok && string(raw)=="null" {model.poolsterNullFields["next_attempt_at"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
-delete(fields,"attempt_count")
+delete(fields,"attempts")
+delete(fields,"completed_at")
 delete(fields,"created_at")
 delete(fields,"event_id")
 delete(fields,"event_type")
 delete(fields,"id")
-delete(fields,"last_attempt_at")
 delete(fields,"last_error")
+delete(fields,"last_response_status")
 delete(fields,"next_attempt_at")
-delete(fields,"payload")
+delete(fields,"replay_count")
 delete(fields,"state")
 for key,raw:=range fields {var value json.RawMessage;if err:=json.Unmarshal(raw,&value);err!=nil {return err};model.AdditionalProperties[key]=value}
 return nil
@@ -45,8 +48,9 @@ func (model WebhookDelivery) MarshalJSON() ([]byte,error) {
  type plain WebhookDelivery;encoded,err:=json.Marshal(plain(model));if err!=nil {return nil,err};var fields map[string]json.RawMessage;if err:=json.Unmarshal(encoded,&fields);err!=nil {return nil,err}
 for key,value:=range model.AdditionalProperties {if _,exists:=fields[key];exists {continue};raw,err:=json.Marshal(value);if err!=nil {return nil,err};fields[key]=raw}
 
-if model.poolsterNullFields["last_attempt_at"] && model.LastAttemptAt==nil {fields["last_attempt_at"]=json.RawMessage("null")}
+if model.poolsterNullFields["completed_at"] && model.CompletedAt==nil {fields["completed_at"]=json.RawMessage("null")}
 if model.poolsterNullFields["last_error"] && model.LastError==nil {fields["last_error"]=json.RawMessage("null")}
+if model.poolsterNullFields["last_response_status"] && model.LastResponseStatus==nil {fields["last_response_status"]=json.RawMessage("null")}
 if model.poolsterNullFields["next_attempt_at"] && model.NextAttemptAt==nil {fields["next_attempt_at"]=json.RawMessage("null")}
 return json.Marshal(fields)
 }

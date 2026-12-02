@@ -8,4 +8,4 @@ then:
   header:
     - name: 'content-type'
       value: 'application/json'
-  json_body: '{"id":"mock"}'
+  json_body: '{"api_version":"mock","data":{"date_overrides":[{"intervals":[{"end_minute":0,"start_minute":0}],"local_date":"2020-01-01"}],"host_id":"mock","id":"mock","is_default":false,"name":"mock","revision":0,"timezone":"mock","weekly_intervals":[{"end_minute":0,"start_minute":0,"weekday":0}]}}'

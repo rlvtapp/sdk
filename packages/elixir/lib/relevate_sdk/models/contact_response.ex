@@ -5,10 +5,11 @@ defmodule RelevateSdk.Models.ContactResponse do
   alias RelevateSdk.JSON
 
   @enforce_keys [:api_version, :data]
-  defstruct [:api_version, :data, poolster_present_fields: nil, additional_properties: %{}]
+  defstruct [:api_version, :confirmation, :data, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     api_version: String.t(),
+    confirmation: nil | RelevateSdk.Models.ContactConfirmation.t() | nil,
     data: RelevateSdk.Models.Contact.t(),
     poolster_present_fields: [String.t()] | nil,
     additional_properties: map(),
@@ -18,18 +19,19 @@ defmodule RelevateSdk.Models.ContactResponse do
   def to_map(model) do
     [
       {"api_version", model.api_version},
+      {"confirmation", model.confirmation},
       {"data", model.data},
     ]
     |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["api_version", "data"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["api_version", "data"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["api_version", "confirmation", "data"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["api_version", "data"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["api_version", "confirmation", "data"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -37,9 +39,10 @@ defmodule RelevateSdk.Models.ContactResponse do
   def from_map(map) when is_map(map) do
     %__MODULE__{
       api_version: Map.get(map, "api_version"),
+      confirmation: Map.get(map, "confirmation"),
       data: case Map.get(map, "data") do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.Contact.from_map(map); other -> other end,
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["api_version", "data"]),
+      additional_properties: Map.drop(map, ["api_version", "confirmation", "data"]),
     }
   end
   def from_map(value), do: value

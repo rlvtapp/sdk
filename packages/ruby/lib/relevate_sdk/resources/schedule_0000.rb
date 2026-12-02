@@ -5,16 +5,8 @@ module RelevateSdk
       @client = client
     end
 
-    def get_schedule_booking_page(workspace:, event:, invite: nil, request_options: nil)
-      @client.get_schedule_booking_page(workspace: workspace, event: event, invite: invite, request_options: request_options)
-    end
-
-    def list_schedule_bookings(host_id: nil, period: nil, state: nil, page: nil, request_options: nil)
-      @client.list_schedule_bookings(host_id: host_id, period: period, state: state, page: page, request_options: request_options)
-    end
-
-    def create_schedule_booking(idempotency_key:, body:, request_options: nil)
-      @client.create_schedule_booking(idempotency_key: idempotency_key, body: body, request_options: request_options)
+    def list_schedule_bookings(host_id: nil, period: nil, state: nil, limit: nil, after: nil, request_options: nil)
+      @client.list_schedule_bookings(host_id: host_id, period: period, state: state, limit: limit, after: after, request_options: request_options)
     end
 
     def get_schedule_booking(id:, request_options: nil)
@@ -29,32 +21,12 @@ module RelevateSdk
       @client.cancel_schedule_booking(id: id, body: body, request_options: request_options)
     end
 
-    def get_schedule_booking_feedback(id:, request_options: nil)
-      @client.get_schedule_booking_feedback(id: id, request_options: request_options)
-    end
-
-    def rate_schedule_booking(id:, body:, request_options: nil)
-      @client.rate_schedule_booking(id: id, body: body, request_options: request_options)
-    end
-
     def create_schedule_booking_management_link(id:, request_options: nil)
       @client.create_schedule_booking_management_link(id: id, request_options: request_options)
     end
 
-    def reschedule_schedule_booking(id:, body:, request_options: nil)
-      @client.reschedule_schedule_booking(id: id, body: body, request_options: request_options)
-    end
-
-    def list_schedule_booking_slots(id:, date:, request_options: nil)
-      @client.list_schedule_booking_slots(id: id, date: date, request_options: request_options)
-    end
-
-    def get_schedule_booking_status(id:, workspace:, event:, request_options: nil)
-      @client.get_schedule_booking_status(id: id, workspace: workspace, event: event, request_options: request_options)
-    end
-
-    def list_schedule_event_types(host_id: nil, request_options: nil)
-      @client.list_schedule_event_types(host_id: host_id, request_options: request_options)
+    def list_schedule_event_types(host_id: nil, limit: nil, after: nil, request_options: nil)
+      @client.list_schedule_event_types(host_id: host_id, limit: limit, after: after, request_options: request_options)
     end
 
     def create_schedule_event_type(body:, request_options: nil)
@@ -117,8 +89,8 @@ module RelevateSdk
       @client.save_schedule_notification_settings(body: body, request_options: request_options)
     end
 
-    def list_schedule_schedules(host_id: nil, request_options: nil)
-      @client.list_schedule_schedules(host_id: host_id, request_options: request_options)
+    def list_schedule_schedules(host_id: nil, limit: nil, after: nil, request_options: nil)
+      @client.list_schedule_schedules(host_id: host_id, limit: limit, after: after, request_options: request_options)
     end
 
     def create_schedule_availability(body:, request_options: nil)
@@ -137,44 +109,8 @@ module RelevateSdk
       @client.replace_schedule_availability(id: id, body: body, request_options: request_options)
     end
 
-    def list_schedule_slots(workspace:, event:, date:, timezone:, invite: nil, request_options: nil)
-      @client.list_schedule_slots(workspace: workspace, event: event, date: date, timezone: timezone, invite: invite, request_options: request_options)
-    end
-
     def diagnose_schedule_slot(body:, request_options: nil)
       @client.diagnose_schedule_slot(body: body, request_options: request_options)
-    end
-
-    def list_schedule_webhooks(request_options: nil)
-      @client.list_schedule_webhooks(request_options: request_options)
-    end
-
-    def create_schedule_webhook(body:, request_options: nil)
-      @client.create_schedule_webhook(body: body, request_options: request_options)
-    end
-
-    def update_schedule_webhook(id:, body:, request_options: nil)
-      @client.update_schedule_webhook(id: id, body: body, request_options: request_options)
-    end
-
-    def list_schedule_webhook_deliveries(id:, request_options: nil)
-      @client.list_schedule_webhook_deliveries(id: id, request_options: request_options)
-    end
-
-    def rotate_schedule_webhook_secret(id:, request_options: nil)
-      @client.rotate_schedule_webhook_secret(id: id, request_options: request_options)
-    end
-
-    def list_schedule_workflows(request_options: nil)
-      @client.list_schedule_workflows(request_options: request_options)
-    end
-
-    def get_schedule_workflow(id:, request_options: nil)
-      @client.get_schedule_workflow(id: id, request_options: request_options)
-    end
-
-    def change_schedule_workflow_state(id:, body:, request_options: nil)
-      @client.change_schedule_workflow_state(id: id, body: body, request_options: request_options)
     end
 
   end

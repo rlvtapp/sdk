@@ -163,7 +163,7 @@ func decodeCancelScheduleBookingError(requestError error) error {
 }
 
 // CancelScheduleBooking invokes POST /schedule/bookings/{id}/cancel.
-func (client *Client) CancelScheduleBooking(ctx context.Context, input *CancelScheduleBookingRequest) (*json.RawMessage, error) {
+func (client *Client) CancelScheduleBooking(ctx context.Context, input *CancelScheduleBookingRequest) (*ScheduleHostCancelResult, error) {
 	if input == nil {
 		input = &CancelScheduleBookingRequest{}
 	}
@@ -176,7 +176,7 @@ func (client *Client) CancelScheduleBooking(ctx context.Context, input *CancelSc
 	if err != nil {
 		return nil, decodeCancelScheduleBookingError(err)
 	}
-	var response json.RawMessage
+	var response ScheduleHostCancelResult
 	if err := client.doWithRetry(request, &response); err != nil {
 		return nil, decodeCancelScheduleBookingError(err)
 	}

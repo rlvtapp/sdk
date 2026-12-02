@@ -16,7 +16,8 @@ type ListScheduleBookingsRequest struct {
 	HostID *string `json:"host_id,omitempty"`
 	Period *string `json:"period,omitempty"`
 	State *string `json:"state,omitempty"`
-	Page *int64 `json:"page,omitempty"`
+	Limit *int64 `json:"limit,omitempty"`
+	After *string `json:"after,omitempty"`
 }
 
 // ListScheduleBookingsError400 is returned when ListScheduleBookings responds with status 400.
@@ -180,7 +181,10 @@ func (client *Client) ListScheduleBookings(ctx context.Context, input *ListSched
 	if err := addQuery(query, "state", input.State); err != nil {
 		return nil, err
 	}
-	if err := addQuery(query, "page", input.Page); err != nil {
+	if err := addQuery(query, "limit", input.Limit); err != nil {
+		return nil, err
+	}
+	if err := addQuery(query, "after", input.After); err != nil {
 		return nil, err
 	}
 	var body any

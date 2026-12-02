@@ -15,28 +15,34 @@ public sealed partial class WebhooksResource
 
     internal WebhooksResource(PoolsterClient client) => _client = client;
 
-    /// <summary>Invokes GET /email/webhooks.</summary>
-    public Task<WebhookListResponse> ListEmailWebhooksAsync(CancellationToken cancellationToken = default) => _client.ListEmailWebhooksAsync(cancellationToken);
+    /// <summary>Invokes GET /webhooks.</summary>
+    public Task<WebhookListResponse> ListWebhooksAsync(CancellationToken cancellationToken = default) => _client.ListWebhooksAsync(cancellationToken);
 
-    /// <summary>Invokes POST /email/webhooks.</summary>
-    public Task<CreateWebhookResponse> CreateEmailWebhookAsync(HookCreate body, CancellationToken cancellationToken = default) => _client.CreateEmailWebhookAsync(body, cancellationToken);
+    /// <summary>Invokes POST /webhooks.</summary>
+    public Task<WebhookSecretResponse> CreateWebhookAsync(WebhookCreate body, CancellationToken cancellationToken = default) => _client.CreateWebhookAsync(body, cancellationToken);
 
-    /// <summary>Invokes DELETE /email/webhooks/{webhook_id}.</summary>
-    public Task DeleteEmailWebhookAsync(string webhookId, CancellationToken cancellationToken = default) => _client.DeleteEmailWebhookAsync(webhookId, cancellationToken);
+    /// <summary>Invokes DELETE /webhooks/{id}.</summary>
+    public Task<WebhookDeleteResponse> DeleteWebhookAsync(string id, CancellationToken cancellationToken = default) => _client.DeleteWebhookAsync(id, cancellationToken);
 
-    /// <summary>Invokes PATCH /email/webhooks/{webhook_id}.</summary>
-    public Task<WebhookResponse> UpdateEmailWebhookAsync(string webhookId, HookUpdate body, CancellationToken cancellationToken = default) => _client.UpdateEmailWebhookAsync(webhookId, body, cancellationToken);
+    /// <summary>Invokes GET /webhooks/{id}.</summary>
+    public Task<WebhookResponse> GetWebhookAsync(string id, CancellationToken cancellationToken = default) => _client.GetWebhookAsync(id, cancellationToken);
 
-    /// <summary>Invokes GET /email/webhooks/{webhook_id}/deliveries.</summary>
-    public Task<WebhookDeliveryListResponse> ListEmailWebhookDeliveriesAsync(string webhookId, long? limit = default, CancellationToken cancellationToken = default) => _client.ListEmailWebhookDeliveriesAsync(webhookId, limit, cancellationToken);
+    /// <summary>Invokes PATCH /webhooks/{id}.</summary>
+    public Task<WebhookResponse> UpdateWebhookAsync(string id, WebhookUpdate body, CancellationToken cancellationToken = default) => _client.UpdateWebhookAsync(id, body, cancellationToken);
 
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay.</summary>
-    public Task ReplayEmailWebhookDeliveryAsync(string webhookId, string deliveryId, CancellationToken cancellationToken = default) => _client.ReplayEmailWebhookDeliveryAsync(webhookId, deliveryId, cancellationToken);
+    /// <summary>Invokes GET /webhooks/{id}/deliveries.</summary>
+    public Task<WebhookDeliveryListResponse> ListWebhookDeliveriesAsync(string id, long? limit = default, string? before = default, CancellationToken cancellationToken = default) => _client.ListWebhookDeliveriesAsync(id, limit, before, cancellationToken);
 
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/replay.</summary>
-    public Task ReplayEmailWebhookRangeAsync(string webhookId, ReplayRange body, CancellationToken cancellationToken = default) => _client.ReplayEmailWebhookRangeAsync(webhookId, body, cancellationToken);
+    /// <summary>Invokes POST /webhooks/{id}/deliveries/{delivery_id}/replay.</summary>
+    public Task<WebhookDeliveryResponse> ReplayWebhookDeliveryAsync(string id, string deliveryId, CancellationToken cancellationToken = default) => _client.ReplayWebhookDeliveryAsync(id, deliveryId, cancellationToken);
 
-    /// <summary>Invokes POST /email/webhooks/{webhook_id}/rotate-secret.</summary>
-    public Task RotateEmailWebhookSecretAsync(string webhookId, CancellationToken cancellationToken = default) => _client.RotateEmailWebhookSecretAsync(webhookId, cancellationToken);
+    /// <summary>Invokes POST /webhooks/{id}/replay.</summary>
+    public Task<WebhookReplayResponse> ReplayFailedWebhookDeliveriesAsync(string id, WebhookReplay? body = default, CancellationToken cancellationToken = default) => _client.ReplayFailedWebhookDeliveriesAsync(id, body, cancellationToken);
+
+    /// <summary>Invokes POST /webhooks/{id}/rotate-secret.</summary>
+    public Task<WebhookSecretResponse> RotateWebhookSecretAsync(string id, CancellationToken cancellationToken = default) => _client.RotateWebhookSecretAsync(id, cancellationToken);
+
+    /// <summary>Invokes POST /webhooks/{id}/test.</summary>
+    public Task<WebhookTestResponse> SendWebhookTestAsync(string id, CancellationToken cancellationToken = default) => _client.SendWebhookTestAsync(id, cancellationToken);
 
 }

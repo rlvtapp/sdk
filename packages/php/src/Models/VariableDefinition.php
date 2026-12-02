@@ -15,7 +15,6 @@ final class VariableDefinition implements JsonSerializable
     public function __construct(
         public readonly string $name,
         public readonly ?string $description = null,
-        public readonly ?string $example = null,
         public readonly ?string $fallback = null,
         public readonly ?bool $required = null,
         public readonly ?string $type = null,
@@ -28,12 +27,11 @@ final class VariableDefinition implements JsonSerializable
     {
         $instance = new self(
             description: array_key_exists('description', $data) && $data['description'] !== null ? ($data['description'] === null ? null : (string) $data['description']) : null,
-            example: array_key_exists('example', $data) && $data['example'] !== null ? ($data['example'] === null ? null : (string) $data['example']) : null,
             fallback: array_key_exists('fallback', $data) && $data['fallback'] !== null ? ($data['fallback'] === null ? null : (string) $data['fallback']) : null,
             name: (string) $data['name'],
             required: array_key_exists('required', $data) && $data['required'] !== null ? (bool) $data['required'] : null,
             type: array_key_exists('type', $data) && $data['type'] !== null ? (string) $data['type'] : null,
-            additionalProperties: array_diff_key($data, array_fill_keys(['description', 'example', 'fallback', 'name', 'required', 'type'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['description', 'fallback', 'name', 'required', 'type'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -43,7 +41,7 @@ final class VariableDefinition implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['description', 'example', 'fallback', 'name', 'required', 'type'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['description', 'fallback', 'name', 'required', 'type'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -53,9 +51,8 @@ final class VariableDefinition implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['description', 'example', 'fallback', 'name', 'required', 'type'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['description', 'fallback', 'name', 'required', 'type'], true));
         if ($this->description !== null || in_array('description', $this->poolsterPresentFields ?? [], true)) { $value['description'] = $this->description; }
-        if ($this->example !== null || in_array('example', $this->poolsterPresentFields ?? [], true)) { $value['example'] = $this->example; }
         if ($this->fallback !== null || in_array('fallback', $this->poolsterPresentFields ?? [], true)) { $value['fallback'] = $this->fallback; }
         $value['name'] = $this->name;
         if ($this->required !== null || in_array('required', $this->poolsterPresentFields ?? [], true)) { $value['required'] = $this->required; }

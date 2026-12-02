@@ -7,9 +7,15 @@
 import type { ScheduleAvailability } from './ScheduleAvailability.js'
 
 export type ScheduleAvailabilityList = {
+  api_version: string
   data: (ScheduleAvailability & {
   host_id?: string
   [key: string]: unknown
 })[]
+  page: {
+  limit: number
+  next_cursor: string | null
+  [key: string]: unknown
+}
   [key: string]: unknown
 }

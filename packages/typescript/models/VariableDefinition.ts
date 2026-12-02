@@ -6,7 +6,6 @@
 
 export type VariableDefinition = {
   description?: string | null
-  example?: string | null
   fallback?: string | null
   name: string
   required?: boolean

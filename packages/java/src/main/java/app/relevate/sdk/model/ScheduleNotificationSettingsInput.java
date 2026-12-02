@@ -19,7 +19,5 @@ public record ScheduleNotificationSettingsInput(
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("notifyHost") Boolean notifyHost,
         @JsonProperty("projectId") String projectId,
-        @JsonProperty("reminder1h") Boolean reminder1h,
-        @JsonProperty("reminder24h") Boolean reminder24h,
         @JsonProperty("senderIdentityId") String senderIdentityId
 ) {}

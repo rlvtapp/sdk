@@ -8,6 +8,7 @@ import (
 
 type Inbox struct {
 	Address string `json:"address"`
+	Aliases []InboxAlias `json:"aliases"`
 	CanSend bool `json:"can_send"`
 	CreatedAt string `json:"created_at"`
 	CreatedVia string `json:"created_via"`
@@ -37,6 +38,7 @@ if raw,ok:=fields["reference"];ok && string(raw)=="null" {model.poolsterNullFiel
 if raw,ok:=fields["sending_identity_id"];ok && string(raw)=="null" {model.poolsterNullFields["sending_identity_id"]=true}
 model.AdditionalProperties=map[string]json.RawMessage{}
 delete(fields,"address")
+delete(fields,"aliases")
 delete(fields,"can_send")
 delete(fields,"created_at")
 delete(fields,"created_via")

@@ -17,23 +17,32 @@ public record UpdateContact(
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("attributes") Map<String, JsonNode> attributes,
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("consent") JsonNode consent,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("first_name") String firstName,
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("last_name") String lastName,
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("locale") String locale,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("marketing_status") JsonNode marketingStatus,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("topics") List<TopicChoice> topics,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties
 ) {
   public UpdateContact {
     additionalProperties = additionalProperties == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(additionalProperties));
     
         if (additionalProperties.containsKey("attributes")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("consent")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("first_name")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("last_name")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("locale")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("marketing_status")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("topics")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public UpdateContact(Map<String, JsonNode> attributes, String firstName, String lastName, String locale) {
-  this(attributes, firstName, lastName, locale, Map.of());
+    public UpdateContact(Map<String, JsonNode> attributes, JsonNode consent, String firstName, String lastName, String locale, JsonNode marketingStatus, List<TopicChoice> topics) {
+  this(attributes, consent, firstName, lastName, locale, marketingStatus, topics, Map.of());
 
 }
 }

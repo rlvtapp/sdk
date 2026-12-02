@@ -6,4 +6,23 @@ import (
 	"encoding/json"
 )
 
-type ScheduleHostCapacityPolicyRead = json.RawMessage
+type ScheduleHostCapacityPolicyRead struct {
+	APIVersion string `json:"api_version"`
+	Data json.RawMessage `json:"data"`
+	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+func (model *ScheduleHostCapacityPolicyRead) UnmarshalJSON(data []byte) error {
+ type plain ScheduleHostCapacityPolicyRead; var decoded plain; if err:=json.Unmarshal(data,&decoded);err!=nil {return err}; *model=ScheduleHostCapacityPolicyRead(decoded)
+ var fields map[string]json.RawMessage; if err:=json.Unmarshal(data,&fields);err!=nil {return err}
+model.AdditionalProperties=map[string]json.RawMessage{}
+delete(fields,"api_version")
+delete(fields,"data")
+for key,raw:=range fields {var value json.RawMessage;if err:=json.Unmarshal(raw,&value);err!=nil {return err};model.AdditionalProperties[key]=value}
+return nil
+}
+func (model ScheduleHostCapacityPolicyRead) MarshalJSON() ([]byte,error) {
+ type plain ScheduleHostCapacityPolicyRead;encoded,err:=json.Marshal(plain(model));if err!=nil {return nil,err};var fields map[string]json.RawMessage;if err:=json.Unmarshal(encoded,&fields);err!=nil {return nil,err}
+for key,value:=range model.AdditionalProperties {if _,exists:=fields[key];exists {continue};raw,err:=json.Marshal(value);if err!=nil {return nil,err};fields[key]=raw}
+
+return json.Marshal(fields)
+}

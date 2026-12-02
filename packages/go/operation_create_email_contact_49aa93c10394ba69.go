@@ -27,6 +27,17 @@ func (errorResponse *CreateEmailContactError401) Error() string {
 	return fmt.Sprintf("poolster: CreateEmailContact failed with status %d", errorResponse.StatusCode)
 }
 
+// CreateEmailContactError409 is returned when CreateEmailContact responds with status 409.
+type CreateEmailContactError409 struct {
+	StatusCode int
+	RawBody    []byte
+	Body       ErrorResponse
+}
+
+func (errorResponse *CreateEmailContactError409) Error() string {
+	return fmt.Sprintf("poolster: CreateEmailContact failed with status %d", errorResponse.StatusCode)
+}
+
 // CreateEmailContactError422 is returned when CreateEmailContact responds with status 422.
 type CreateEmailContactError422 struct {
 	StatusCode int
@@ -35,6 +46,17 @@ type CreateEmailContactError422 struct {
 }
 
 func (errorResponse *CreateEmailContactError422) Error() string {
+	return fmt.Sprintf("poolster: CreateEmailContact failed with status %d", errorResponse.StatusCode)
+}
+
+// CreateEmailContactError429 is returned when CreateEmailContact responds with status 429.
+type CreateEmailContactError429 struct {
+	StatusCode int
+	RawBody    []byte
+	Body       ErrorResponse
+}
+
+func (errorResponse *CreateEmailContactError429) Error() string {
 	return fmt.Sprintf("poolster: CreateEmailContact failed with status %d", errorResponse.StatusCode)
 }
 
@@ -57,8 +79,16 @@ func decodeCreateEmailContactError(requestError error) error {
 		result := &CreateEmailContactError401{StatusCode: transportError.StatusCode, RawBody: transportError.Body}
 		if len(transportError.Body) > 0 { _ = json.Unmarshal(transportError.Body, &result.Body) }
 		return result
+	case 409:
+		result := &CreateEmailContactError409{StatusCode: transportError.StatusCode, RawBody: transportError.Body}
+		if len(transportError.Body) > 0 { _ = json.Unmarshal(transportError.Body, &result.Body) }
+		return result
 	case 422:
 		result := &CreateEmailContactError422{StatusCode: transportError.StatusCode, RawBody: transportError.Body}
+		if len(transportError.Body) > 0 { _ = json.Unmarshal(transportError.Body, &result.Body) }
+		return result
+	case 429:
+		result := &CreateEmailContactError429{StatusCode: transportError.StatusCode, RawBody: transportError.Body}
 		if len(transportError.Body) > 0 { _ = json.Unmarshal(transportError.Body, &result.Body) }
 		return result
 	case 503:

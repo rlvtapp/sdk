@@ -1,4 +1,84 @@
 import { __poolsterFixtures } from './runtime.js';
+import type { Inbox } from "../../models/Inbox.js";
+export function createInbox(__depth = 0): Inbox { return __poolsterFixtures.create("Inbox", __depth) as Inbox; }
+import type { InboxAlias } from "../../models/InboxAlias.js";
+export function createInboxAlias(__depth = 0): InboxAlias { return __poolsterFixtures.create("InboxAlias", __depth) as InboxAlias; }
+import type { InboxAliasResponse } from "../../models/InboxAliasResponse.js";
+export function createInboxAliasResponse(__depth = 0): InboxAliasResponse { return __poolsterFixtures.create("InboxAliasResponse", __depth) as InboxAliasResponse; }
+import type { InboxListResponse } from "../../models/InboxListResponse.js";
+export function createInboxListResponse(__depth = 0): InboxListResponse { return __poolsterFixtures.create("InboxListResponse", __depth) as InboxListResponse; }
+import type { InboxMessage } from "../../models/InboxMessage.js";
+export function createInboxMessage(__depth = 0): InboxMessage { return __poolsterFixtures.create("InboxMessage", __depth) as InboxMessage; }
+import type { InboxResponse } from "../../models/InboxResponse.js";
+export function createInboxResponse(__depth = 0): InboxResponse { return __poolsterFixtures.create("InboxResponse", __depth) as InboxResponse; }
+import type { Label } from "../../models/Label.js";
+export function createLabel(__depth = 0): Label { return __poolsterFixtures.create("Label", __depth) as Label; }
+import type { LabelInput } from "../../models/LabelInput.js";
+export function createLabelInput(__depth = 0): LabelInput { return __poolsterFixtures.create("LabelInput", __depth) as LabelInput; }
+import type { NewSuppression } from "../../models/NewSuppression.js";
+export function createNewSuppression(__depth = 0): NewSuppression { return __poolsterFixtures.create("NewSuppression", __depth) as NewSuppression; }
+import type { NoteInput } from "../../models/NoteInput.js";
+export function createNoteInput(__depth = 0): NoteInput { return __poolsterFixtures.create("NoteInput", __depth) as NoteInput; }
+import type { Page } from "../../models/Page.js";
+export function createPage(__depth = 0): Page { return __poolsterFixtures.create("Page", __depth) as Page; }
+import type { PagesApiError } from "../../models/PagesApiError.js";
+export function createPagesApiError(__depth = 0): PagesApiError { return __poolsterFixtures.create("PagesApiError", __depth) as PagesApiError; }
+import type { PagesBlock } from "../../models/PagesBlock.js";
+export function createPagesBlock(__depth = 0): PagesBlock { return __poolsterFixtures.create("PagesBlock", __depth) as PagesBlock; }
+import type { PagesBlockChildrenAppend } from "../../models/PagesBlockChildrenAppend.js";
+export function createPagesBlockChildrenAppend(__depth = 0): PagesBlockChildrenAppend { return __poolsterFixtures.create("PagesBlockChildrenAppend", __depth) as PagesBlockChildrenAppend; }
+import type { PagesBlockInput } from "../../models/PagesBlockInput.js";
+export function createPagesBlockInput(__depth = 0): PagesBlockInput { return __poolsterFixtures.create("PagesBlockInput", __depth) as PagesBlockInput; }
+import type { PagesBlockUpdate } from "../../models/PagesBlockUpdate.js";
+export function createPagesBlockUpdate(__depth = 0): PagesBlockUpdate { return __poolsterFixtures.create("PagesBlockUpdate", __depth) as PagesBlockUpdate; }
+import type { PagesComment } from "../../models/PagesComment.js";
+export function createPagesComment(__depth = 0): PagesComment { return __poolsterFixtures.create("PagesComment", __depth) as PagesComment; }
+import type { PagesCommentCreate } from "../../models/PagesCommentCreate.js";
+export function createPagesCommentCreate(__depth = 0): PagesCommentCreate { return __poolsterFixtures.create("PagesCommentCreate", __depth) as PagesCommentCreate; }
+import type { PagesFile } from "../../models/PagesFile.js";
+export function createPagesFile(__depth = 0): PagesFile { return __poolsterFixtures.create("PagesFile", __depth) as PagesFile; }
+import type { PagesIcon } from "../../models/PagesIcon.js";
+export function createPagesIcon(__depth = 0): PagesIcon { return __poolsterFixtures.create("PagesIcon", __depth) as PagesIcon; }
+import type { PagesPage } from "../../models/PagesPage.js";
+export function createPagesPage(__depth = 0): PagesPage { return __poolsterFixtures.create("PagesPage", __depth) as PagesPage; }
+import type { PagesPageCreate } from "../../models/PagesPageCreate.js";
+export function createPagesPageCreate(__depth = 0): PagesPageCreate { return __poolsterFixtures.create("PagesPageCreate", __depth) as PagesPageCreate; }
+import type { PagesPageInfo } from "../../models/PagesPageInfo.js";
+export function createPagesPageInfo(__depth = 0): PagesPageInfo { return __poolsterFixtures.create("PagesPageInfo", __depth) as PagesPageInfo; }
+import type { PagesPageMarkdown } from "../../models/PagesPageMarkdown.js";
+export function createPagesPageMarkdown(__depth = 0): PagesPageMarkdown { return __poolsterFixtures.create("PagesPageMarkdown", __depth) as PagesPageMarkdown; }
+import type { PagesPageMove } from "../../models/PagesPageMove.js";
+export function createPagesPageMove(__depth = 0): PagesPageMove { return __poolsterFixtures.create("PagesPageMove", __depth) as PagesPageMove; }
+import type { PagesPageUpdate } from "../../models/PagesPageUpdate.js";
+export function createPagesPageUpdate(__depth = 0): PagesPageUpdate { return __poolsterFixtures.create("PagesPageUpdate", __depth) as PagesPageUpdate; }
+import type { PagesParent } from "../../models/PagesParent.js";
+export function createPagesParent(__depth = 0): PagesParent { return __poolsterFixtures.create("PagesParent", __depth) as PagesParent; }
+import type { PagesRichText } from "../../models/PagesRichText.js";
+export function createPagesRichText(__depth = 0): PagesRichText { return __poolsterFixtures.create("PagesRichText", __depth) as PagesRichText; }
+import type { PagesSearchRequest } from "../../models/PagesSearchRequest.js";
+export function createPagesSearchRequest(__depth = 0): PagesSearchRequest { return __poolsterFixtures.create("PagesSearchRequest", __depth) as PagesSearchRequest; }
+import type { PagesUser } from "../../models/PagesUser.js";
+export function createPagesUser(__depth = 0): PagesUser { return __poolsterFixtures.create("PagesUser", __depth) as PagesUser; }
+import type { Preference } from "../../models/Preference.js";
+export function createPreference(__depth = 0): Preference { return __poolsterFixtures.create("Preference", __depth) as Preference; }
+import type { RecipientResponse } from "../../models/RecipientResponse.js";
+export function createRecipientResponse(__depth = 0): RecipientResponse { return __poolsterFixtures.create("RecipientResponse", __depth) as RecipientResponse; }
+import type { RenderContact } from "../../models/RenderContact.js";
+export function createRenderContact(__depth = 0): RenderContact { return __poolsterFixtures.create("RenderContact", __depth) as RenderContact; }
+import type { RenderRequest } from "../../models/RenderRequest.js";
+export function createRenderRequest(__depth = 0): RenderRequest { return __poolsterFixtures.create("RenderRequest", __depth) as RenderRequest; }
+import type { ReplyRequest } from "../../models/ReplyRequest.js";
+export function createReplyRequest(__depth = 0): ReplyRequest { return __poolsterFixtures.create("ReplyRequest", __depth) as ReplyRequest; }
+import type { RescheduleRequest } from "../../models/RescheduleRequest.js";
+export function createRescheduleRequest(__depth = 0): RescheduleRequest { return __poolsterFixtures.create("RescheduleRequest", __depth) as RescheduleRequest; }
+import type { ScheduleApiError } from "../../models/ScheduleApiError.js";
+export function createScheduleApiError(__depth = 0): ScheduleApiError { return __poolsterFixtures.create("ScheduleApiError", __depth) as ScheduleApiError; }
+import type { ScheduleAvailability } from "../../models/ScheduleAvailability.js";
+export function createScheduleAvailability(__depth = 0): ScheduleAvailability { return __poolsterFixtures.create("ScheduleAvailability", __depth) as ScheduleAvailability; }
+import type { ScheduleAvailabilityCreate } from "../../models/ScheduleAvailabilityCreate.js";
+export function createScheduleAvailabilityCreate(__depth = 0): ScheduleAvailabilityCreate { return __poolsterFixtures.create("ScheduleAvailabilityCreate", __depth) as ScheduleAvailabilityCreate; }
+import type { ScheduleAvailabilityDelete } from "../../models/ScheduleAvailabilityDelete.js";
+export function createScheduleAvailabilityDelete(__depth = 0): ScheduleAvailabilityDelete { return __poolsterFixtures.create("ScheduleAvailabilityDelete", __depth) as ScheduleAvailabilityDelete; }
 import type { ScheduleAvailabilityDiagnostic } from "../../models/ScheduleAvailabilityDiagnostic.js";
 export function createScheduleAvailabilityDiagnostic(__depth = 0): ScheduleAvailabilityDiagnostic { return __poolsterFixtures.create("ScheduleAvailabilityDiagnostic", __depth) as ScheduleAvailabilityDiagnostic; }
 import type { ScheduleAvailabilityDiagnosticInput } from "../../models/ScheduleAvailabilityDiagnosticInput.js";
@@ -15,6 +95,10 @@ import type { ScheduleCapacityLimits } from "../../models/ScheduleCapacityLimits
 export function createScheduleCapacityLimits(__depth = 0): ScheduleCapacityLimits { return __poolsterFixtures.create("ScheduleCapacityLimits", __depth) as ScheduleCapacityLimits; }
 import type { ScheduleConfiguration } from "../../models/ScheduleConfiguration.js";
 export function createScheduleConfiguration(__depth = 0): ScheduleConfiguration { return __poolsterFixtures.create("ScheduleConfiguration", __depth) as ScheduleConfiguration; }
+import type { ScheduleConfigurationResponse } from "../../models/ScheduleConfigurationResponse.js";
+export function createScheduleConfigurationResponse(__depth = 0): ScheduleConfigurationResponse { return __poolsterFixtures.create("ScheduleConfigurationResponse", __depth) as ScheduleConfigurationResponse; }
+import type { ScheduleDeleteResult } from "../../models/ScheduleDeleteResult.js";
+export function createScheduleDeleteResult(__depth = 0): ScheduleDeleteResult { return __poolsterFixtures.create("ScheduleDeleteResult", __depth) as ScheduleDeleteResult; }
 import type { ScheduleEventType } from "../../models/ScheduleEventType.js";
 export function createScheduleEventType(__depth = 0): ScheduleEventType { return __poolsterFixtures.create("ScheduleEventType", __depth) as ScheduleEventType; }
 import type { ScheduleEventTypeCreate } from "../../models/ScheduleEventTypeCreate.js";
@@ -25,12 +109,6 @@ import type { ScheduleEventTypeList } from "../../models/ScheduleEventTypeList.j
 export function createScheduleEventTypeList(__depth = 0): ScheduleEventTypeList { return __poolsterFixtures.create("ScheduleEventTypeList", __depth) as ScheduleEventTypeList; }
 import type { ScheduleEventTypeUpdate } from "../../models/ScheduleEventTypeUpdate.js";
 export function createScheduleEventTypeUpdate(__depth = 0): ScheduleEventTypeUpdate { return __poolsterFixtures.create("ScheduleEventTypeUpdate", __depth) as ScheduleEventTypeUpdate; }
-import type { ScheduleFeedbackInput } from "../../models/ScheduleFeedbackInput.js";
-export function createScheduleFeedbackInput(__depth = 0): ScheduleFeedbackInput { return __poolsterFixtures.create("ScheduleFeedbackInput", __depth) as ScheduleFeedbackInput; }
-import type { ScheduleFeedbackResponse } from "../../models/ScheduleFeedbackResponse.js";
-export function createScheduleFeedbackResponse(__depth = 0): ScheduleFeedbackResponse { return __poolsterFixtures.create("ScheduleFeedbackResponse", __depth) as ScheduleFeedbackResponse; }
-import type { ScheduleFeedbackSavedResponse } from "../../models/ScheduleFeedbackSavedResponse.js";
-export function createScheduleFeedbackSavedResponse(__depth = 0): ScheduleFeedbackSavedResponse { return __poolsterFixtures.create("ScheduleFeedbackSavedResponse", __depth) as ScheduleFeedbackSavedResponse; }
 import type { ScheduleHostAttendanceInput } from "../../models/ScheduleHostAttendanceInput.js";
 export function createScheduleHostAttendanceInput(__depth = 0): ScheduleHostAttendanceInput { return __poolsterFixtures.create("ScheduleHostAttendanceInput", __depth) as ScheduleHostAttendanceInput; }
 import type { ScheduleHostAttendanceResult } from "../../models/ScheduleHostAttendanceResult.js";
@@ -53,24 +131,12 @@ import type { ScheduleHostCapacityPolicyInput } from "../../models/ScheduleHostC
 export function createScheduleHostCapacityPolicyInput(__depth = 0): ScheduleHostCapacityPolicyInput { return __poolsterFixtures.create("ScheduleHostCapacityPolicyInput", __depth) as ScheduleHostCapacityPolicyInput; }
 import type { ScheduleHostCapacityPolicyRead } from "../../models/ScheduleHostCapacityPolicyRead.js";
 export function createScheduleHostCapacityPolicyRead(__depth = 0): ScheduleHostCapacityPolicyRead { return __poolsterFixtures.create("ScheduleHostCapacityPolicyRead", __depth) as ScheduleHostCapacityPolicyRead; }
+import type { ScheduleHostCapacityPolicyResponse } from "../../models/ScheduleHostCapacityPolicyResponse.js";
+export function createScheduleHostCapacityPolicyResponse(__depth = 0): ScheduleHostCapacityPolicyResponse { return __poolsterFixtures.create("ScheduleHostCapacityPolicyResponse", __depth) as ScheduleHostCapacityPolicyResponse; }
 import type { ScheduleHostManagementLink } from "../../models/ScheduleHostManagementLink.js";
 export function createScheduleHostManagementLink(__depth = 0): ScheduleHostManagementLink { return __poolsterFixtures.create("ScheduleHostManagementLink", __depth) as ScheduleHostManagementLink; }
 import type { ScheduleInsightReport } from "../../models/ScheduleInsightReport.js";
 export function createScheduleInsightReport(__depth = 0): ScheduleInsightReport { return __poolsterFixtures.create("ScheduleInsightReport", __depth) as ScheduleInsightReport; }
-import type { ScheduleManagedBooking } from "../../models/ScheduleManagedBooking.js";
-export function createScheduleManagedBooking(__depth = 0): ScheduleManagedBooking { return __poolsterFixtures.create("ScheduleManagedBooking", __depth) as ScheduleManagedBooking; }
-import type { ScheduleManagedBookingResponse } from "../../models/ScheduleManagedBookingResponse.js";
-export function createScheduleManagedBookingResponse(__depth = 0): ScheduleManagedBookingResponse { return __poolsterFixtures.create("ScheduleManagedBookingResponse", __depth) as ScheduleManagedBookingResponse; }
-import type { ScheduleManagedCancelInput } from "../../models/ScheduleManagedCancelInput.js";
-export function createScheduleManagedCancelInput(__depth = 0): ScheduleManagedCancelInput { return __poolsterFixtures.create("ScheduleManagedCancelInput", __depth) as ScheduleManagedCancelInput; }
-import type { ScheduleManagedCancelResponse } from "../../models/ScheduleManagedCancelResponse.js";
-export function createScheduleManagedCancelResponse(__depth = 0): ScheduleManagedCancelResponse { return __poolsterFixtures.create("ScheduleManagedCancelResponse", __depth) as ScheduleManagedCancelResponse; }
-import type { ScheduleManagedRescheduleInput } from "../../models/ScheduleManagedRescheduleInput.js";
-export function createScheduleManagedRescheduleInput(__depth = 0): ScheduleManagedRescheduleInput { return __poolsterFixtures.create("ScheduleManagedRescheduleInput", __depth) as ScheduleManagedRescheduleInput; }
-import type { ScheduleManagedRescheduleResponse } from "../../models/ScheduleManagedRescheduleResponse.js";
-export function createScheduleManagedRescheduleResponse(__depth = 0): ScheduleManagedRescheduleResponse { return __poolsterFixtures.create("ScheduleManagedRescheduleResponse", __depth) as ScheduleManagedRescheduleResponse; }
-import type { ScheduleManagedSlotsResponse } from "../../models/ScheduleManagedSlotsResponse.js";
-export function createScheduleManagedSlotsResponse(__depth = 0): ScheduleManagedSlotsResponse { return __poolsterFixtures.create("ScheduleManagedSlotsResponse", __depth) as ScheduleManagedSlotsResponse; }
 import type { ScheduleNotificationHistoryItem } from "../../models/ScheduleNotificationHistoryItem.js";
 export function createScheduleNotificationHistoryItem(__depth = 0): ScheduleNotificationHistoryItem { return __poolsterFixtures.create("ScheduleNotificationHistoryItem", __depth) as ScheduleNotificationHistoryItem; }
 import type { ScheduleNotificationHistoryResponse } from "../../models/ScheduleNotificationHistoryResponse.js";
@@ -95,91 +161,11 @@ import type { SchedulePrivateLinkList } from "../../models/SchedulePrivateLinkLi
 export function createSchedulePrivateLinkList(__depth = 0): SchedulePrivateLinkList { return __poolsterFixtures.create("SchedulePrivateLinkList", __depth) as SchedulePrivateLinkList; }
 import type { SchedulePrivateLinkRevoked } from "../../models/SchedulePrivateLinkRevoked.js";
 export function createSchedulePrivateLinkRevoked(__depth = 0): SchedulePrivateLinkRevoked { return __poolsterFixtures.create("SchedulePrivateLinkRevoked", __depth) as SchedulePrivateLinkRevoked; }
-import type { SchedulePublicBookingCreate } from "../../models/SchedulePublicBookingCreate.js";
-export function createSchedulePublicBookingCreate(__depth = 0): SchedulePublicBookingCreate { return __poolsterFixtures.create("SchedulePublicBookingCreate", __depth) as SchedulePublicBookingCreate; }
-import type { SchedulePublicBookingCreated } from "../../models/SchedulePublicBookingCreated.js";
-export function createSchedulePublicBookingCreated(__depth = 0): SchedulePublicBookingCreated { return __poolsterFixtures.create("SchedulePublicBookingCreated", __depth) as SchedulePublicBookingCreated; }
-import type { SchedulePublicBookingStatus } from "../../models/SchedulePublicBookingStatus.js";
-export function createSchedulePublicBookingStatus(__depth = 0): SchedulePublicBookingStatus { return __poolsterFixtures.create("SchedulePublicBookingStatus", __depth) as SchedulePublicBookingStatus; }
-import type { SchedulePublicEvent } from "../../models/SchedulePublicEvent.js";
-export function createSchedulePublicEvent(__depth = 0): SchedulePublicEvent { return __poolsterFixtures.create("SchedulePublicEvent", __depth) as SchedulePublicEvent; }
-import type { SchedulePublicSlots } from "../../models/SchedulePublicSlots.js";
-export function createSchedulePublicSlots(__depth = 0): SchedulePublicSlots { return __poolsterFixtures.create("SchedulePublicSlots", __depth) as SchedulePublicSlots; }
-import type { ScheduleSaveResult } from "../../models/ScheduleSaveResult.js";
-export function createScheduleSaveResult(__depth = 0): ScheduleSaveResult { return __poolsterFixtures.create("ScheduleSaveResult", __depth) as ScheduleSaveResult; }
 import type { ScheduleSuccessRedirect } from "../../models/ScheduleSuccessRedirect.js";
 export function createScheduleSuccessRedirect(__depth = 0): ScheduleSuccessRedirect { return __poolsterFixtures.create("ScheduleSuccessRedirect", __depth) as ScheduleSuccessRedirect; }
-import type { ScheduleWebhookCreate } from "../../models/ScheduleWebhookCreate.js";
-export function createScheduleWebhookCreate(__depth = 0): ScheduleWebhookCreate { return __poolsterFixtures.create("ScheduleWebhookCreate", __depth) as ScheduleWebhookCreate; }
-import type { ScheduleWebhookCreateResponse } from "../../models/ScheduleWebhookCreateResponse.js";
-export function createScheduleWebhookCreateResponse(__depth = 0): ScheduleWebhookCreateResponse { return __poolsterFixtures.create("ScheduleWebhookCreateResponse", __depth) as ScheduleWebhookCreateResponse; }
-import type { ScheduleWebhookDelivery } from "../../models/ScheduleWebhookDelivery.js";
-export function createScheduleWebhookDelivery(__depth = 0): ScheduleWebhookDelivery { return __poolsterFixtures.create("ScheduleWebhookDelivery", __depth) as ScheduleWebhookDelivery; }
-import type { ScheduleWebhookDeliveryListResponse } from "../../models/ScheduleWebhookDeliveryListResponse.js";
-export function createScheduleWebhookDeliveryListResponse(__depth = 0): ScheduleWebhookDeliveryListResponse { return __poolsterFixtures.create("ScheduleWebhookDeliveryListResponse", __depth) as ScheduleWebhookDeliveryListResponse; }
-import type { ScheduleWebhookListResponse } from "../../models/ScheduleWebhookListResponse.js";
-export function createScheduleWebhookListResponse(__depth = 0): ScheduleWebhookListResponse { return __poolsterFixtures.create("ScheduleWebhookListResponse", __depth) as ScheduleWebhookListResponse; }
-import type { ScheduleWebhookResponse } from "../../models/ScheduleWebhookResponse.js";
-export function createScheduleWebhookResponse(__depth = 0): ScheduleWebhookResponse { return __poolsterFixtures.create("ScheduleWebhookResponse", __depth) as ScheduleWebhookResponse; }
-import type { ScheduleWebhookRotateResponse } from "../../models/ScheduleWebhookRotateResponse.js";
-export function createScheduleWebhookRotateResponse(__depth = 0): ScheduleWebhookRotateResponse { return __poolsterFixtures.create("ScheduleWebhookRotateResponse", __depth) as ScheduleWebhookRotateResponse; }
-import type { ScheduleWebhookSubscription } from "../../models/ScheduleWebhookSubscription.js";
-export function createScheduleWebhookSubscription(__depth = 0): ScheduleWebhookSubscription { return __poolsterFixtures.create("ScheduleWebhookSubscription", __depth) as ScheduleWebhookSubscription; }
-import type { ScheduleWebhookUpdate } from "../../models/ScheduleWebhookUpdate.js";
-export function createScheduleWebhookUpdate(__depth = 0): ScheduleWebhookUpdate { return __poolsterFixtures.create("ScheduleWebhookUpdate", __depth) as ScheduleWebhookUpdate; }
-import type { ScheduleWorkflow } from "../../models/ScheduleWorkflow.js";
-export function createScheduleWorkflow(__depth = 0): ScheduleWorkflow { return __poolsterFixtures.create("ScheduleWorkflow", __depth) as ScheduleWorkflow; }
-import type { ScheduleWorkflowListResponse } from "../../models/ScheduleWorkflowListResponse.js";
-export function createScheduleWorkflowListResponse(__depth = 0): ScheduleWorkflowListResponse { return __poolsterFixtures.create("ScheduleWorkflowListResponse", __depth) as ScheduleWorkflowListResponse; }
-import type { ScheduleWorkflowResponse } from "../../models/ScheduleWorkflowResponse.js";
-export function createScheduleWorkflowResponse(__depth = 0): ScheduleWorkflowResponse { return __poolsterFixtures.create("ScheduleWorkflowResponse", __depth) as ScheduleWorkflowResponse; }
-import type { ScheduleWorkflowStateInput } from "../../models/ScheduleWorkflowStateInput.js";
-export function createScheduleWorkflowStateInput(__depth = 0): ScheduleWorkflowStateInput { return __poolsterFixtures.create("ScheduleWorkflowStateInput", __depth) as ScheduleWorkflowStateInput; }
 import type { Segment } from "../../models/Segment.js";
 export function createSegment(__depth = 0): Segment { return __poolsterFixtures.create("Segment", __depth) as Segment; }
 import type { SegmentListResponse } from "../../models/SegmentListResponse.js";
 export function createSegmentListResponse(__depth = 0): SegmentListResponse { return __poolsterFixtures.create("SegmentListResponse", __depth) as SegmentListResponse; }
 import type { SegmentResponse } from "../../models/SegmentResponse.js";
 export function createSegmentResponse(__depth = 0): SegmentResponse { return __poolsterFixtures.create("SegmentResponse", __depth) as SegmentResponse; }
-import type { SendEmailRequest } from "../../models/SendEmailRequest.js";
-export function createSendEmailRequest(__depth = 0): SendEmailRequest { return __poolsterFixtures.create("SendEmailRequest", __depth) as SendEmailRequest; }
-import type { SendEvent } from "../../models/SendEvent.js";
-export function createSendEvent(__depth = 0): SendEvent { return __poolsterFixtures.create("SendEvent", __depth) as SendEvent; }
-import type { SendEventsResponse } from "../../models/SendEventsResponse.js";
-export function createSendEventsResponse(__depth = 0): SendEventsResponse { return __poolsterFixtures.create("SendEventsResponse", __depth) as SendEventsResponse; }
-import type { SendQuery } from "../../models/SendQuery.js";
-export function createSendQuery(__depth = 0): SendQuery { return __poolsterFixtures.create("SendQuery", __depth) as SendQuery; }
-import type { SendResponse } from "../../models/SendResponse.js";
-export function createSendResponse(__depth = 0): SendResponse { return __poolsterFixtures.create("SendResponse", __depth) as SendResponse; }
-import type { SendTag } from "../../models/SendTag.js";
-export function createSendTag(__depth = 0): SendTag { return __poolsterFixtures.create("SendTag", __depth) as SendTag; }
-import type { SenderIdentity } from "../../models/SenderIdentity.js";
-export function createSenderIdentity(__depth = 0): SenderIdentity { return __poolsterFixtures.create("SenderIdentity", __depth) as SenderIdentity; }
-import type { SenderIdentityListResponse } from "../../models/SenderIdentityListResponse.js";
-export function createSenderIdentityListResponse(__depth = 0): SenderIdentityListResponse { return __poolsterFixtures.create("SenderIdentityListResponse", __depth) as SenderIdentityListResponse; }
-import type { SenderIdentityResponse } from "../../models/SenderIdentityResponse.js";
-export function createSenderIdentityResponse(__depth = 0): SenderIdentityResponse { return __poolsterFixtures.create("SenderIdentityResponse", __depth) as SenderIdentityResponse; }
-import type { Suppression } from "../../models/Suppression.js";
-export function createSuppression(__depth = 0): Suppression { return __poolsterFixtures.create("Suppression", __depth) as Suppression; }
-import type { SuppressionBatch } from "../../models/SuppressionBatch.js";
-export function createSuppressionBatch(__depth = 0): SuppressionBatch { return __poolsterFixtures.create("SuppressionBatch", __depth) as SuppressionBatch; }
-import type { SuppressionBatchItem } from "../../models/SuppressionBatchItem.js";
-export function createSuppressionBatchItem(__depth = 0): SuppressionBatchItem { return __poolsterFixtures.create("SuppressionBatchItem", __depth) as SuppressionBatchItem; }
-import type { SuppressionBatchRequest } from "../../models/SuppressionBatchRequest.js";
-export function createSuppressionBatchRequest(__depth = 0): SuppressionBatchRequest { return __poolsterFixtures.create("SuppressionBatchRequest", __depth) as SuppressionBatchRequest; }
-import type { SuppressionBatchResponse } from "../../models/SuppressionBatchResponse.js";
-export function createSuppressionBatchResponse(__depth = 0): SuppressionBatchResponse { return __poolsterFixtures.create("SuppressionBatchResponse", __depth) as SuppressionBatchResponse; }
-import type { SuppressionItemError } from "../../models/SuppressionItemError.js";
-export function createSuppressionItemError(__depth = 0): SuppressionItemError { return __poolsterFixtures.create("SuppressionItemError", __depth) as SuppressionItemError; }
-import type { SuppressionListResponse } from "../../models/SuppressionListResponse.js";
-export function createSuppressionListResponse(__depth = 0): SuppressionListResponse { return __poolsterFixtures.create("SuppressionListResponse", __depth) as SuppressionListResponse; }
-import type { SuppressionRemoval } from "../../models/SuppressionRemoval.js";
-export function createSuppressionRemoval(__depth = 0): SuppressionRemoval { return __poolsterFixtures.create("SuppressionRemoval", __depth) as SuppressionRemoval; }
-import type { SuppressionRemovalResponse } from "../../models/SuppressionRemovalResponse.js";
-export function createSuppressionRemovalResponse(__depth = 0): SuppressionRemovalResponse { return __poolsterFixtures.create("SuppressionRemovalResponse", __depth) as SuppressionRemovalResponse; }
-import type { SuppressionResponse } from "../../models/SuppressionResponse.js";
-export function createSuppressionResponse(__depth = 0): SuppressionResponse { return __poolsterFixtures.create("SuppressionResponse", __depth) as SuppressionResponse; }
-import type { TemplatePin } from "../../models/TemplatePin.js";
-export function createTemplatePin(__depth = 0): TemplatePin { return __poolsterFixtures.create("TemplatePin", __depth) as TemplatePin; }
-import type { TemplateSelector } from "../../models/TemplateSelector.js";
-export function createTemplateSelector(__depth = 0): TemplateSelector { return __poolsterFixtures.create("TemplateSelector", __depth) as TemplateSelector; }

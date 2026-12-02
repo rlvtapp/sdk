@@ -7,9 +7,15 @@
 import type { ScheduleEventType } from './ScheduleEventType.js'
 
 export type ScheduleEventTypeList = {
+  api_version: string
   data: (ScheduleEventType & {
   host_id?: string
   [key: string]: unknown
 })[]
+  page: {
+  limit: number
+  next_cursor: string | null
+  [key: string]: unknown
+}
   [key: string]: unknown
 }

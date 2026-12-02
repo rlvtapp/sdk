@@ -5,7 +5,7 @@ defmodule RelevateSdk.Models.ScheduleEventType do
   alias RelevateSdk.JSON
 
   @enforce_keys [:availability_schedule_id, :booking_horizon_days, :buffer_after_minutes, :buffer_before_minutes, :description, :duration_minutes, :id, :minimum_notice_minutes, :name, :revision, :slot_interval_minutes, :slug, :state]
-  defstruct [:allow_booking_view_switch, :availability_schedule_id, :booking_horizon_days, :booking_questions, :booking_view, :buffer_after_minutes, :buffer_before_minutes, :calendar_title, :cancellation_notice_minutes, :capacity_limits, :description, :duration_minutes, :id, :max_active_bookings_per_booker, :minimum_notice_minutes, :name, :reschedule_notice_minutes, :revision, :slot_interval_minutes, :slug, :state, :success_redirect, :visibility, poolster_present_fields: nil, additional_properties: %{}]
+  defstruct [:allow_booking_view_switch, :availability_schedule_id, :booking_horizon_days, :booking_questions, :booking_view, :buffer_after_minutes, :buffer_before_minutes, :calendar_title, :cancellation_notice_minutes, :capacity_limits, :description, :duration_minutes, :host_handle, :id, :max_active_bookings_per_booker, :minimum_notice_minutes, :name, :reschedule_notice_minutes, :revision, :slot_interval_minutes, :slug, :state, :success_redirect, :visibility, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     allow_booking_view_switch: boolean() | nil,
@@ -20,6 +20,7 @@ defmodule RelevateSdk.Models.ScheduleEventType do
     capacity_limits: map() | nil,
     description: String.t(),
     duration_minutes: integer(),
+    host_handle: String.t() | nil | nil,
     id: String.t(),
     max_active_bookings_per_booker: integer() | nil | nil,
     minimum_notice_minutes: integer(),
@@ -50,6 +51,7 @@ defmodule RelevateSdk.Models.ScheduleEventType do
       {"capacity_limits", model.capacity_limits},
       {"description", model.description},
       {"duration_minutes", model.duration_minutes},
+      {"host_handle", model.host_handle},
       {"id", model.id},
       {"max_active_bookings_per_booker", model.max_active_bookings_per_booker},
       {"minimum_notice_minutes", model.minimum_notice_minutes},
@@ -64,14 +66,14 @@ defmodule RelevateSdk.Models.ScheduleEventType do
     ]
     |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["availability_schedule_id", "booking_horizon_days", "buffer_after_minutes", "buffer_before_minutes", "description", "duration_minutes", "id", "minimum_notice_minutes", "name", "revision", "slot_interval_minutes", "slug", "state"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "host_handle", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "host_handle", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -90,6 +92,7 @@ defmodule RelevateSdk.Models.ScheduleEventType do
       capacity_limits: Map.get(map, "capacity_limits"),
       description: Map.get(map, "description"),
       duration_minutes: Map.get(map, "duration_minutes"),
+      host_handle: Map.get(map, "host_handle"),
       id: Map.get(map, "id"),
       max_active_bookings_per_booker: Map.get(map, "max_active_bookings_per_booker"),
       minimum_notice_minutes: Map.get(map, "minimum_notice_minutes"),
@@ -102,7 +105,7 @@ defmodule RelevateSdk.Models.ScheduleEventType do
       success_redirect: Map.get(map, "success_redirect"),
       visibility: Map.get(map, "visibility"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]),
+      additional_properties: Map.drop(map, ["allow_booking_view_switch", "availability_schedule_id", "booking_horizon_days", "booking_questions", "booking_view", "buffer_after_minutes", "buffer_before_minutes", "calendar_title", "cancellation_notice_minutes", "capacity_limits", "description", "duration_minutes", "host_handle", "id", "max_active_bookings_per_booker", "minimum_notice_minutes", "name", "reschedule_notice_minutes", "revision", "slot_interval_minutes", "slug", "state", "success_redirect", "visibility"]),
     }
   end
   def from_map(value), do: value

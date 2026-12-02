@@ -3,588 +3,604 @@ from __future__ import annotations
 from ..runtime import ApiError
 from ..models import *
 
-class ListScheduleBookingsStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus503Error(ApiError):
+    """Declared 503 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingStatus400Error(ApiError):
-    """Declared 400 error response for `createScheduleBooking`."""
+class ReplyToEmailInboundStatus401Error(ApiError):
+    """Declared 401 error response for `replyToEmailInbound`."""
+
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ReplyToEmailInboundStatus404Error(ApiError):
+    """Declared 404 error response for `replyToEmailInbound`."""
 
-class CreateScheduleBookingStatus404Error(ApiError):
-    """Declared 404 error response for `createScheduleBooking`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingStatus409Error(ApiError):
-    """Declared 409 error response for `createScheduleBooking`."""
+class ReplyToEmailInboundStatus409Error(ApiError):
+    """Declared 409 error response for `replyToEmailInbound`."""
+
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ReplyToEmailInboundStatus422Error(ApiError):
+    """Declared 422 error response for `replyToEmailInbound`."""
 
-class CreateScheduleBookingStatus503Error(ApiError):
-    """Declared 503 error response for `createScheduleBooking`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleBooking`."""
+class ReplyToEmailInboundStatus429Error(ApiError):
+    """Declared 429 error response for `replyToEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus401Error(ApiError):
-    """Declared 401 error response for `getScheduleBooking`."""
+class ReplyToEmailInboundStatus503Error(ApiError):
+    """Declared 503 error response for `replyToEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus403Error(ApiError):
-    """Declared 403 error response for `getScheduleBooking`."""
+class ListEmailInboxesStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailInboxes`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus404Error(ApiError):
-    """Declared 404 error response for `getScheduleBooking`."""
+class ListEmailInboxesStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailInboxes`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus409Error(ApiError):
-    """Declared 409 error response for `getScheduleBooking`."""
+class ListEmailInboxesStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailInboxes`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus413Error(ApiError):
-    """Declared 413 error response for `getScheduleBooking`."""
+class CreateEmailInboxStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus415Error(ApiError):
-    """Declared 415 error response for `getScheduleBooking`."""
+class CreateEmailInboxStatus409Error(ApiError):
+    """Declared 409 error response for `createEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus422Error(ApiError):
-    """Declared 422 error response for `getScheduleBooking`."""
+class CreateEmailInboxStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleBooking`."""
+class CreateEmailInboxStatus429Error(ApiError):
+    """Declared 429 error response for `createEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus400Error(ApiError):
-    """Declared 400 error response for `markScheduleBookingAttendance`."""
+class CreateEmailInboxStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus401Error(ApiError):
-    """Declared 401 error response for `markScheduleBookingAttendance`."""
+class DisableEmailInboxStatus401Error(ApiError):
+    """Declared 401 error response for `disableEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus403Error(ApiError):
-    """Declared 403 error response for `markScheduleBookingAttendance`."""
+class DisableEmailInboxStatus404Error(ApiError):
+    """Declared 404 error response for `disableEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus404Error(ApiError):
-    """Declared 404 error response for `markScheduleBookingAttendance`."""
+class DisableEmailInboxStatus503Error(ApiError):
+    """Declared 503 error response for `disableEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus409Error(ApiError):
-    """Declared 409 error response for `markScheduleBookingAttendance`."""
+class GetEmailInboxStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus413Error(ApiError):
-    """Declared 413 error response for `markScheduleBookingAttendance`."""
+class GetEmailInboxStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus415Error(ApiError):
-    """Declared 415 error response for `markScheduleBookingAttendance`."""
+class GetEmailInboxStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailInbox`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus422Error(ApiError):
-    """Declared 422 error response for `markScheduleBookingAttendance`."""
+class AddEmailInboxAliasStatus401Error(ApiError):
+    """Declared 401 error response for `addEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkScheduleBookingAttendanceStatus503Error(ApiError):
-    """Declared 503 error response for `markScheduleBookingAttendance`."""
+class AddEmailInboxAliasStatus404Error(ApiError):
+    """Declared 404 error response for `addEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus400Error(ApiError):
-    """Declared 400 error response for `cancelScheduleBooking`."""
+class AddEmailInboxAliasStatus409Error(ApiError):
+    """Declared 409 error response for `addEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus401Error(ApiError):
-    """Declared 401 error response for `cancelScheduleBooking`."""
+class AddEmailInboxAliasStatus422Error(ApiError):
+    """Declared 422 error response for `addEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus403Error(ApiError):
-    """Declared 403 error response for `cancelScheduleBooking`."""
+class AddEmailInboxAliasStatus503Error(ApiError):
+    """Declared 503 error response for `addEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus404Error(ApiError):
-    """Declared 404 error response for `cancelScheduleBooking`."""
+class RemoveEmailInboxAliasStatus401Error(ApiError):
+    """Declared 401 error response for `removeEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus409Error(ApiError):
-    """Declared 409 error response for `cancelScheduleBooking`."""
+class RemoveEmailInboxAliasStatus404Error(ApiError):
+    """Declared 404 error response for `removeEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus413Error(ApiError):
-    """Declared 413 error response for `cancelScheduleBooking`."""
+class RemoveEmailInboxAliasStatus503Error(ApiError):
+    """Declared 503 error response for `removeEmailInboxAlias`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus415Error(ApiError):
-    """Declared 415 error response for `cancelScheduleBooking`."""
+class SendEmailInboxMessageStatus401Error(ApiError):
+    """Declared 401 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus422Error(ApiError):
-    """Declared 422 error response for `cancelScheduleBooking`."""
+class SendEmailInboxMessageStatus404Error(ApiError):
+    """Declared 404 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CancelScheduleBookingStatus503Error(ApiError):
-    """Declared 503 error response for `cancelScheduleBooking`."""
+class SendEmailInboxMessageStatus409Error(ApiError):
+    """Declared 409 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleBookingFeedback`."""
+class SendEmailInboxMessageStatus422Error(ApiError):
+    """Declared 422 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus401Error(ApiError):
-    """Declared 401 error response for `getScheduleBookingFeedback`."""
+class SendEmailInboxMessageStatus429Error(ApiError):
+    """Declared 429 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus404Error(ApiError):
-    """Declared 404 error response for `getScheduleBookingFeedback`."""
+class SendEmailInboxMessageStatus503Error(ApiError):
+    """Declared 503 error response for `sendEmailInboxMessage`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus409Error(ApiError):
-    """Declared 409 error response for `getScheduleBookingFeedback`."""
+class ListEmailThreadsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailThreads`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus422Error(ApiError):
-    """Declared 422 error response for `getScheduleBookingFeedback`."""
+class ListEmailThreadsStatus404Error(ApiError):
+    """Declared 404 error response for `listEmailThreads`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingFeedbackStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleBookingFeedback`."""
+class ListEmailThreadsStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailThreads`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus400Error(ApiError):
-    """Declared 400 error response for `rateScheduleBooking`."""
+class ListEmailThreadsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailThreads`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus401Error(ApiError):
-    """Declared 401 error response for `rateScheduleBooking`."""
+class ListEmailLabelsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailLabels`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus404Error(ApiError):
-    """Declared 404 error response for `rateScheduleBooking`."""
+class ListEmailLabelsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailLabels`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus409Error(ApiError):
-    """Declared 409 error response for `rateScheduleBooking`."""
+class CreateEmailLabelStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus422Error(ApiError):
-    """Declared 422 error response for `rateScheduleBooking`."""
+class CreateEmailLabelStatus409Error(ApiError):
+    """Declared 409 error response for `createEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RateScheduleBookingStatus503Error(ApiError):
-    """Declared 503 error response for `rateScheduleBooking`."""
+class CreateEmailLabelStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus400Error(ApiError):
-    """Declared 400 error response for `createScheduleBookingManagementLink`."""
+class CreateEmailLabelStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus401Error(ApiError):
-    """Declared 401 error response for `createScheduleBookingManagementLink`."""
+class DeleteEmailLabelStatus401Error(ApiError):
+    """Declared 401 error response for `deleteEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus403Error(ApiError):
-    """Declared 403 error response for `createScheduleBookingManagementLink`."""
+class DeleteEmailLabelStatus404Error(ApiError):
+    """Declared 404 error response for `deleteEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus404Error(ApiError):
-    """Declared 404 error response for `createScheduleBookingManagementLink`."""
+class DeleteEmailLabelStatus503Error(ApiError):
+    """Declared 503 error response for `deleteEmailLabel`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus409Error(ApiError):
-    """Declared 409 error response for `createScheduleBookingManagementLink`."""
+class ListEmailSegmentsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailSegments`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus413Error(ApiError):
-    """Declared 413 error response for `createScheduleBookingManagementLink`."""
+class ListEmailSegmentsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailSegments`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus415Error(ApiError):
-    """Declared 415 error response for `createScheduleBookingManagementLink`."""
+class GetEmailSegmentStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailSegment`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus422Error(ApiError):
-    """Declared 422 error response for `createScheduleBookingManagementLink`."""
+class GetEmailSegmentStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailSegment`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleBookingManagementLinkStatus503Error(ApiError):
-    """Declared 503 error response for `createScheduleBookingManagementLink`."""
+class GetEmailSegmentStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailSegment`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus400Error(ApiError):
-    """Declared 400 error response for `rescheduleScheduleBooking`."""
+class ListEmailSenderIdentitiesStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailSenderIdentities`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus401Error(ApiError):
-    """Declared 401 error response for `rescheduleScheduleBooking`."""
+class ListEmailSenderIdentitiesStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailSenderIdentities`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus404Error(ApiError):
-    """Declared 404 error response for `rescheduleScheduleBooking`."""
+class GetEmailSenderIdentityStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailSenderIdentity`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus409Error(ApiError):
-    """Declared 409 error response for `rescheduleScheduleBooking`."""
+class GetEmailSenderIdentityStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailSenderIdentity`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus422Error(ApiError):
-    """Declared 422 error response for `rescheduleScheduleBooking`."""
+class GetEmailSenderIdentityStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailSenderIdentity`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RescheduleScheduleBookingStatus503Error(ApiError):
-    """Declared 503 error response for `rescheduleScheduleBooking`."""
+class ListEmailSuppressionsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailSuppressions`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleBookingSlots`."""
+class ListEmailSuppressionsStatus403Error(ApiError):
+    """Declared 403 error response for `listEmailSuppressions`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleBookingSlots`."""
+class ListEmailSuppressionsStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailSuppressions`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleBookingSlots`."""
+class ListEmailSuppressionsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailSuppressions`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleBookingSlots`."""
+class CreateEmailSuppressionStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus422Error(ApiError):
-    """Declared 422 error response for `listScheduleBookingSlots`."""
+class CreateEmailSuppressionStatus403Error(ApiError):
+    """Declared 403 error response for `createEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingSlotsStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleBookingSlots`."""
+class CreateEmailSuppressionStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatusStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleBookingStatus`."""
+class CreateEmailSuppressionStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailSuppression`."""
+
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateEmailSuppressionBatchStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailSuppressionBatch`."""
 
-class GetScheduleBookingStatusStatus401Error(ApiError):
-    """Declared 401 error response for `getScheduleBookingStatus`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingStatusStatus409Error(ApiError):
-    """Declared 409 error response for `getScheduleBookingStatus`."""
+class CreateEmailSuppressionBatchStatus403Error(ApiError):
+    """Declared 403 error response for `createEmailSuppressionBatch`."""
+
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class CreateEmailSuppressionBatchStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailSuppressionBatch`."""
 
-class GetScheduleBookingStatusStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleBookingStatus`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleEventTypes`."""
+class CreateEmailSuppressionBatchStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailSuppressionBatch`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus401Error(ApiError):
+    """Declared 401 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus403Error(ApiError):
-    """Declared 403 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus403Error(ApiError):
+    """Declared 403 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus404Error(ApiError):
+    """Declared 404 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus409Error(ApiError):
+    """Declared 409 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus413Error(ApiError):
-    """Declared 413 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus422Error(ApiError):
+    """Declared 422 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus415Error(ApiError):
-    """Declared 415 error response for `listScheduleEventTypes`."""
+class DeleteEmailSuppressionStatus503Error(ApiError):
+    """Declared 503 error response for `deleteEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus422Error(ApiError):
-    """Declared 422 error response for `listScheduleEventTypes`."""
+class GetEmailSuppressionStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleEventTypesStatus503Error(ApiError):
-    """Declared 503 error response for `listScheduleEventTypes`."""
+class GetEmailSuppressionStatus403Error(ApiError):
+    """Declared 403 error response for `getEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus400Error(ApiError):
-    """Declared 400 error response for `createScheduleEventType`."""
+class GetEmailSuppressionStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus401Error(ApiError):
-    """Declared 401 error response for `createScheduleEventType`."""
+class GetEmailSuppressionStatus422Error(ApiError):
+    """Declared 422 error response for `getEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus403Error(ApiError):
-    """Declared 403 error response for `createScheduleEventType`."""
+class GetEmailSuppressionStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailSuppression`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus404Error(ApiError):
-    """Declared 404 error response for `createScheduleEventType`."""
+class ListEmailTemplatesStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailTemplates`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus409Error(ApiError):
-    """Declared 409 error response for `createScheduleEventType`."""
+class ListEmailTemplatesStatus403Error(ApiError):
+    """Declared 403 error response for `listEmailTemplates`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus413Error(ApiError):
-    """Declared 413 error response for `createScheduleEventType`."""
+class CreateEmailTemplateStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus415Error(ApiError):
-    """Declared 415 error response for `createScheduleEventType`."""
+class CreateEmailTemplateStatus403Error(ApiError):
+    """Declared 403 error response for `createEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus422Error(ApiError):
-    """Declared 422 error response for `createScheduleEventType`."""
+class CreateEmailTemplateStatus409Error(ApiError):
+    """Declared 409 error response for `createEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateScheduleEventTypeStatus503Error(ApiError):
-    """Declared 503 error response for `createScheduleEventType`."""
+class CreateEmailTemplateStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleEventType`."""
+class DeleteEmailTemplateStatus404Error(ApiError):
+    """Declared 404 error response for `deleteEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus401Error(ApiError):
-    """Declared 401 error response for `getScheduleEventType`."""
+class DeleteEmailTemplateStatus409Error(ApiError):
+    """Declared 409 error response for `deleteEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus403Error(ApiError):
-    """Declared 403 error response for `getScheduleEventType`."""
+class GetEmailTemplateStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus404Error(ApiError):
-    """Declared 404 error response for `getScheduleEventType`."""
+class GetEmailTemplateStatus409Error(ApiError):
+    """Declared 409 error response for `getEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus409Error(ApiError):
-    """Declared 409 error response for `getScheduleEventType`."""
+class GetEmailTemplateStatus422Error(ApiError):
+    """Declared 422 error response for `getEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus413Error(ApiError):
-    """Declared 413 error response for `getScheduleEventType`."""
+class UpdateEmailTemplateStatus404Error(ApiError):
+    """Declared 404 error response for `updateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus415Error(ApiError):
-    """Declared 415 error response for `getScheduleEventType`."""
+class UpdateEmailTemplateStatus409Error(ApiError):
+    """Declared 409 error response for `updateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus422Error(ApiError):
-    """Declared 422 error response for `getScheduleEventType`."""
+class UpdateEmailTemplateStatus422Error(ApiError):
+    """Declared 422 error response for `updateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleEventTypeStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleEventType`."""
+class DuplicateEmailTemplateStatus401Error(ApiError):
+    """Declared 401 error response for `duplicateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleEventTypeStatus400Error(ApiError):
-    """Declared 400 error response for `replaceScheduleEventType`."""
+class DuplicateEmailTemplateStatus403Error(ApiError):
+    """Declared 403 error response for `duplicateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleEventTypeStatus401Error(ApiError):
-    """Declared 401 error response for `replaceScheduleEventType`."""
+class DuplicateEmailTemplateStatus404Error(ApiError):
+    """Declared 404 error response for `duplicateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleEventTypeStatus403Error(ApiError):
-    """Declared 403 error response for `replaceScheduleEventType`."""
+class DuplicateEmailTemplateStatus409Error(ApiError):
+    """Declared 409 error response for `duplicateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplaceScheduleEventTypeStatus404Error(ApiError):
-    """Declared 404 error response for `replaceScheduleEventType`."""
+class DuplicateEmailTemplateStatus422Error(ApiError):
+    """Declared 422 error response for `duplicateEmailTemplate`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-__all__ = ["ListScheduleBookingsStatus503Error","CreateScheduleBookingStatus400Error","CreateScheduleBookingStatus404Error","CreateScheduleBookingStatus409Error","CreateScheduleBookingStatus503Error","GetScheduleBookingStatus400Error","GetScheduleBookingStatus401Error","GetScheduleBookingStatus403Error","GetScheduleBookingStatus404Error","GetScheduleBookingStatus409Error","GetScheduleBookingStatus413Error","GetScheduleBookingStatus415Error","GetScheduleBookingStatus422Error","GetScheduleBookingStatus503Error","MarkScheduleBookingAttendanceStatus400Error","MarkScheduleBookingAttendanceStatus401Error","MarkScheduleBookingAttendanceStatus403Error","MarkScheduleBookingAttendanceStatus404Error","MarkScheduleBookingAttendanceStatus409Error","MarkScheduleBookingAttendanceStatus413Error","MarkScheduleBookingAttendanceStatus415Error","MarkScheduleBookingAttendanceStatus422Error","MarkScheduleBookingAttendanceStatus503Error","CancelScheduleBookingStatus400Error","CancelScheduleBookingStatus401Error","CancelScheduleBookingStatus403Error","CancelScheduleBookingStatus404Error","CancelScheduleBookingStatus409Error","CancelScheduleBookingStatus413Error","CancelScheduleBookingStatus415Error","CancelScheduleBookingStatus422Error","CancelScheduleBookingStatus503Error","GetScheduleBookingFeedbackStatus400Error","GetScheduleBookingFeedbackStatus401Error","GetScheduleBookingFeedbackStatus404Error","GetScheduleBookingFeedbackStatus409Error","GetScheduleBookingFeedbackStatus422Error","GetScheduleBookingFeedbackStatus503Error","RateScheduleBookingStatus400Error","RateScheduleBookingStatus401Error","RateScheduleBookingStatus404Error","RateScheduleBookingStatus409Error","RateScheduleBookingStatus422Error","RateScheduleBookingStatus503Error","CreateScheduleBookingManagementLinkStatus400Error","CreateScheduleBookingManagementLinkStatus401Error","CreateScheduleBookingManagementLinkStatus403Error","CreateScheduleBookingManagementLinkStatus404Error","CreateScheduleBookingManagementLinkStatus409Error","CreateScheduleBookingManagementLinkStatus413Error","CreateScheduleBookingManagementLinkStatus415Error","CreateScheduleBookingManagementLinkStatus422Error","CreateScheduleBookingManagementLinkStatus503Error","RescheduleScheduleBookingStatus400Error","RescheduleScheduleBookingStatus401Error","RescheduleScheduleBookingStatus404Error","RescheduleScheduleBookingStatus409Error","RescheduleScheduleBookingStatus422Error","RescheduleScheduleBookingStatus503Error","ListScheduleBookingSlotsStatus400Error","ListScheduleBookingSlotsStatus401Error","ListScheduleBookingSlotsStatus404Error","ListScheduleBookingSlotsStatus409Error","ListScheduleBookingSlotsStatus422Error","ListScheduleBookingSlotsStatus503Error","GetScheduleBookingStatusStatus400Error","GetScheduleBookingStatusStatus401Error","GetScheduleBookingStatusStatus409Error","GetScheduleBookingStatusStatus503Error","ListScheduleEventTypesStatus400Error","ListScheduleEventTypesStatus401Error","ListScheduleEventTypesStatus403Error","ListScheduleEventTypesStatus404Error","ListScheduleEventTypesStatus409Error","ListScheduleEventTypesStatus413Error","ListScheduleEventTypesStatus415Error","ListScheduleEventTypesStatus422Error","ListScheduleEventTypesStatus503Error","CreateScheduleEventTypeStatus400Error","CreateScheduleEventTypeStatus401Error","CreateScheduleEventTypeStatus403Error","CreateScheduleEventTypeStatus404Error","CreateScheduleEventTypeStatus409Error","CreateScheduleEventTypeStatus413Error","CreateScheduleEventTypeStatus415Error","CreateScheduleEventTypeStatus422Error","CreateScheduleEventTypeStatus503Error","GetScheduleEventTypeStatus400Error","GetScheduleEventTypeStatus401Error","GetScheduleEventTypeStatus403Error","GetScheduleEventTypeStatus404Error","GetScheduleEventTypeStatus409Error","GetScheduleEventTypeStatus413Error","GetScheduleEventTypeStatus415Error","GetScheduleEventTypeStatus422Error","GetScheduleEventTypeStatus503Error","ReplaceScheduleEventTypeStatus400Error","ReplaceScheduleEventTypeStatus401Error","ReplaceScheduleEventTypeStatus403Error","ReplaceScheduleEventTypeStatus404Error"]
+__all__ = ["ForwardEmailInboundStatus503Error","ReplyToEmailInboundStatus401Error","ReplyToEmailInboundStatus404Error","ReplyToEmailInboundStatus409Error","ReplyToEmailInboundStatus422Error","ReplyToEmailInboundStatus429Error","ReplyToEmailInboundStatus503Error","ListEmailInboxesStatus401Error","ListEmailInboxesStatus422Error","ListEmailInboxesStatus503Error","CreateEmailInboxStatus401Error","CreateEmailInboxStatus409Error","CreateEmailInboxStatus422Error","CreateEmailInboxStatus429Error","CreateEmailInboxStatus503Error","DisableEmailInboxStatus401Error","DisableEmailInboxStatus404Error","DisableEmailInboxStatus503Error","GetEmailInboxStatus401Error","GetEmailInboxStatus404Error","GetEmailInboxStatus503Error","AddEmailInboxAliasStatus401Error","AddEmailInboxAliasStatus404Error","AddEmailInboxAliasStatus409Error","AddEmailInboxAliasStatus422Error","AddEmailInboxAliasStatus503Error","RemoveEmailInboxAliasStatus401Error","RemoveEmailInboxAliasStatus404Error","RemoveEmailInboxAliasStatus503Error","SendEmailInboxMessageStatus401Error","SendEmailInboxMessageStatus404Error","SendEmailInboxMessageStatus409Error","SendEmailInboxMessageStatus422Error","SendEmailInboxMessageStatus429Error","SendEmailInboxMessageStatus503Error","ListEmailThreadsStatus401Error","ListEmailThreadsStatus404Error","ListEmailThreadsStatus422Error","ListEmailThreadsStatus503Error","ListEmailLabelsStatus401Error","ListEmailLabelsStatus503Error","CreateEmailLabelStatus401Error","CreateEmailLabelStatus409Error","CreateEmailLabelStatus422Error","CreateEmailLabelStatus503Error","DeleteEmailLabelStatus401Error","DeleteEmailLabelStatus404Error","DeleteEmailLabelStatus503Error","ListEmailSegmentsStatus401Error","ListEmailSegmentsStatus503Error","GetEmailSegmentStatus401Error","GetEmailSegmentStatus404Error","GetEmailSegmentStatus503Error","ListEmailSenderIdentitiesStatus401Error","ListEmailSenderIdentitiesStatus503Error","GetEmailSenderIdentityStatus401Error","GetEmailSenderIdentityStatus404Error","GetEmailSenderIdentityStatus503Error","ListEmailSuppressionsStatus401Error","ListEmailSuppressionsStatus403Error","ListEmailSuppressionsStatus422Error","ListEmailSuppressionsStatus503Error","CreateEmailSuppressionStatus401Error","CreateEmailSuppressionStatus403Error","CreateEmailSuppressionStatus422Error","CreateEmailSuppressionStatus503Error","CreateEmailSuppressionBatchStatus401Error","CreateEmailSuppressionBatchStatus403Error","CreateEmailSuppressionBatchStatus422Error","CreateEmailSuppressionBatchStatus503Error","DeleteEmailSuppressionStatus401Error","DeleteEmailSuppressionStatus403Error","DeleteEmailSuppressionStatus404Error","DeleteEmailSuppressionStatus409Error","DeleteEmailSuppressionStatus422Error","DeleteEmailSuppressionStatus503Error","GetEmailSuppressionStatus401Error","GetEmailSuppressionStatus403Error","GetEmailSuppressionStatus404Error","GetEmailSuppressionStatus422Error","GetEmailSuppressionStatus503Error","ListEmailTemplatesStatus401Error","ListEmailTemplatesStatus403Error","CreateEmailTemplateStatus401Error","CreateEmailTemplateStatus403Error","CreateEmailTemplateStatus409Error","CreateEmailTemplateStatus422Error","DeleteEmailTemplateStatus404Error","DeleteEmailTemplateStatus409Error","GetEmailTemplateStatus404Error","GetEmailTemplateStatus409Error","GetEmailTemplateStatus422Error","UpdateEmailTemplateStatus404Error","UpdateEmailTemplateStatus409Error","UpdateEmailTemplateStatus422Error","DuplicateEmailTemplateStatus401Error","DuplicateEmailTemplateStatus403Error","DuplicateEmailTemplateStatus404Error","DuplicateEmailTemplateStatus409Error","DuplicateEmailTemplateStatus422Error"]

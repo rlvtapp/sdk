@@ -11,6 +11,190 @@ from .models import *
 
 
 class Operations001:
+    def create_email_label(self, *, body: LabelInput) -> None:
+        _poolster_path = "/email/labels"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailLabelStatus401Error, ErrorResponse), 409: (CreateEmailLabelStatus409Error, ErrorResponse), 422: (CreateEmailLabelStatus422Error, ErrorResponse), 503: (CreateEmailLabelStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailLabel")
+        return cast(None, result)
+
+    def delete_email_label(self, *, label_id: str) -> None:
+        _poolster_path = "/email/labels/{label_id}"
+        _poolster_path = _poolster_path.replace("{label_id}", quote(str(label_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteEmailLabelStatus401Error, ErrorResponse), 404: (DeleteEmailLabelStatus404Error, ErrorResponse), 503: (DeleteEmailLabelStatus503Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailLabel")
+        return cast(None, result)
+
+    def list_email_segments(self, *, limit: int | None = None) -> SegmentListResponse:
+        _poolster_path = "/email/segments"
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSegmentsStatus401Error, ErrorResponse), 503: (ListEmailSegmentsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSegments")
+        return SegmentListResponse.from_dict(result) if isinstance(result, dict) else cast(SegmentListResponse, result)
+
+    def get_email_segment(self, *, id: str) -> SegmentResponse:
+        _poolster_path = "/email/segments/{id}"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSegmentStatus401Error, ErrorResponse), 404: (GetEmailSegmentStatus404Error, ErrorResponse), 503: (GetEmailSegmentStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSegment")
+        return SegmentResponse.from_dict(result) if isinstance(result, dict) else cast(SegmentResponse, result)
+
+    def list_email_sender_identities(self, *, limit: int | None = None) -> SenderIdentityListResponse:
+        _poolster_path = "/email/sender-identities"
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSenderIdentitiesStatus401Error, ErrorResponse), 503: (ListEmailSenderIdentitiesStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSenderIdentities")
+        return SenderIdentityListResponse.from_dict(result) if isinstance(result, dict) else cast(SenderIdentityListResponse, result)
+
+    def get_email_sender_identity(self, *, id: str) -> SenderIdentityResponse:
+        _poolster_path = "/email/sender-identities/{id}"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSenderIdentityStatus401Error, ErrorResponse), 404: (GetEmailSenderIdentityStatus404Error, ErrorResponse), 503: (GetEmailSenderIdentityStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSenderIdentity")
+        return SenderIdentityResponse.from_dict(result) if isinstance(result, dict) else cast(SenderIdentityResponse, result)
+
+    def list_email_suppressions(self, *, limit: int | None = None, offset: int | None = None, reason: str | None = None, scope: str | None = None, address: str | None = None, status: str | None = None) -> SuppressionListResponse:
+        _poolster_path = "/email/suppressions"
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if offset is not None:
+            _poolster_query["offset"] = offset
+        if reason is not None:
+            _poolster_query["reason"] = reason
+        if scope is not None:
+            _poolster_query["scope"] = scope
+        if address is not None:
+            _poolster_query["address"] = address
+        if status is not None:
+            _poolster_query["status"] = status
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailSuppressionsStatus401Error, ErrorResponse), 403: (ListEmailSuppressionsStatus403Error, ErrorResponse), 422: (ListEmailSuppressionsStatus422Error, ErrorResponse), 503: (ListEmailSuppressionsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailSuppressions")
+        return SuppressionListResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionListResponse, result)
+
+    def create_email_suppression(self, *, body: NewSuppression) -> SuppressionResponse:
+        _poolster_path = "/email/suppressions"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailSuppressionStatus401Error, ErrorResponse), 403: (CreateEmailSuppressionStatus403Error, ErrorResponse), 422: (CreateEmailSuppressionStatus422Error, ErrorResponse), 503: (CreateEmailSuppressionStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailSuppression")
+        return SuppressionResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionResponse, result)
+
+    def create_email_suppression_batch(self, *, body: SuppressionBatchRequest) -> SuppressionBatchResponse:
+        _poolster_path = "/email/suppressions/batch"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailSuppressionBatchStatus401Error, ErrorResponse), 403: (CreateEmailSuppressionBatchStatus403Error, ErrorResponse), 422: (CreateEmailSuppressionBatchStatus422Error, ErrorResponse), 503: (CreateEmailSuppressionBatchStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailSuppressionBatch")
+        return SuppressionBatchResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionBatchResponse, result)
+
+    def delete_email_suppression(self, *, address: str) -> SuppressionRemovalResponse:
+        _poolster_path = "/email/suppressions/{address}"
+        _poolster_path = _poolster_path.replace("{address}", quote(str(address), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteEmailSuppressionStatus401Error, ErrorResponse), 403: (DeleteEmailSuppressionStatus403Error, ErrorResponse), 404: (DeleteEmailSuppressionStatus404Error, ErrorResponse), 409: (DeleteEmailSuppressionStatus409Error, ErrorResponse), 422: (DeleteEmailSuppressionStatus422Error, ErrorResponse), 503: (DeleteEmailSuppressionStatus503Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailSuppression")
+        return SuppressionRemovalResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionRemovalResponse, result)
+
+    def get_email_suppression(self, *, address: str) -> SuppressionResponse:
+        _poolster_path = "/email/suppressions/{address}"
+        _poolster_path = _poolster_path.replace("{address}", quote(str(address), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailSuppressionStatus401Error, ErrorResponse), 403: (GetEmailSuppressionStatus403Error, ErrorResponse), 404: (GetEmailSuppressionStatus404Error, ErrorResponse), 422: (GetEmailSuppressionStatus422Error, ErrorResponse), 503: (GetEmailSuppressionStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailSuppression")
+        return SuppressionResponse.from_dict(result) if isinstance(result, dict) else cast(SuppressionResponse, result)
+
+    def list_email_templates(self) -> None:
+        _poolster_path = "/email/templates"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailTemplatesStatus401Error, ErrorResponse), 403: (ListEmailTemplatesStatus403Error, ErrorResponse)}, retryable=True, response_operation="listEmailTemplates")
+        return cast(None, result)
+
+    def create_email_template(self, *, body: CreateTemplateRequest) -> None:
+        _poolster_path = "/email/templates"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailTemplateStatus401Error, ErrorResponse), 403: (CreateEmailTemplateStatus403Error, ErrorResponse), 409: (CreateEmailTemplateStatus409Error, ErrorResponse), 422: (CreateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="createEmailTemplate")
+        return cast(None, result)
+
+    def delete_email_template(self, *, template: str) -> None:
+        _poolster_path = "/email/templates/{template}"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (DeleteEmailTemplateStatus404Error, ErrorResponse), 409: (DeleteEmailTemplateStatus409Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailTemplate")
+        return cast(None, result)
+
+    def get_email_template(self, *, template: str, version: int | None = None, draft: bool | None = None) -> None:
+        _poolster_path = "/email/templates/{template}"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = {}
+        if version is not None:
+            _poolster_query["version"] = version
+        if draft is not None:
+            _poolster_query["draft"] = draft
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (GetEmailTemplateStatus404Error, ErrorResponse), 409: (GetEmailTemplateStatus409Error, ErrorResponse), 422: (GetEmailTemplateStatus422Error, ErrorResponse)}, retryable=True, response_operation="getEmailTemplate")
+        return cast(None, result)
+
+    def update_email_template(self, *, template: str, body: UpdateTemplateRequest) -> None:
+        _poolster_path = "/email/templates/{template}"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={404: (UpdateEmailTemplateStatus404Error, ErrorResponse), 409: (UpdateEmailTemplateStatus409Error, ErrorResponse), 422: (UpdateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="updateEmailTemplate")
+        return cast(None, result)
+
+    def duplicate_email_template(self, *, template: str, body: None | DuplicateTemplateRequest | None = None) -> None:
+        _poolster_path = "/email/templates/{template}/duplicate"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (DuplicateEmailTemplateStatus401Error, ErrorResponse), 403: (DuplicateEmailTemplateStatus403Error, ErrorResponse), 404: (DuplicateEmailTemplateStatus404Error, ErrorResponse), 409: (DuplicateEmailTemplateStatus409Error, ErrorResponse), 422: (DuplicateEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="duplicateEmailTemplate")
+        return cast(None, result)
+
+    def publish_email_template(self, *, template: str) -> None:
+        _poolster_path = "/email/templates/{template}/publish"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={404: (PublishEmailTemplateStatus404Error, ErrorResponse), 422: (PublishEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="publishEmailTemplate")
+        return cast(None, result)
+
+    def render_email_template(self, *, template: str, body: RenderRequest) -> None:
+        _poolster_path = "/email/templates/{template}/render"
+        _poolster_path = _poolster_path.replace("{template}", quote(str(template), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={404: (RenderEmailTemplateStatus404Error, ErrorResponse), 409: (RenderEmailTemplateStatus409Error, ErrorResponse), 422: (RenderEmailTemplateStatus422Error, ErrorResponse)}, retryable=False, response_operation="renderEmailTemplate")
+        return cast(None, result)
+
+    def get_email_thread(self, *, thread_id: str, limit: int | None = None, before: str | None = None) -> ThreadResponse:
+        _poolster_path = "/email/threads/{thread_id}"
+        _poolster_path = _poolster_path.replace("{thread_id}", quote(str(thread_id), safe=""))
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if before is not None:
+            _poolster_query["before"] = before
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailThreadStatus401Error, ErrorResponse), 404: (GetEmailThreadStatus404Error, ErrorResponse), 422: (GetEmailThreadStatus422Error, ErrorResponse), 503: (GetEmailThreadStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailThread")
+        return ThreadResponse.from_dict(result) if isinstance(result, dict) else cast(ThreadResponse, result)
+
+    def update_email_thread(self, *, thread_id: str, body: ThreadUpdate) -> None:
+        _poolster_path = "/email/threads/{thread_id}"
+        _poolster_path = _poolster_path.replace("{thread_id}", quote(str(thread_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailThreadStatus401Error, ErrorResponse), 404: (UpdateEmailThreadStatus404Error, ErrorResponse), 422: (UpdateEmailThreadStatus422Error, ErrorResponse), 503: (UpdateEmailThreadStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailThread")
+        return cast(None, result)
+
     def add_email_thread_note(self, *, thread_id: str, body: NoteInput) -> None:
         _poolster_path = "/email/threads/{thread_id}/notes"
         _poolster_path = _poolster_path.replace("{thread_id}", quote(str(thread_id), safe=""))
@@ -27,6 +211,38 @@ class Operations001:
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (MarkEmailThreadReadStatus401Error, ErrorResponse), 404: (MarkEmailThreadReadStatus404Error, ErrorResponse), 503: (MarkEmailThreadReadStatus503Error, ErrorResponse)}, retryable=False, response_operation="markEmailThreadRead")
         return cast(None, result)
 
+    def list_email_topics(self, *, include_archived: bool | None = None) -> TopicListResponse:
+        _poolster_path = "/email/topics"
+        _poolster_query: dict[str, Any] | None = {}
+        if include_archived is not None:
+            _poolster_query["include_archived"] = include_archived
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailTopicsStatus401Error, ErrorResponse), 503: (ListEmailTopicsStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailTopics")
+        return TopicListResponse.from_dict(result) if isinstance(result, dict) else cast(TopicListResponse, result)
+
+    def create_email_topic(self, *, body: CreateTopic) -> TopicResponse:
+        _poolster_path = "/email/topics"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailTopicStatus401Error, ErrorResponse), 409: (CreateEmailTopicStatus409Error, ErrorResponse), 422: (CreateEmailTopicStatus422Error, ErrorResponse), 503: (CreateEmailTopicStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailTopic")
+        return TopicResponse.from_dict(result) if isinstance(result, dict) else cast(TopicResponse, result)
+
+    def get_email_topic(self, *, id: str) -> TopicResponse:
+        _poolster_path = "/email/topics/{id}"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailTopicStatus401Error, ErrorResponse), 404: (GetEmailTopicStatus404Error, ErrorResponse), 503: (GetEmailTopicStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailTopic")
+        return TopicResponse.from_dict(result) if isinstance(result, dict) else cast(TopicResponse, result)
+
+    def update_email_topic(self, *, id: str, body: UpdateTopic) -> TopicResponse:
+        _poolster_path = "/email/topics/{id}"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailTopicStatus401Error, ErrorResponse), 404: (UpdateEmailTopicStatus404Error, ErrorResponse), 409: (UpdateEmailTopicStatus409Error, ErrorResponse), 422: (UpdateEmailTopicStatus422Error, ErrorResponse), 503: (UpdateEmailTopicStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailTopic")
+        return TopicResponse.from_dict(result) if isinstance(result, dict) else cast(TopicResponse, result)
+
     def get_email_usage(self) -> None:
         _poolster_path = "/email/usage"
         _poolster_query: dict[str, Any] | None = None
@@ -34,83 +250,77 @@ class Operations001:
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetEmailUsageStatus401Error, ErrorResponse), 403: (GetEmailUsageStatus403Error, ErrorResponse), 503: (GetEmailUsageStatus503Error, ErrorResponse)}, retryable=True, response_operation="getEmailUsage")
         return cast(None, result)
 
-    def list_email_webhooks(self) -> WebhookListResponse:
-        _poolster_path = "/email/webhooks"
+    def create_page(self, *, idempotency_key: str | None = None, body: PagesPageCreate) -> dict[str, Any]:
+        _poolster_path = "/pages"
         _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailWebhooksStatus401Error, ErrorResponse), 503: (ListEmailWebhooksStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailWebhooks")
-        return WebhookListResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookListResponse, result)
+        _poolster_headers: dict[str, str] | None = {}
+        if idempotency_key is not None:
+            _poolster_headers["Idempotency-Key"] = str(idempotency_key)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreatePageStatus400Error, PagesApiError), 401: (CreatePageStatus401Error, PagesApiError), 403: (CreatePageStatus403Error, PagesApiError), 404: (CreatePageStatus404Error, PagesApiError), 409: (CreatePageStatus409Error, PagesApiError), 413: (CreatePageStatus413Error, PagesApiError), 415: (CreatePageStatus415Error, PagesApiError), 429: (CreatePageStatus429Error, PagesApiError), 503: (CreatePageStatus503Error, PagesApiError)}, retryable=True, response_operation="createPage")
+        return cast(dict[str, Any], result)
 
-    def create_email_webhook(self, *, body: HookCreate) -> CreateWebhookResponse:
-        _poolster_path = "/email/webhooks"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateEmailWebhookStatus401Error, ErrorResponse), 422: (CreateEmailWebhookStatus422Error, ErrorResponse), 503: (CreateEmailWebhookStatus503Error, ErrorResponse)}, retryable=False, response_operation="createEmailWebhook")
-        return CreateWebhookResponse.from_dict(result) if isinstance(result, dict) else cast(CreateWebhookResponse, result)
-
-    def delete_email_webhook(self, *, webhook_id: str) -> None:
-        _poolster_path = "/email/webhooks/{webhook_id}"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteEmailWebhookStatus401Error, ErrorResponse), 404: (DeleteEmailWebhookStatus404Error, ErrorResponse), 503: (DeleteEmailWebhookStatus503Error, ErrorResponse)}, retryable=True, response_operation="deleteEmailWebhook")
-        return cast(None, result)
-
-    def update_email_webhook(self, *, webhook_id: str, body: HookUpdate) -> WebhookResponse:
-        _poolster_path = "/email/webhooks/{webhook_id}"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateEmailWebhookStatus401Error, ErrorResponse), 404: (UpdateEmailWebhookStatus404Error, ErrorResponse), 422: (UpdateEmailWebhookStatus422Error, ErrorResponse), 503: (UpdateEmailWebhookStatus503Error, ErrorResponse)}, retryable=False, response_operation="updateEmailWebhook")
-        return WebhookResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookResponse, result)
-
-    def list_email_webhook_deliveries(self, *, webhook_id: str, limit: int | None = None) -> WebhookDeliveryListResponse:
-        _poolster_path = "/email/webhooks/{webhook_id}/deliveries"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
+    def list_page_comments(self, *, block_id: str, limit: int | None = None, after: str | None = None) -> dict[str, Any]:
+        _poolster_path = "/pages/comments"
         _poolster_query: dict[str, Any] | None = {}
+        if block_id is not None:
+            _poolster_query["block_id"] = block_id
         if limit is not None:
             _poolster_query["limit"] = limit
+        if after is not None:
+            _poolster_query["after"] = after
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListEmailWebhookDeliveriesStatus401Error, ErrorResponse), 422: (ListEmailWebhookDeliveriesStatus422Error, ErrorResponse), 503: (ListEmailWebhookDeliveriesStatus503Error, ErrorResponse)}, retryable=True, response_operation="listEmailWebhookDeliveries")
-        return WebhookDeliveryListResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookDeliveryListResponse, result)
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListPageCommentsStatus400Error, PagesApiError), 401: (ListPageCommentsStatus401Error, PagesApiError), 403: (ListPageCommentsStatus403Error, PagesApiError), 404: (ListPageCommentsStatus404Error, PagesApiError), 409: (ListPageCommentsStatus409Error, PagesApiError), 413: (ListPageCommentsStatus413Error, PagesApiError), 415: (ListPageCommentsStatus415Error, PagesApiError), 429: (ListPageCommentsStatus429Error, PagesApiError), 503: (ListPageCommentsStatus503Error, PagesApiError)}, retryable=True, response_operation="listPageComments")
+        return cast(dict[str, Any], result)
 
-    def replay_email_webhook_delivery(self, *, webhook_id: str, delivery_id: str) -> None:
-        _poolster_path = "/email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
-        _poolster_path = _poolster_path.replace("{delivery_id}", quote(str(delivery_id), safe=""))
+    def create_page_comment(self, *, idempotency_key: str | None = None, body: PagesCommentCreate) -> dict[str, Any]:
+        _poolster_path = "/pages/comments"
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = {}
+        if idempotency_key is not None:
+            _poolster_headers["Idempotency-Key"] = str(idempotency_key)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreatePageCommentStatus400Error, PagesApiError), 401: (CreatePageCommentStatus401Error, PagesApiError), 403: (CreatePageCommentStatus403Error, PagesApiError), 404: (CreatePageCommentStatus404Error, PagesApiError), 409: (CreatePageCommentStatus409Error, PagesApiError), 413: (CreatePageCommentStatus413Error, PagesApiError), 415: (CreatePageCommentStatus415Error, PagesApiError), 429: (CreatePageCommentStatus429Error, PagesApiError), 503: (CreatePageCommentStatus503Error, PagesApiError)}, retryable=True, response_operation="createPageComment")
+        return cast(dict[str, Any], result)
+
+    def search_pages(self, *, body: PagesSearchRequest) -> dict[str, Any]:
+        _poolster_path = "/pages/search"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ReplayEmailWebhookDeliveryStatus401Error, ErrorResponse), 404: (ReplayEmailWebhookDeliveryStatus404Error, ErrorResponse), 409: (ReplayEmailWebhookDeliveryStatus409Error, ErrorResponse), 503: (ReplayEmailWebhookDeliveryStatus503Error, ErrorResponse)}, retryable=False, response_operation="replayEmailWebhookDelivery")
-        return cast(None, result)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (SearchPagesStatus400Error, PagesApiError), 401: (SearchPagesStatus401Error, PagesApiError), 403: (SearchPagesStatus403Error, PagesApiError), 404: (SearchPagesStatus404Error, PagesApiError), 409: (SearchPagesStatus409Error, PagesApiError), 413: (SearchPagesStatus413Error, PagesApiError), 415: (SearchPagesStatus415Error, PagesApiError), 429: (SearchPagesStatus429Error, PagesApiError), 503: (SearchPagesStatus503Error, PagesApiError)}, retryable=False, response_operation="searchPages")
+        return cast(dict[str, Any], result)
 
-    def replay_email_webhook_range(self, *, webhook_id: str, body: ReplayRange) -> None:
-        _poolster_path = "/email/webhooks/{webhook_id}/replay"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
+    def get_page(self, *, page_id: str) -> dict[str, Any]:
+        _poolster_path = "/pages/{page_id}"
+        _poolster_path = _poolster_path.replace("{page_id}", quote(str(page_id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (ReplayEmailWebhookRangeStatus401Error, ErrorResponse), 404: (ReplayEmailWebhookRangeStatus404Error, ErrorResponse), 409: (ReplayEmailWebhookRangeStatus409Error, ErrorResponse), 422: (ReplayEmailWebhookRangeStatus422Error, ErrorResponse), 503: (ReplayEmailWebhookRangeStatus503Error, ErrorResponse)}, retryable=False, response_operation="replayEmailWebhookRange")
-        return cast(None, result)
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetPageStatus400Error, PagesApiError), 401: (GetPageStatus401Error, PagesApiError), 403: (GetPageStatus403Error, PagesApiError), 404: (GetPageStatus404Error, PagesApiError), 409: (GetPageStatus409Error, PagesApiError), 413: (GetPageStatus413Error, PagesApiError), 415: (GetPageStatus415Error, PagesApiError), 429: (GetPageStatus429Error, PagesApiError), 503: (GetPageStatus503Error, PagesApiError)}, retryable=True, response_operation="getPage")
+        return cast(dict[str, Any], result)
 
-    def rotate_email_webhook_secret(self, *, webhook_id: str) -> None:
-        _poolster_path = "/email/webhooks/{webhook_id}/rotate-secret"
-        _poolster_path = _poolster_path.replace("{webhook_id}", quote(str(webhook_id), safe=""))
+    def update_page(self, *, page_id: str, body: PagesPageUpdate) -> dict[str, Any]:
+        _poolster_path = "/pages/{page_id}"
+        _poolster_path = _poolster_path.replace("{page_id}", quote(str(page_id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (RotateEmailWebhookSecretStatus401Error, ErrorResponse), 404: (RotateEmailWebhookSecretStatus404Error, ErrorResponse), 503: (RotateEmailWebhookSecretStatus503Error, ErrorResponse)}, retryable=False, response_operation="rotateEmailWebhookSecret")
-        return cast(None, result)
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (UpdatePageStatus400Error, PagesApiError), 401: (UpdatePageStatus401Error, PagesApiError), 403: (UpdatePageStatus403Error, PagesApiError), 404: (UpdatePageStatus404Error, PagesApiError), 409: (UpdatePageStatus409Error, PagesApiError), 413: (UpdatePageStatus413Error, PagesApiError), 415: (UpdatePageStatus415Error, PagesApiError), 429: (UpdatePageStatus429Error, PagesApiError), 503: (UpdatePageStatus503Error, PagesApiError)}, retryable=False, response_operation="updatePage")
+        return cast(dict[str, Any], result)
 
-    def get_schedule_booking_page(self, *, workspace: str, event: str, invite: str | None = None) -> SchedulePublicEvent:
-        _poolster_path = "/schedule/booking-pages/{workspace}/{event}"
-        _poolster_path = _poolster_path.replace("{workspace}", quote(str(workspace), safe=""))
-        _poolster_path = _poolster_path.replace("{event}", quote(str(event), safe=""))
-        _poolster_query: dict[str, Any] | None = {}
-        if invite is not None:
-            _poolster_query["invite"] = invite
+    def get_page_markdown(self, *, page_id: str) -> dict[str, Any]:
+        _poolster_path = "/pages/{page_id}/markdown"
+        _poolster_path = _poolster_path.replace("{page_id}", quote(str(page_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleBookingPageStatus400Error, None), 404: (GetScheduleBookingPageStatus404Error, None), 503: (GetScheduleBookingPageStatus503Error, None)}, retryable=True, response_operation="getScheduleBookingPage")
-        return SchedulePublicEvent.from_dict(result) if isinstance(result, dict) else cast(SchedulePublicEvent, result)
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetPageMarkdownStatus400Error, PagesApiError), 401: (GetPageMarkdownStatus401Error, PagesApiError), 403: (GetPageMarkdownStatus403Error, PagesApiError), 404: (GetPageMarkdownStatus404Error, PagesApiError), 409: (GetPageMarkdownStatus409Error, PagesApiError), 413: (GetPageMarkdownStatus413Error, PagesApiError), 415: (GetPageMarkdownStatus415Error, PagesApiError), 429: (GetPageMarkdownStatus429Error, PagesApiError), 503: (GetPageMarkdownStatus503Error, PagesApiError)}, retryable=True, response_operation="getPageMarkdown")
+        return cast(dict[str, Any], result)
 
-    def list_schedule_bookings(self, *, host_id: str | None = None, period: str | None = None, state: str | None = None, page: int | None = None) -> ScheduleHostBookingList:
+    def move_page(self, *, page_id: str, body: PagesPageMove) -> dict[str, Any]:
+        _poolster_path = "/pages/{page_id}/move"
+        _poolster_path = _poolster_path.replace("{page_id}", quote(str(page_id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (MovePageStatus400Error, PagesApiError), 401: (MovePageStatus401Error, PagesApiError), 403: (MovePageStatus403Error, PagesApiError), 404: (MovePageStatus404Error, PagesApiError), 409: (MovePageStatus409Error, PagesApiError), 413: (MovePageStatus413Error, PagesApiError), 415: (MovePageStatus415Error, PagesApiError), 429: (MovePageStatus429Error, PagesApiError), 503: (MovePageStatus503Error, PagesApiError)}, retryable=False, response_operation="movePage")
+        return cast(dict[str, Any], result)
+
+    def list_schedule_bookings(self, *, host_id: str | None = None, period: str | None = None, state: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleHostBookingList:
         _poolster_path = "/schedule/bookings"
         _poolster_query: dict[str, Any] | None = {}
         if host_id is not None:
@@ -119,28 +329,21 @@ class Operations001:
             _poolster_query["period"] = period
         if state is not None:
             _poolster_query["state"] = state
-        if page is not None:
-            _poolster_query["page"] = page
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if after is not None:
+            _poolster_query["after"] = after
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleBookingsStatus400Error, ScheduleApiError), 401: (ListScheduleBookingsStatus401Error, ScheduleApiError), 403: (ListScheduleBookingsStatus403Error, ScheduleApiError), 404: (ListScheduleBookingsStatus404Error, ScheduleApiError), 409: (ListScheduleBookingsStatus409Error, ScheduleApiError), 413: (ListScheduleBookingsStatus413Error, ScheduleApiError), 415: (ListScheduleBookingsStatus415Error, ScheduleApiError), 422: (ListScheduleBookingsStatus422Error, ScheduleApiError), 503: (ListScheduleBookingsStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleBookings")
         return ScheduleHostBookingList.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostBookingList, result)
 
-    def create_schedule_booking(self, *, idempotency_key: str, body: SchedulePublicBookingCreate) -> SchedulePublicBookingCreated:
-        _poolster_path = "/schedule/bookings"
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = {}
-        if idempotency_key is not None:
-            _poolster_headers["Idempotency-Key"] = str(idempotency_key)
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreateScheduleBookingStatus400Error, None), 404: (CreateScheduleBookingStatus404Error, None), 409: (CreateScheduleBookingStatus409Error, None), 503: (CreateScheduleBookingStatus503Error, None)}, retryable=True, response_operation="createScheduleBooking")
-        return SchedulePublicBookingCreated.from_dict(result) if isinstance(result, dict) else cast(SchedulePublicBookingCreated, result)
-
-    def get_schedule_booking(self, *, id: str) -> ScheduleHostBookingDetail | ScheduleManagedBookingResponse:
+    def get_schedule_booking(self, *, id: str) -> ScheduleHostBookingDetail:
         _poolster_path = "/schedule/bookings/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleBookingStatus400Error, ScheduleApiError), 401: (GetScheduleBookingStatus401Error, ScheduleApiError), 403: (GetScheduleBookingStatus403Error, ScheduleApiError), 404: (GetScheduleBookingStatus404Error, ScheduleApiError), 409: (GetScheduleBookingStatus409Error, ScheduleApiError), 413: (GetScheduleBookingStatus413Error, ScheduleApiError), 415: (GetScheduleBookingStatus415Error, ScheduleApiError), 422: (GetScheduleBookingStatus422Error, ScheduleApiError), 503: (GetScheduleBookingStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleBooking")
-        return cast(ScheduleHostBookingDetail | ScheduleManagedBookingResponse, result)
+        return ScheduleHostBookingDetail.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostBookingDetail, result)
 
     def mark_schedule_booking_attendance(self, *, id: str, body: ScheduleHostAttendanceInput) -> ScheduleHostAttendanceResult:
         _poolster_path = "/schedule/bookings/{id}/attendance"
@@ -150,29 +353,13 @@ class Operations001:
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (MarkScheduleBookingAttendanceStatus400Error, ScheduleApiError), 401: (MarkScheduleBookingAttendanceStatus401Error, ScheduleApiError), 403: (MarkScheduleBookingAttendanceStatus403Error, ScheduleApiError), 404: (MarkScheduleBookingAttendanceStatus404Error, ScheduleApiError), 409: (MarkScheduleBookingAttendanceStatus409Error, ScheduleApiError), 413: (MarkScheduleBookingAttendanceStatus413Error, ScheduleApiError), 415: (MarkScheduleBookingAttendanceStatus415Error, ScheduleApiError), 422: (MarkScheduleBookingAttendanceStatus422Error, ScheduleApiError), 503: (MarkScheduleBookingAttendanceStatus503Error, ScheduleApiError)}, retryable=False, response_operation="markScheduleBookingAttendance")
         return ScheduleHostAttendanceResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostAttendanceResult, result)
 
-    def cancel_schedule_booking(self, *, id: str, body: ScheduleHostCancelInput) -> ScheduleHostCancelResult | ScheduleManagedCancelResponse:
+    def cancel_schedule_booking(self, *, id: str, body: ScheduleHostCancelInput) -> ScheduleHostCancelResult:
         _poolster_path = "/schedule/bookings/{id}/cancel"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CancelScheduleBookingStatus400Error, ScheduleApiError), 401: (CancelScheduleBookingStatus401Error, ScheduleApiError), 403: (CancelScheduleBookingStatus403Error, ScheduleApiError), 404: (CancelScheduleBookingStatus404Error, ScheduleApiError), 409: (CancelScheduleBookingStatus409Error, ScheduleApiError), 413: (CancelScheduleBookingStatus413Error, ScheduleApiError), 415: (CancelScheduleBookingStatus415Error, ScheduleApiError), 422: (CancelScheduleBookingStatus422Error, ScheduleApiError), 503: (CancelScheduleBookingStatus503Error, ScheduleApiError)}, retryable=False, response_operation="cancelScheduleBooking")
-        return cast(ScheduleHostCancelResult | ScheduleManagedCancelResponse, result)
-
-    def get_schedule_booking_feedback(self, *, id: str) -> ScheduleFeedbackResponse:
-        _poolster_path = "/schedule/bookings/{id}/feedback"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleBookingFeedbackStatus400Error, ScheduleApiError), 401: (GetScheduleBookingFeedbackStatus401Error, ScheduleApiError), 404: (GetScheduleBookingFeedbackStatus404Error, ScheduleApiError), 409: (GetScheduleBookingFeedbackStatus409Error, ScheduleApiError), 422: (GetScheduleBookingFeedbackStatus422Error, ScheduleApiError), 503: (GetScheduleBookingFeedbackStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleBookingFeedback")
-        return ScheduleFeedbackResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleFeedbackResponse, result)
-
-    def rate_schedule_booking(self, *, id: str, body: ScheduleFeedbackInput) -> ScheduleFeedbackSavedResponse:
-        _poolster_path = "/schedule/bookings/{id}/feedback"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (RateScheduleBookingStatus400Error, ScheduleApiError), 401: (RateScheduleBookingStatus401Error, ScheduleApiError), 404: (RateScheduleBookingStatus404Error, ScheduleApiError), 409: (RateScheduleBookingStatus409Error, ScheduleApiError), 422: (RateScheduleBookingStatus422Error, ScheduleApiError), 503: (RateScheduleBookingStatus503Error, ScheduleApiError)}, retryable=False, response_operation="rateScheduleBooking")
-        return ScheduleFeedbackSavedResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleFeedbackSavedResponse, result)
+        return ScheduleHostCancelResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostCancelResult, result)
 
     def create_schedule_booking_management_link(self, *, id: str) -> ScheduleHostManagementLink:
         _poolster_path = "/schedule/bookings/{id}/management-link"
@@ -182,51 +369,25 @@ class Operations001:
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (CreateScheduleBookingManagementLinkStatus400Error, ScheduleApiError), 401: (CreateScheduleBookingManagementLinkStatus401Error, ScheduleApiError), 403: (CreateScheduleBookingManagementLinkStatus403Error, ScheduleApiError), 404: (CreateScheduleBookingManagementLinkStatus404Error, ScheduleApiError), 409: (CreateScheduleBookingManagementLinkStatus409Error, ScheduleApiError), 413: (CreateScheduleBookingManagementLinkStatus413Error, ScheduleApiError), 415: (CreateScheduleBookingManagementLinkStatus415Error, ScheduleApiError), 422: (CreateScheduleBookingManagementLinkStatus422Error, ScheduleApiError), 503: (CreateScheduleBookingManagementLinkStatus503Error, ScheduleApiError)}, retryable=False, response_operation="createScheduleBookingManagementLink")
         return ScheduleHostManagementLink.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostManagementLink, result)
 
-    def reschedule_schedule_booking(self, *, id: str, body: ScheduleManagedRescheduleInput) -> ScheduleManagedRescheduleResponse:
-        _poolster_path = "/schedule/bookings/{id}/reschedule"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = None
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (RescheduleScheduleBookingStatus400Error, ScheduleApiError), 401: (RescheduleScheduleBookingStatus401Error, ScheduleApiError), 404: (RescheduleScheduleBookingStatus404Error, ScheduleApiError), 409: (RescheduleScheduleBookingStatus409Error, ScheduleApiError), 422: (RescheduleScheduleBookingStatus422Error, ScheduleApiError), 503: (RescheduleScheduleBookingStatus503Error, ScheduleApiError)}, retryable=False, response_operation="rescheduleScheduleBooking")
-        return ScheduleManagedRescheduleResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleManagedRescheduleResponse, result)
-
-    def list_schedule_booking_slots(self, *, id: str, date: str) -> ScheduleManagedSlotsResponse:
-        _poolster_path = "/schedule/bookings/{id}/slots"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = {}
-        if date is not None:
-            _poolster_query["date"] = date
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleBookingSlotsStatus400Error, ScheduleApiError), 401: (ListScheduleBookingSlotsStatus401Error, ScheduleApiError), 404: (ListScheduleBookingSlotsStatus404Error, ScheduleApiError), 409: (ListScheduleBookingSlotsStatus409Error, ScheduleApiError), 422: (ListScheduleBookingSlotsStatus422Error, ScheduleApiError), 503: (ListScheduleBookingSlotsStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleBookingSlots")
-        return ScheduleManagedSlotsResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleManagedSlotsResponse, result)
-
-    def get_schedule_booking_status(self, *, id: str, workspace: str, event: str) -> SchedulePublicBookingStatus:
-        _poolster_path = "/schedule/bookings/{id}/status"
-        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
-        _poolster_query: dict[str, Any] | None = {}
-        if workspace is not None:
-            _poolster_query["workspace"] = workspace
-        if event is not None:
-            _poolster_query["event"] = event
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleBookingStatusStatus400Error, None), 401: (GetScheduleBookingStatusStatus401Error, None), 409: (GetScheduleBookingStatusStatus409Error, None), 503: (GetScheduleBookingStatusStatus503Error, None)}, retryable=True, response_operation="getScheduleBookingStatus")
-        return SchedulePublicBookingStatus.from_dict(result) if isinstance(result, dict) else cast(SchedulePublicBookingStatus, result)
-
-    def list_schedule_event_types(self, *, host_id: str | None = None) -> ScheduleEventTypeList:
+    def list_schedule_event_types(self, *, host_id: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleEventTypeList:
         _poolster_path = "/schedule/event-types"
         _poolster_query: dict[str, Any] | None = {}
         if host_id is not None:
             _poolster_query["host_id"] = host_id
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if after is not None:
+            _poolster_query["after"] = after
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleEventTypesStatus400Error, ScheduleApiError), 401: (ListScheduleEventTypesStatus401Error, ScheduleApiError), 403: (ListScheduleEventTypesStatus403Error, ScheduleApiError), 404: (ListScheduleEventTypesStatus404Error, ScheduleApiError), 409: (ListScheduleEventTypesStatus409Error, ScheduleApiError), 413: (ListScheduleEventTypesStatus413Error, ScheduleApiError), 415: (ListScheduleEventTypesStatus415Error, ScheduleApiError), 422: (ListScheduleEventTypesStatus422Error, ScheduleApiError), 503: (ListScheduleEventTypesStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleEventTypes")
         return ScheduleEventTypeList.from_dict(result) if isinstance(result, dict) else cast(ScheduleEventTypeList, result)
 
-    def create_schedule_event_type(self, *, body: ScheduleEventTypeCreate) -> ScheduleSaveResult:
+    def create_schedule_event_type(self, *, body: ScheduleEventTypeCreate) -> ScheduleEventTypeItem:
         _poolster_path = "/schedule/event-types"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreateScheduleEventTypeStatus400Error, ScheduleApiError), 401: (CreateScheduleEventTypeStatus401Error, ScheduleApiError), 403: (CreateScheduleEventTypeStatus403Error, ScheduleApiError), 404: (CreateScheduleEventTypeStatus404Error, ScheduleApiError), 409: (CreateScheduleEventTypeStatus409Error, ScheduleApiError), 413: (CreateScheduleEventTypeStatus413Error, ScheduleApiError), 415: (CreateScheduleEventTypeStatus415Error, ScheduleApiError), 422: (CreateScheduleEventTypeStatus422Error, ScheduleApiError), 503: (CreateScheduleEventTypeStatus503Error, ScheduleApiError)}, retryable=False, response_operation="createScheduleEventType")
-        return ScheduleSaveResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleSaveResult, result)
+        return ScheduleEventTypeItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleEventTypeItem, result)
 
     def get_schedule_event_type(self, *, id: str) -> ScheduleEventTypeItem:
         _poolster_path = "/schedule/event-types/{id}"
@@ -236,13 +397,13 @@ class Operations001:
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleEventTypeStatus400Error, ScheduleApiError), 401: (GetScheduleEventTypeStatus401Error, ScheduleApiError), 403: (GetScheduleEventTypeStatus403Error, ScheduleApiError), 404: (GetScheduleEventTypeStatus404Error, ScheduleApiError), 409: (GetScheduleEventTypeStatus409Error, ScheduleApiError), 413: (GetScheduleEventTypeStatus413Error, ScheduleApiError), 415: (GetScheduleEventTypeStatus415Error, ScheduleApiError), 422: (GetScheduleEventTypeStatus422Error, ScheduleApiError), 503: (GetScheduleEventTypeStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleEventType")
         return ScheduleEventTypeItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleEventTypeItem, result)
 
-    def replace_schedule_event_type(self, *, id: str, body: ScheduleEventTypeUpdate) -> ScheduleSaveResult:
+    def replace_schedule_event_type(self, *, id: str, body: ScheduleEventTypeUpdate) -> ScheduleEventTypeItem:
         _poolster_path = "/schedule/event-types/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("PUT", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (ReplaceScheduleEventTypeStatus400Error, ScheduleApiError), 401: (ReplaceScheduleEventTypeStatus401Error, ScheduleApiError), 403: (ReplaceScheduleEventTypeStatus403Error, ScheduleApiError), 404: (ReplaceScheduleEventTypeStatus404Error, ScheduleApiError), 409: (ReplaceScheduleEventTypeStatus409Error, ScheduleApiError), 413: (ReplaceScheduleEventTypeStatus413Error, ScheduleApiError), 415: (ReplaceScheduleEventTypeStatus415Error, ScheduleApiError), 422: (ReplaceScheduleEventTypeStatus422Error, ScheduleApiError), 503: (ReplaceScheduleEventTypeStatus503Error, ScheduleApiError)}, retryable=True, response_operation="replaceScheduleEventType")
-        return ScheduleSaveResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleSaveResult, result)
+        return ScheduleEventTypeItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleEventTypeItem, result)
 
     def list_schedule_private_links(self, *, id: str) -> SchedulePrivateLinkList:
         _poolster_path = "/schedule/event-types/{id}/private-links"
@@ -269,13 +430,13 @@ class Operations001:
         result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (RevokeSchedulePrivateLinkStatus400Error, ScheduleApiError), 401: (RevokeSchedulePrivateLinkStatus401Error, ScheduleApiError), 403: (RevokeSchedulePrivateLinkStatus403Error, ScheduleApiError), 404: (RevokeSchedulePrivateLinkStatus404Error, ScheduleApiError), 409: (RevokeSchedulePrivateLinkStatus409Error, ScheduleApiError), 413: (RevokeSchedulePrivateLinkStatus413Error, ScheduleApiError), 415: (RevokeSchedulePrivateLinkStatus415Error, ScheduleApiError), 422: (RevokeSchedulePrivateLinkStatus422Error, ScheduleApiError), 503: (RevokeSchedulePrivateLinkStatus503Error, ScheduleApiError)}, retryable=True, response_operation="revokeSchedulePrivateLink")
         return SchedulePrivateLinkRevoked.from_dict(result) if isinstance(result, dict) else cast(SchedulePrivateLinkRevoked, result)
 
-    def get_schedule_host(self, *, actor: str) -> ScheduleConfiguration:
+    def get_schedule_host(self, *, actor: str) -> ScheduleConfigurationResponse:
         _poolster_path = "/schedule/hosts/{actor}"
         _poolster_path = _poolster_path.replace("{actor}", quote(str(actor), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleHostStatus400Error, ScheduleApiError), 401: (GetScheduleHostStatus401Error, ScheduleApiError), 403: (GetScheduleHostStatus403Error, ScheduleApiError), 404: (GetScheduleHostStatus404Error, ScheduleApiError), 409: (GetScheduleHostStatus409Error, ScheduleApiError), 413: (GetScheduleHostStatus413Error, ScheduleApiError), 415: (GetScheduleHostStatus415Error, ScheduleApiError), 422: (GetScheduleHostStatus422Error, ScheduleApiError), 503: (GetScheduleHostStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleHost")
-        return ScheduleConfiguration.from_dict(result) if isinstance(result, dict) else cast(ScheduleConfiguration, result)
+        return ScheduleConfigurationResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleConfigurationResponse, result)
 
     def get_schedule_host_booking_limits(self, *, actor: str) -> ScheduleHostCapacityPolicyRead:
         _poolster_path = "/schedule/hosts/{actor}/booking-limits"
@@ -283,15 +444,15 @@ class Operations001:
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleHostBookingLimitsStatus400Error, ScheduleApiError), 401: (GetScheduleHostBookingLimitsStatus401Error, ScheduleApiError), 403: (GetScheduleHostBookingLimitsStatus403Error, ScheduleApiError), 404: (GetScheduleHostBookingLimitsStatus404Error, ScheduleApiError), 409: (GetScheduleHostBookingLimitsStatus409Error, ScheduleApiError), 413: (GetScheduleHostBookingLimitsStatus413Error, ScheduleApiError), 415: (GetScheduleHostBookingLimitsStatus415Error, ScheduleApiError), 422: (GetScheduleHostBookingLimitsStatus422Error, ScheduleApiError), 503: (GetScheduleHostBookingLimitsStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleHostBookingLimits")
-        return cast(ScheduleHostCapacityPolicyRead, result)
+        return ScheduleHostCapacityPolicyRead.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostCapacityPolicyRead, result)
 
-    def update_schedule_host_booking_limits(self, *, actor: str, body: ScheduleHostCapacityPolicyInput) -> ScheduleHostCapacityPolicy:
+    def update_schedule_host_booking_limits(self, *, actor: str, body: ScheduleHostCapacityPolicyInput) -> ScheduleHostCapacityPolicyResponse:
         _poolster_path = "/schedule/hosts/{actor}/booking-limits"
         _poolster_path = _poolster_path.replace("{actor}", quote(str(actor), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("PUT", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (UpdateScheduleHostBookingLimitsStatus400Error, ScheduleApiError), 401: (UpdateScheduleHostBookingLimitsStatus401Error, ScheduleApiError), 403: (UpdateScheduleHostBookingLimitsStatus403Error, ScheduleApiError), 404: (UpdateScheduleHostBookingLimitsStatus404Error, ScheduleApiError), 409: (UpdateScheduleHostBookingLimitsStatus409Error, ScheduleApiError), 413: (UpdateScheduleHostBookingLimitsStatus413Error, ScheduleApiError), 415: (UpdateScheduleHostBookingLimitsStatus415Error, ScheduleApiError), 422: (UpdateScheduleHostBookingLimitsStatus422Error, ScheduleApiError), 503: (UpdateScheduleHostBookingLimitsStatus503Error, ScheduleApiError)}, retryable=True, response_operation="updateScheduleHostBookingLimits")
-        return ScheduleHostCapacityPolicy.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostCapacityPolicy, result)
+        return ScheduleHostCapacityPolicyResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleHostCapacityPolicyResponse, result)
 
     def get_schedule_host_insights(self, *, actor: str, from_: str, to: str) -> ScheduleInsightReport:
         _poolster_path = "/schedule/hosts/{actor}/insights"
@@ -347,29 +508,33 @@ class Operations001:
         result = self._request("PUT", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (SaveScheduleNotificationSettingsStatus400Error, ScheduleApiError), 401: (SaveScheduleNotificationSettingsStatus401Error, ScheduleApiError), 403: (SaveScheduleNotificationSettingsStatus403Error, ScheduleApiError), 413: (SaveScheduleNotificationSettingsStatus413Error, ScheduleApiError), 415: (SaveScheduleNotificationSettingsStatus415Error, ScheduleApiError), 422: (SaveScheduleNotificationSettingsStatus422Error, ScheduleApiError), 503: (SaveScheduleNotificationSettingsStatus503Error, ScheduleApiError)}, retryable=True, response_operation="saveScheduleNotificationSettings")
         return ScheduleNotificationSettingsResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleNotificationSettingsResponse, result)
 
-    def list_schedule_schedules(self, *, host_id: str | None = None) -> ScheduleAvailabilityList:
+    def list_schedule_schedules(self, *, host_id: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleAvailabilityList:
         _poolster_path = "/schedule/schedules"
         _poolster_query: dict[str, Any] | None = {}
         if host_id is not None:
             _poolster_query["host_id"] = host_id
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if after is not None:
+            _poolster_query["after"] = after
         _poolster_headers: dict[str, str] | None = None
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleSchedulesStatus400Error, ScheduleApiError), 401: (ListScheduleSchedulesStatus401Error, ScheduleApiError), 403: (ListScheduleSchedulesStatus403Error, ScheduleApiError), 404: (ListScheduleSchedulesStatus404Error, ScheduleApiError), 409: (ListScheduleSchedulesStatus409Error, ScheduleApiError), 413: (ListScheduleSchedulesStatus413Error, ScheduleApiError), 415: (ListScheduleSchedulesStatus415Error, ScheduleApiError), 422: (ListScheduleSchedulesStatus422Error, ScheduleApiError), 503: (ListScheduleSchedulesStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleSchedules")
         return ScheduleAvailabilityList.from_dict(result) if isinstance(result, dict) else cast(ScheduleAvailabilityList, result)
 
-    def create_schedule_availability(self, *, body: ScheduleAvailabilityCreate) -> ScheduleSaveResult:
+    def create_schedule_availability(self, *, body: ScheduleAvailabilityCreate) -> ScheduleAvailabilityItem:
         _poolster_path = "/schedule/schedules"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreateScheduleAvailabilityStatus400Error, ScheduleApiError), 401: (CreateScheduleAvailabilityStatus401Error, ScheduleApiError), 403: (CreateScheduleAvailabilityStatus403Error, ScheduleApiError), 404: (CreateScheduleAvailabilityStatus404Error, ScheduleApiError), 409: (CreateScheduleAvailabilityStatus409Error, ScheduleApiError), 413: (CreateScheduleAvailabilityStatus413Error, ScheduleApiError), 415: (CreateScheduleAvailabilityStatus415Error, ScheduleApiError), 422: (CreateScheduleAvailabilityStatus422Error, ScheduleApiError), 503: (CreateScheduleAvailabilityStatus503Error, ScheduleApiError)}, retryable=False, response_operation="createScheduleAvailability")
-        return ScheduleSaveResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleSaveResult, result)
+        return ScheduleAvailabilityItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleAvailabilityItem, result)
 
-    def delete_schedule_availability(self, *, id: str, body: ScheduleAvailabilityDelete) -> ScheduleSaveResult:
+    def delete_schedule_availability(self, *, id: str, body: ScheduleAvailabilityDelete) -> ScheduleDeleteResult:
         _poolster_path = "/schedule/schedules/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (DeleteScheduleAvailabilityStatus400Error, ScheduleApiError), 401: (DeleteScheduleAvailabilityStatus401Error, ScheduleApiError), 403: (DeleteScheduleAvailabilityStatus403Error, ScheduleApiError), 404: (DeleteScheduleAvailabilityStatus404Error, ScheduleApiError), 409: (DeleteScheduleAvailabilityStatus409Error, ScheduleApiError), 413: (DeleteScheduleAvailabilityStatus413Error, ScheduleApiError), 415: (DeleteScheduleAvailabilityStatus415Error, ScheduleApiError), 422: (DeleteScheduleAvailabilityStatus422Error, ScheduleApiError), 503: (DeleteScheduleAvailabilityStatus503Error, ScheduleApiError)}, retryable=True, response_operation="deleteScheduleAvailability")
-        return ScheduleSaveResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleSaveResult, result)
+        return ScheduleDeleteResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleDeleteResult, result)
 
     def get_schedule_availability(self, *, id: str) -> ScheduleAvailabilityItem:
         _poolster_path = "/schedule/schedules/{id}"
@@ -379,30 +544,13 @@ class Operations001:
         result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleAvailabilityStatus400Error, ScheduleApiError), 401: (GetScheduleAvailabilityStatus401Error, ScheduleApiError), 403: (GetScheduleAvailabilityStatus403Error, ScheduleApiError), 404: (GetScheduleAvailabilityStatus404Error, ScheduleApiError), 409: (GetScheduleAvailabilityStatus409Error, ScheduleApiError), 413: (GetScheduleAvailabilityStatus413Error, ScheduleApiError), 415: (GetScheduleAvailabilityStatus415Error, ScheduleApiError), 422: (GetScheduleAvailabilityStatus422Error, ScheduleApiError), 503: (GetScheduleAvailabilityStatus503Error, ScheduleApiError)}, retryable=True, response_operation="getScheduleAvailability")
         return ScheduleAvailabilityItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleAvailabilityItem, result)
 
-    def replace_schedule_availability(self, *, id: str, body: ScheduleAvailabilityUpdate) -> ScheduleSaveResult:
+    def replace_schedule_availability(self, *, id: str, body: ScheduleAvailabilityUpdate) -> ScheduleAvailabilityItem:
         _poolster_path = "/schedule/schedules/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
         result = self._request("PUT", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (ReplaceScheduleAvailabilityStatus400Error, ScheduleApiError), 401: (ReplaceScheduleAvailabilityStatus401Error, ScheduleApiError), 403: (ReplaceScheduleAvailabilityStatus403Error, ScheduleApiError), 404: (ReplaceScheduleAvailabilityStatus404Error, ScheduleApiError), 409: (ReplaceScheduleAvailabilityStatus409Error, ScheduleApiError), 413: (ReplaceScheduleAvailabilityStatus413Error, ScheduleApiError), 415: (ReplaceScheduleAvailabilityStatus415Error, ScheduleApiError), 422: (ReplaceScheduleAvailabilityStatus422Error, ScheduleApiError), 503: (ReplaceScheduleAvailabilityStatus503Error, ScheduleApiError)}, retryable=True, response_operation="replaceScheduleAvailability")
-        return ScheduleSaveResult.from_dict(result) if isinstance(result, dict) else cast(ScheduleSaveResult, result)
-
-    def list_schedule_slots(self, *, workspace: str, event: str, date: str, timezone: str, invite: str | None = None) -> SchedulePublicSlots:
-        _poolster_path = "/schedule/slots"
-        _poolster_query: dict[str, Any] | None = {}
-        if workspace is not None:
-            _poolster_query["workspace"] = workspace
-        if event is not None:
-            _poolster_query["event"] = event
-        if date is not None:
-            _poolster_query["date"] = date
-        if timezone is not None:
-            _poolster_query["timezone"] = timezone
-        if invite is not None:
-            _poolster_query["invite"] = invite
-        _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleSlotsStatus400Error, None), 404: (ListScheduleSlotsStatus404Error, None), 503: (ListScheduleSlotsStatus503Error, None)}, retryable=True, response_operation="listScheduleSlots")
-        return SchedulePublicSlots.from_dict(result) if isinstance(result, dict) else cast(SchedulePublicSlots, result)
+        return ScheduleAvailabilityItem.from_dict(result) if isinstance(result, dict) else cast(ScheduleAvailabilityItem, result)
 
     def diagnose_schedule_slot(self, *, body: ScheduleAvailabilityDiagnosticInput) -> ScheduleAvailabilityDiagnosticResponse:
         _poolster_path = "/schedule/slots/diagnose"
@@ -411,64 +559,86 @@ class Operations001:
         result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (DiagnoseScheduleSlotStatus400Error, ScheduleApiError), 401: (DiagnoseScheduleSlotStatus401Error, ScheduleApiError), 403: (DiagnoseScheduleSlotStatus403Error, ScheduleApiError), 404: (DiagnoseScheduleSlotStatus404Error, ScheduleApiError), 409: (DiagnoseScheduleSlotStatus409Error, ScheduleApiError), 413: (DiagnoseScheduleSlotStatus413Error, ScheduleApiError), 415: (DiagnoseScheduleSlotStatus415Error, ScheduleApiError), 422: (DiagnoseScheduleSlotStatus422Error, ScheduleApiError), 503: (DiagnoseScheduleSlotStatus503Error, ScheduleApiError)}, retryable=False, response_operation="diagnoseScheduleSlot")
         return ScheduleAvailabilityDiagnosticResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleAvailabilityDiagnosticResponse, result)
 
-    def list_schedule_webhooks(self) -> ScheduleWebhookListResponse:
-        _poolster_path = "/schedule/webhooks"
+    def list_webhooks(self) -> WebhookListResponse:
+        _poolster_path = "/webhooks"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleWebhooksStatus400Error, ScheduleApiError), 401: (ListScheduleWebhooksStatus401Error, ScheduleApiError), 403: (ListScheduleWebhooksStatus403Error, ScheduleApiError), 404: (ListScheduleWebhooksStatus404Error, ScheduleApiError), 409: (ListScheduleWebhooksStatus409Error, ScheduleApiError), 413: (ListScheduleWebhooksStatus413Error, ScheduleApiError), 415: (ListScheduleWebhooksStatus415Error, ScheduleApiError), 422: (ListScheduleWebhooksStatus422Error, ScheduleApiError), 503: (ListScheduleWebhooksStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleWebhooks")
-        return ScheduleWebhookListResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWebhookListResponse, result)
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListWebhooksStatus401Error, WebhookApiError), 403: (ListWebhooksStatus403Error, WebhookApiError), 404: (ListWebhooksStatus404Error, WebhookApiError), 409: (ListWebhooksStatus409Error, WebhookApiError), 413: (ListWebhooksStatus413Error, WebhookApiError), 422: (ListWebhooksStatus422Error, WebhookApiError), 503: (ListWebhooksStatus503Error, WebhookApiError)}, retryable=True, response_operation="listWebhooks")
+        return WebhookListResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookListResponse, result)
 
-    def create_schedule_webhook(self, *, body: ScheduleWebhookCreate) -> ScheduleWebhookCreateResponse:
-        _poolster_path = "/schedule/webhooks"
+    def create_webhook(self, *, body: WebhookCreate) -> WebhookSecretResponse:
+        _poolster_path = "/webhooks"
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (CreateScheduleWebhookStatus400Error, ScheduleApiError), 401: (CreateScheduleWebhookStatus401Error, ScheduleApiError), 403: (CreateScheduleWebhookStatus403Error, ScheduleApiError), 404: (CreateScheduleWebhookStatus404Error, ScheduleApiError), 409: (CreateScheduleWebhookStatus409Error, ScheduleApiError), 413: (CreateScheduleWebhookStatus413Error, ScheduleApiError), 415: (CreateScheduleWebhookStatus415Error, ScheduleApiError), 422: (CreateScheduleWebhookStatus422Error, ScheduleApiError), 503: (CreateScheduleWebhookStatus503Error, ScheduleApiError)}, retryable=False, response_operation="createScheduleWebhook")
-        return ScheduleWebhookCreateResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWebhookCreateResponse, result)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (CreateWebhookStatus401Error, WebhookApiError), 403: (CreateWebhookStatus403Error, WebhookApiError), 404: (CreateWebhookStatus404Error, WebhookApiError), 409: (CreateWebhookStatus409Error, WebhookApiError), 413: (CreateWebhookStatus413Error, WebhookApiError), 422: (CreateWebhookStatus422Error, WebhookApiError), 503: (CreateWebhookStatus503Error, WebhookApiError)}, retryable=False, response_operation="createWebhook")
+        return WebhookSecretResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookSecretResponse, result)
 
-    def update_schedule_webhook(self, *, id: str, body: ScheduleWebhookUpdate) -> ScheduleWebhookResponse:
-        _poolster_path = "/schedule/webhooks/{id}"
+    def delete_webhook(self, *, id: str) -> WebhookDeleteResponse:
+        _poolster_path = "/webhooks/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (UpdateScheduleWebhookStatus400Error, ScheduleApiError), 401: (UpdateScheduleWebhookStatus401Error, ScheduleApiError), 403: (UpdateScheduleWebhookStatus403Error, ScheduleApiError), 404: (UpdateScheduleWebhookStatus404Error, ScheduleApiError), 409: (UpdateScheduleWebhookStatus409Error, ScheduleApiError), 413: (UpdateScheduleWebhookStatus413Error, ScheduleApiError), 415: (UpdateScheduleWebhookStatus415Error, ScheduleApiError), 422: (UpdateScheduleWebhookStatus422Error, ScheduleApiError), 503: (UpdateScheduleWebhookStatus503Error, ScheduleApiError)}, retryable=False, response_operation="updateScheduleWebhook")
-        return ScheduleWebhookResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWebhookResponse, result)
+        result = self._request("DELETE", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (DeleteWebhookStatus401Error, WebhookApiError), 403: (DeleteWebhookStatus403Error, WebhookApiError), 404: (DeleteWebhookStatus404Error, WebhookApiError), 409: (DeleteWebhookStatus409Error, WebhookApiError), 413: (DeleteWebhookStatus413Error, WebhookApiError), 422: (DeleteWebhookStatus422Error, WebhookApiError), 503: (DeleteWebhookStatus503Error, WebhookApiError)}, retryable=True, response_operation="deleteWebhook")
+        return WebhookDeleteResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookDeleteResponse, result)
 
-    def list_schedule_webhook_deliveries(self, *, id: str) -> ScheduleWebhookDeliveryListResponse:
-        _poolster_path = "/schedule/webhooks/{id}/deliveries"
+    def get_webhook(self, *, id: str) -> WebhookResponse:
+        _poolster_path = "/webhooks/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleWebhookDeliveriesStatus400Error, ScheduleApiError), 401: (ListScheduleWebhookDeliveriesStatus401Error, ScheduleApiError), 403: (ListScheduleWebhookDeliveriesStatus403Error, ScheduleApiError), 404: (ListScheduleWebhookDeliveriesStatus404Error, ScheduleApiError), 409: (ListScheduleWebhookDeliveriesStatus409Error, ScheduleApiError), 413: (ListScheduleWebhookDeliveriesStatus413Error, ScheduleApiError), 415: (ListScheduleWebhookDeliveriesStatus415Error, ScheduleApiError), 422: (ListScheduleWebhookDeliveriesStatus422Error, ScheduleApiError), 503: (ListScheduleWebhookDeliveriesStatus503Error, ScheduleApiError)}, retryable=True, response_operation="listScheduleWebhookDeliveries")
-        return ScheduleWebhookDeliveryListResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWebhookDeliveryListResponse, result)
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (GetWebhookStatus401Error, WebhookApiError), 403: (GetWebhookStatus403Error, WebhookApiError), 404: (GetWebhookStatus404Error, WebhookApiError), 409: (GetWebhookStatus409Error, WebhookApiError), 413: (GetWebhookStatus413Error, WebhookApiError), 422: (GetWebhookStatus422Error, WebhookApiError), 503: (GetWebhookStatus503Error, WebhookApiError)}, retryable=True, response_operation="getWebhook")
+        return WebhookResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookResponse, result)
 
-    def rotate_schedule_webhook_secret(self, *, id: str) -> ScheduleWebhookRotateResponse:
-        _poolster_path = "/schedule/webhooks/{id}/rotate-secret"
+    def update_webhook(self, *, id: str, body: WebhookUpdate) -> WebhookResponse:
+        _poolster_path = "/webhooks/{id}"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (RotateScheduleWebhookSecretStatus400Error, ScheduleApiError), 401: (RotateScheduleWebhookSecretStatus401Error, ScheduleApiError), 403: (RotateScheduleWebhookSecretStatus403Error, ScheduleApiError), 404: (RotateScheduleWebhookSecretStatus404Error, ScheduleApiError), 409: (RotateScheduleWebhookSecretStatus409Error, ScheduleApiError), 413: (RotateScheduleWebhookSecretStatus413Error, ScheduleApiError), 415: (RotateScheduleWebhookSecretStatus415Error, ScheduleApiError), 422: (RotateScheduleWebhookSecretStatus422Error, ScheduleApiError), 503: (RotateScheduleWebhookSecretStatus503Error, ScheduleApiError)}, retryable=False, response_operation="rotateScheduleWebhookSecret")
-        return ScheduleWebhookRotateResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWebhookRotateResponse, result)
+        result = self._request("PATCH", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (UpdateWebhookStatus401Error, WebhookApiError), 403: (UpdateWebhookStatus403Error, WebhookApiError), 404: (UpdateWebhookStatus404Error, WebhookApiError), 409: (UpdateWebhookStatus409Error, WebhookApiError), 413: (UpdateWebhookStatus413Error, WebhookApiError), 422: (UpdateWebhookStatus422Error, WebhookApiError), 503: (UpdateWebhookStatus503Error, WebhookApiError)}, retryable=False, response_operation="updateWebhook")
+        return WebhookResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookResponse, result)
 
-    def list_schedule_workflows(self) -> ScheduleWorkflowListResponse:
-        _poolster_path = "/schedule/workflows"
+    def list_webhook_deliveries(self, *, id: str, limit: int | None = None, before: str | None = None) -> WebhookDeliveryListResponse:
+        _poolster_path = "/webhooks/{id}/deliveries"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = {}
+        if limit is not None:
+            _poolster_query["limit"] = limit
+        if before is not None:
+            _poolster_query["before"] = before
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ListWebhookDeliveriesStatus401Error, WebhookApiError), 403: (ListWebhookDeliveriesStatus403Error, WebhookApiError), 404: (ListWebhookDeliveriesStatus404Error, WebhookApiError), 409: (ListWebhookDeliveriesStatus409Error, WebhookApiError), 413: (ListWebhookDeliveriesStatus413Error, WebhookApiError), 422: (ListWebhookDeliveriesStatus422Error, WebhookApiError), 503: (ListWebhookDeliveriesStatus503Error, WebhookApiError)}, retryable=True, response_operation="listWebhookDeliveries")
+        return WebhookDeliveryListResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookDeliveryListResponse, result)
+
+    def replay_webhook_delivery(self, *, id: str, delivery_id: str) -> WebhookDeliveryResponse:
+        _poolster_path = "/webhooks/{id}/deliveries/{delivery_id}/replay"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_path = _poolster_path.replace("{delivery_id}", quote(str(delivery_id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (ListScheduleWorkflowsStatus400Error, None), 401: (ListScheduleWorkflowsStatus401Error, None), 403: (ListScheduleWorkflowsStatus403Error, None), 404: (ListScheduleWorkflowsStatus404Error, None), 409: (ListScheduleWorkflowsStatus409Error, None), 413: (ListScheduleWorkflowsStatus413Error, None), 422: (ListScheduleWorkflowsStatus422Error, None), 503: (ListScheduleWorkflowsStatus503Error, None)}, retryable=True, response_operation="listScheduleWorkflows")
-        return ScheduleWorkflowListResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWorkflowListResponse, result)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (ReplayWebhookDeliveryStatus401Error, WebhookApiError), 403: (ReplayWebhookDeliveryStatus403Error, WebhookApiError), 404: (ReplayWebhookDeliveryStatus404Error, WebhookApiError), 409: (ReplayWebhookDeliveryStatus409Error, WebhookApiError), 413: (ReplayWebhookDeliveryStatus413Error, WebhookApiError), 422: (ReplayWebhookDeliveryStatus422Error, WebhookApiError), 503: (ReplayWebhookDeliveryStatus503Error, WebhookApiError)}, retryable=False, response_operation="replayWebhookDelivery")
+        return WebhookDeliveryResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookDeliveryResponse, result)
 
-    def get_schedule_workflow(self, *, id: str) -> ScheduleWorkflowResponse:
-        _poolster_path = "/schedule/workflows/{id}"
+    def replay_failed_webhook_deliveries(self, *, id: str, body: WebhookReplay | None = None) -> WebhookReplayResponse:
+        _poolster_path = "/webhooks/{id}/replay"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("GET", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={400: (GetScheduleWorkflowStatus400Error, None), 401: (GetScheduleWorkflowStatus401Error, None), 403: (GetScheduleWorkflowStatus403Error, None), 404: (GetScheduleWorkflowStatus404Error, None), 409: (GetScheduleWorkflowStatus409Error, None), 413: (GetScheduleWorkflowStatus413Error, None), 422: (GetScheduleWorkflowStatus422Error, None), 503: (GetScheduleWorkflowStatus503Error, None)}, retryable=True, response_operation="getScheduleWorkflow")
-        return ScheduleWorkflowResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWorkflowResponse, result)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={401: (ReplayFailedWebhookDeliveriesStatus401Error, WebhookApiError), 403: (ReplayFailedWebhookDeliveriesStatus403Error, WebhookApiError), 404: (ReplayFailedWebhookDeliveriesStatus404Error, WebhookApiError), 409: (ReplayFailedWebhookDeliveriesStatus409Error, WebhookApiError), 413: (ReplayFailedWebhookDeliveriesStatus413Error, WebhookApiError), 422: (ReplayFailedWebhookDeliveriesStatus422Error, WebhookApiError), 503: (ReplayFailedWebhookDeliveriesStatus503Error, WebhookApiError)}, retryable=False, response_operation="replayFailedWebhookDeliveries")
+        return WebhookReplayResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookReplayResponse, result)
 
-    def change_schedule_workflow_state(self, *, id: str, body: ScheduleWorkflowStateInput) -> ScheduleWorkflowResponse:
-        _poolster_path = "/schedule/workflows/{id}/state"
+    def rotate_webhook_secret(self, *, id: str) -> WebhookSecretResponse:
+        _poolster_path = "/webhooks/{id}/rotate-secret"
         _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
         _poolster_query: dict[str, Any] | None = None
         _poolster_headers: dict[str, str] | None = None
-        result = self._request("PUT", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=body, body_kind="json", error_types={400: (ChangeScheduleWorkflowStateStatus400Error, None), 401: (ChangeScheduleWorkflowStateStatus401Error, None), 403: (ChangeScheduleWorkflowStateStatus403Error, None), 404: (ChangeScheduleWorkflowStateStatus404Error, None), 409: (ChangeScheduleWorkflowStateStatus409Error, None), 413: (ChangeScheduleWorkflowStateStatus413Error, None), 422: (ChangeScheduleWorkflowStateStatus422Error, None), 503: (ChangeScheduleWorkflowStateStatus503Error, None)}, retryable=True, response_operation="changeScheduleWorkflowState")
-        return ScheduleWorkflowResponse.from_dict(result) if isinstance(result, dict) else cast(ScheduleWorkflowResponse, result)
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (RotateWebhookSecretStatus401Error, WebhookApiError), 403: (RotateWebhookSecretStatus403Error, WebhookApiError), 404: (RotateWebhookSecretStatus404Error, WebhookApiError), 409: (RotateWebhookSecretStatus409Error, WebhookApiError), 413: (RotateWebhookSecretStatus413Error, WebhookApiError), 422: (RotateWebhookSecretStatus422Error, WebhookApiError), 503: (RotateWebhookSecretStatus503Error, WebhookApiError)}, retryable=False, response_operation="rotateWebhookSecret")
+        return WebhookSecretResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookSecretResponse, result)
+
+    def send_webhook_test(self, *, id: str) -> WebhookTestResponse:
+        _poolster_path = "/webhooks/{id}/test"
+        _poolster_path = _poolster_path.replace("{id}", quote(str(id), safe=""))
+        _poolster_query: dict[str, Any] | None = None
+        _poolster_headers: dict[str, str] | None = None
+        result = self._request("POST", _poolster_path, query=_poolster_query, headers=_poolster_headers, body=None, body_kind="json", error_types={401: (SendWebhookTestStatus401Error, WebhookApiError), 403: (SendWebhookTestStatus403Error, WebhookApiError), 404: (SendWebhookTestStatus404Error, WebhookApiError), 409: (SendWebhookTestStatus409Error, WebhookApiError), 413: (SendWebhookTestStatus413Error, WebhookApiError), 422: (SendWebhookTestStatus422Error, WebhookApiError), 503: (SendWebhookTestStatus503Error, WebhookApiError)}, retryable=False, response_operation="sendWebhookTest")
+        return WebhookTestResponse.from_dict(result) if isinstance(result, dict) else cast(WebhookTestResponse, result)
 

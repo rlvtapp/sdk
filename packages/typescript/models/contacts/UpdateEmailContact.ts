@@ -18,7 +18,11 @@ export type UpdateEmailContactStatus401 = ErrorResponse
 
 export type UpdateEmailContactStatus404 = ErrorResponse
 
+export type UpdateEmailContactStatus409 = ErrorResponse
+
 export type UpdateEmailContactStatus422 = ErrorResponse
+
+export type UpdateEmailContactStatus429 = ErrorResponse
 
 export type UpdateEmailContactStatus503 = ErrorResponse
 
@@ -37,11 +41,13 @@ export type UpdateEmailContactResponses = {
   '200': UpdateEmailContactStatus200
   '401': UpdateEmailContactStatus401
   '404': UpdateEmailContactStatus404
+  '409': UpdateEmailContactStatus409
   '422': UpdateEmailContactStatus422
+  '429': UpdateEmailContactStatus429
   '503': UpdateEmailContactStatus503
 }
 
 /**
  * @description Union of all possible responses
  */
-export type UpdateEmailContactResponse = UpdateEmailContactStatus200 | UpdateEmailContactStatus401 | UpdateEmailContactStatus404 | UpdateEmailContactStatus422 | UpdateEmailContactStatus503
+export type UpdateEmailContactResponse = UpdateEmailContactStatus200 | UpdateEmailContactStatus401 | UpdateEmailContactStatus404 | UpdateEmailContactStatus409 | UpdateEmailContactStatus422 | UpdateEmailContactStatus429 | UpdateEmailContactStatus503

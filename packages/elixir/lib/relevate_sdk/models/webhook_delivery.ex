@@ -4,19 +4,20 @@ defmodule RelevateSdk.Models.WebhookDelivery do
   @moduledoc "Generated model for WebhookDelivery."
   alias RelevateSdk.JSON
 
-  @enforce_keys [:attempt_count, :created_at, :event_id, :event_type, :id, :payload, :state]
-  defstruct [:attempt_count, :created_at, :event_id, :event_type, :id, :last_attempt_at, :last_error, :next_attempt_at, :payload, :state, poolster_present_fields: nil, additional_properties: %{}]
+  @enforce_keys [:attempts, :created_at, :event_id, :event_type, :id, :replay_count, :state]
+  defstruct [:attempts, :completed_at, :created_at, :event_id, :event_type, :id, :last_error, :last_response_status, :next_attempt_at, :replay_count, :state, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
-    attempt_count: integer(),
+    attempts: integer(),
+    completed_at: String.t() | nil | nil,
     created_at: String.t(),
     event_id: String.t(),
     event_type: String.t(),
     id: String.t(),
-    last_attempt_at: String.t() | nil | nil,
     last_error: String.t() | nil | nil,
+    last_response_status: integer() | nil | nil,
     next_attempt_at: String.t() | nil | nil,
-    payload: term(),
+    replay_count: integer(),
     state: String.t(),
     poolster_present_fields: [String.t()] | nil,
     additional_properties: map(),
@@ -25,45 +26,47 @@ defmodule RelevateSdk.Models.WebhookDelivery do
   @spec to_map(t()) :: map()
   def to_map(model) do
     [
-      {"attempt_count", model.attempt_count},
+      {"attempts", model.attempts},
+      {"completed_at", model.completed_at},
       {"created_at", model.created_at},
       {"event_id", model.event_id},
       {"event_type", model.event_type},
       {"id", model.id},
-      {"last_attempt_at", model.last_attempt_at},
       {"last_error", model.last_error},
+      {"last_response_status", model.last_response_status},
       {"next_attempt_at", model.next_attempt_at},
-      {"payload", model.payload},
+      {"replay_count", model.replay_count},
       {"state", model.state},
     ]
-    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["attempt_count", "created_at", "event_id", "event_type", "id", "payload", "state"] and key not in (model.poolster_present_fields || []) end)
+    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["attempts", "created_at", "event_id", "event_type", "id", "replay_count", "state"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["attempt_count", "created_at", "event_id", "event_type", "id", "last_attempt_at", "last_error", "next_attempt_at", "payload", "state"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["attempts", "completed_at", "created_at", "event_id", "event_type", "id", "last_error", "last_response_status", "next_attempt_at", "replay_count", "state"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["attempt_count", "created_at", "event_id", "event_type", "id", "last_attempt_at", "last_error", "next_attempt_at", "payload", "state"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["attempts", "completed_at", "created_at", "event_id", "event_type", "id", "last_error", "last_response_status", "next_attempt_at", "replay_count", "state"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
   @spec from_map(map()) :: t()
   def from_map(map) when is_map(map) do
     %__MODULE__{
-      attempt_count: Map.get(map, "attempt_count"),
+      attempts: Map.get(map, "attempts"),
+      completed_at: Map.get(map, "completed_at"),
       created_at: Map.get(map, "created_at"),
       event_id: Map.get(map, "event_id"),
       event_type: Map.get(map, "event_type"),
       id: Map.get(map, "id"),
-      last_attempt_at: Map.get(map, "last_attempt_at"),
       last_error: Map.get(map, "last_error"),
+      last_response_status: Map.get(map, "last_response_status"),
       next_attempt_at: Map.get(map, "next_attempt_at"),
-      payload: Map.get(map, "payload"),
+      replay_count: Map.get(map, "replay_count"),
       state: Map.get(map, "state"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["attempt_count", "created_at", "event_id", "event_type", "id", "last_attempt_at", "last_error", "next_attempt_at", "payload", "state"]),
+      additional_properties: Map.drop(map, ["attempts", "completed_at", "created_at", "event_id", "event_type", "id", "last_error", "last_response_status", "next_attempt_at", "replay_count", "state"]),
     }
   end
   def from_map(value), do: value

@@ -10,15 +10,16 @@ if TYPE_CHECKING:
 
 @dataclass
 class WebhookDelivery:
-    attempt_count: int
+    attempts: int
     created_at: str
     event_id: str
     event_type: str
     id: str
-    payload: Any
+    replay_count: int
     state: str
-    last_attempt_at: str | None | None = None
+    completed_at: str | None | None = None
     last_error: str | None | None = None
+    last_response_status: int | None | None = None
     next_attempt_at: str | None | None = None
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
@@ -26,17 +27,18 @@ class WebhookDelivery:
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "WebhookDelivery":
         instance = cls(
-            attempt_count=value["attempt_count"],
+            attempts=value["attempts"],
+            completed_at=value.get("completed_at"),
             created_at=value["created_at"],
             event_id=value["event_id"],
             event_type=value["event_type"],
             id=value["id"],
-            last_attempt_at=value.get("last_attempt_at"),
             last_error=value.get("last_error"),
+            last_response_status=value.get("last_response_status"),
             next_attempt_at=value.get("next_attempt_at"),
-            payload=value["payload"],
+            replay_count=value["replay_count"],
             state=value["state"],
-            additional_properties={key: item for key, item in value.items() if key not in ["attempt_count", "created_at", "event_id", "event_type", "id", "last_attempt_at", "last_error", "next_attempt_at", "payload", "state"]},
+            additional_properties={key: item for key, item in value.items() if key not in ["attempts", "completed_at", "created_at", "event_id", "event_type", "id", "last_error", "last_response_status", "next_attempt_at", "replay_count", "state"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

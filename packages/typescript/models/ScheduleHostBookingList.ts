@@ -11,7 +11,7 @@ export type ScheduleHostBookingList = {
   data: {
   hasMore: boolean
   items: ScheduleHostBooking[]
-  page: number
+  nextCursor: string | null
   [key: string]: unknown
 }
   [key: string]: unknown

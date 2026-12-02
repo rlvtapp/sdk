@@ -14,11 +14,17 @@ final class Webhook implements JsonSerializable
 
     public function __construct(
         public readonly string $createdAt,
+        public readonly string $description,
         public readonly array $eventTypes,
+        public readonly array $filters,
         public readonly string $id,
         public readonly string $status,
         public readonly string $updatedAt,
         public readonly string $url,
+        public readonly ?string $failingSince = null,
+        public readonly ?string $lastSuccessAt = null,
+        public readonly ?string $offReason = null,
+        public readonly ?string $previousSecretUntil = null,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
     }
@@ -28,12 +34,18 @@ final class Webhook implements JsonSerializable
     {
         $instance = new self(
             createdAt: (string) $data['created_at'],
+            description: (string) $data['description'],
             eventTypes: array_map(static fn (mixed $item): mixed => (string) $item, $data['event_types']),
+            failingSince: array_key_exists('failing_since', $data) && $data['failing_since'] !== null ? ($data['failing_since'] === null ? null : (string) $data['failing_since']) : null,
+            filters: $data['filters'],
             id: (string) $data['id'],
+            lastSuccessAt: array_key_exists('last_success_at', $data) && $data['last_success_at'] !== null ? ($data['last_success_at'] === null ? null : (string) $data['last_success_at']) : null,
+            offReason: array_key_exists('off_reason', $data) && $data['off_reason'] !== null ? ($data['off_reason'] === null ? null : (string) $data['off_reason']) : null,
+            previousSecretUntil: array_key_exists('previous_secret_until', $data) && $data['previous_secret_until'] !== null ? ($data['previous_secret_until'] === null ? null : (string) $data['previous_secret_until']) : null,
             status: (string) $data['status'],
             updatedAt: (string) $data['updated_at'],
             url: (string) $data['url'],
-            additionalProperties: array_diff_key($data, array_fill_keys(['created_at', 'event_types', 'id', 'status', 'updated_at', 'url'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['created_at', 'description', 'event_types', 'failing_since', 'filters', 'id', 'last_success_at', 'off_reason', 'previous_secret_until', 'status', 'updated_at', 'url'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -43,7 +55,7 @@ final class Webhook implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['created_at', 'event_types', 'id', 'status', 'updated_at', 'url'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['created_at', 'description', 'event_types', 'failing_since', 'filters', 'id', 'last_success_at', 'off_reason', 'previous_secret_until', 'status', 'updated_at', 'url'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -53,10 +65,16 @@ final class Webhook implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['created_at', 'event_types', 'id', 'status', 'updated_at', 'url'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['created_at', 'description', 'event_types', 'failing_since', 'filters', 'id', 'last_success_at', 'off_reason', 'previous_secret_until', 'status', 'updated_at', 'url'], true));
         $value['created_at'] = $this->createdAt;
+        $value['description'] = $this->description;
         $value['event_types'] = $this->eventTypes;
+        if ($this->failingSince !== null || in_array('failing_since', $this->poolsterPresentFields ?? [], true)) { $value['failing_since'] = $this->failingSince; }
+        $value['filters'] = $this->filters;
         $value['id'] = $this->id;
+        if ($this->lastSuccessAt !== null || in_array('last_success_at', $this->poolsterPresentFields ?? [], true)) { $value['last_success_at'] = $this->lastSuccessAt; }
+        if ($this->offReason !== null || in_array('off_reason', $this->poolsterPresentFields ?? [], true)) { $value['off_reason'] = $this->offReason; }
+        if ($this->previousSecretUntil !== null || in_array('previous_secret_until', $this->poolsterPresentFields ?? [], true)) { $value['previous_secret_until'] = $this->previousSecretUntil; }
         $value['status'] = $this->status;
         $value['updated_at'] = $this->updatedAt;
         $value['url'] = $this->url;

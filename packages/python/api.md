@@ -2,6 +2,101 @@
 
 Direct methods remain available on both flat and namespaced clients.
 
+## `delete_block`
+
+`DELETE /blocks/{block_id}`
+
+```python
+Client.delete_block(self, *, block_id: str) -> dict[str, Any]
+```
+
+- Response `200`: The removed block, in_trash true
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
+
+## `get_block`
+
+`GET /blocks/{block_id}`
+
+```python
+Client.get_block(self, *, block_id: str) -> dict[str, Any]
+```
+
+- Response `200`: The block
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
+
+## `update_block`
+
+`PATCH /blocks/{block_id}`
+
+```python
+Client.update_block(self, *, block_id: str, body: PagesBlockUpdate) -> dict[str, Any]
+```
+
+- Response `200`: The updated block
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
+
+## `list_block_children`
+
+`GET /blocks/{block_id}/children`
+
+```python
+Client.list_block_children(self, *, block_id: str, limit: int | None = None, after: str | None = None) -> dict[str, Any]
+```
+
+- Response `200`: Child blocks
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
+
+## `append_block_children`
+
+`PATCH /blocks/{block_id}/children`
+
+```python
+Client.append_block_children(self, *, block_id: str, idempotency_key: str | None = None, body: PagesBlockChildrenAppend) -> dict[str, Any]
+```
+
+- Response `200`: The added blocks
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
+
 ## `list_crm_lists`
 
 `GET /crm/lists`
@@ -828,6 +923,222 @@ Client.check_email_auth(self) -> AuthCheckResponse
 - Response `403`: The key lacks email:read or project scope.
 - Response `503`: Authentication storage is temporarily unavailable.
 
+## `list_email_campaigns`
+
+`GET /email/campaigns`
+
+```python
+Client.list_email_campaigns(self, *, status: str | None = None, search: str | None = None, limit: int | None = None, offset: int | None = None) -> dict[str, Any]
+```
+
+- Response `200`: Campaigns
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `create_email_campaign`
+
+`POST /email/campaigns`
+
+```python
+Client.create_email_campaign(self, *, body: EmailCampaignCreate) -> dict[str, Any]
+```
+
+- Response `201`: The new draft
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `list_email_campaign_options`
+
+`GET /email/campaigns/options`
+
+```python
+Client.list_email_campaign_options(self) -> dict[str, Any]
+```
+
+- Response `200`: Options
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `get_email_campaign`
+
+`GET /email/campaigns/{campaign_id}`
+
+```python
+Client.get_email_campaign(self, *, campaign_id: str, include_html: bool | None = None) -> dict[str, Any]
+```
+
+- Response `200`: The campaign
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `update_email_campaign`
+
+`PATCH /email/campaigns/{campaign_id}`
+
+```python
+Client.update_email_campaign(self, *, campaign_id: str, body: EmailCampaignUpdate) -> dict[str, Any]
+```
+
+- Response `200`: The campaign
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `get_email_campaign_audience`
+
+`GET /email/campaigns/{campaign_id}/audience`
+
+```python
+Client.get_email_campaign_audience(self, *, campaign_id: str) -> dict[str, Any]
+```
+
+- Response `200`: The audience
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `cancel_email_campaign`
+
+`POST /email/campaigns/{campaign_id}/cancel`
+
+```python
+Client.cancel_email_campaign(self, *, campaign_id: str) -> dict[str, Any]
+```
+
+- Response `200`: Cancelled
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `duplicate_email_campaign`
+
+`POST /email/campaigns/{campaign_id}/duplicate`
+
+```python
+Client.duplicate_email_campaign(self, *, campaign_id: str, body: EmailCampaignDuplicate) -> dict[str, Any]
+```
+
+- Response `201`: The new draft
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `resend_email_campaign`
+
+`POST /email/campaigns/{campaign_id}/resend`
+
+```python
+Client.resend_email_campaign(self, *, campaign_id: str, body: EmailCampaignResend) -> dict[str, Any]
+```
+
+- Response `201`: The new draft
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `request_email_campaign_review`
+
+`POST /email/campaigns/{campaign_id}/review`
+
+```python
+Client.request_email_campaign_review(self, *, campaign_id: str) -> dict[str, Any]
+```
+
+- Response `200`: Review requested
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `schedule_email_campaign`
+
+`POST /email/campaigns/{campaign_id}/schedule`
+
+```python
+Client.schedule_email_campaign(self, *, campaign_id: str, body: EmailCampaignSchedule) -> dict[str, Any]
+```
+
+- Response `200`: Scheduled or sending
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
+## `unschedule_email_campaign`
+
+`POST /email/campaigns/{campaign_id}/unschedule`
+
+```python
+Client.unschedule_email_campaign(self, *, campaign_id: str) -> dict[str, Any]
+```
+
+- Response `200`: Unscheduled
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Email permission unavailable (changes need the marketing scope), or the key has no person behind it (`key_has_no_person`)
+- Response `404`: Campaign not in this key's project (`campaign_not_found`)
+- Response `409`: Not allowed in the campaign's state, in Email's words (`campaign_not_allowed`)
+- Response `422`: The request doesn't fit the campaign rules (`validation_error`)
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Campaigns temporarily unavailable
+
 ## `list_email_contacts`
 
 `GET /email/contacts`
@@ -848,10 +1159,12 @@ Client.list_email_contacts(self, *, limit: int | None = None) -> ContactListResp
 Client.create_email_contact(self, *, body: CreateContact) -> ContactResponse
 ```
 
-- Response `201`: A contact was created or merged by normalized email.
+- Response `201`: A contact was created or merged by normalized email. With `consent.confirmation`, `confirmation` says whether the email went out (`sent`, with `email_id` and `expires_at`) or wasn't needed (`not_needed`). If the email can't be sent, the send's own error is returned; the contact is still saved.
 - Response `401`: Missing or invalid API key.
+- Response `409`: They unsubscribed (`contact_unsubscribed`), their address is suppressed (`address_suppressed`) or blocked (`contact_blocked`), or they left a topic themselves (`topic_left_by_recipient`). Nothing was stored.
 - Response `422`: The contact input is invalid, or the address is a temporary inbox (`disposable_email`) or looks mistyped (`mistyped_email`, with a suggestion in the message).
-- Response `503`: Storage unavailable.
+- Response `429`: A confirmation email went to this contact recently (`confirmation_rate_limited`): one per 10 minutes and 3 a day, or one a week for someone who unsubscribed.
+- Response `503`: Storage unavailable, or confirmation emails aren't available (`confirmation_unavailable`).
 
 ## `query_email_contacts`
 
@@ -900,10 +1213,40 @@ Client.get_email_contact(self, *, id: str) -> ContactResponse
 Client.update_email_contact(self, *, id: str, body: UpdateContact) -> ContactResponse
 ```
 
-- Response `200`: The updated contact. Address, consent, blocking and suppression are not publicly mutable.
+- Response `200`: The updated contact, with `confirmation` as on create. The address, blocking and suppressions can't be changed here. Marketing consent can be recorded or withdrawn, but never restored for someone who unsubscribed or whose address is suppressed or blocked.
 - Response `401`: Missing or invalid API key.
 - Response `404`: Contact not found.
+- Response `409`: They unsubscribed (`contact_unsubscribed`), their address is suppressed (`address_suppressed`) or blocked (`contact_blocked`), or they left a topic themselves (`topic_left_by_recipient`). Nothing was changed.
 - Response `422`: The contact patch is invalid.
+- Response `429`: A confirmation email went to this contact recently (`confirmation_rate_limited`): one per 10 minutes and 3 a day, or one a week for someone who unsubscribed.
+- Response `503`: Storage unavailable, or confirmation emails aren't available (`confirmation_unavailable`).
+
+## `list_email_contact_topics`
+
+`GET /email/contacts/{id}/topics`
+
+```python
+Client.list_email_contact_topics(self, *, id: str) -> ContactTopicListResponse
+```
+
+- Response `200`: Every current topic and whether the contact gets it. Marketing mail on a topic also needs the contact's marketing_status to be subscribed.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Contact not found.
+- Response `503`: Storage unavailable.
+
+## `update_email_contact_topics`
+
+`PATCH /email/contacts/{id}/topics`
+
+```python
+Client.update_email_contact_topics(self, *, id: str, body: UpdateContactTopics) -> ContactTopicListResponse
+```
+
+- Response `200`: Every current topic and whether the contact gets it.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Contact not found.
+- Response `409`: They left a topic themselves, so only they can rejoin it (`topic_left_by_recipient`). Nothing was changed.
+- Response `422`: A topic is unknown or archived (`invalid_topic`), or the choices are invalid.
 - Response `503`: Storage unavailable.
 
 ## `list_email_domains`
@@ -1229,6 +1572,34 @@ Client.get_email_inbox(self, *, inbox_id: str) -> InboxResponse
 - Response `200`: The inbox.
 - Response `401`: Missing or invalid API key.
 - Response `404`: Inbox not found.
+- Response `503`: Storage unavailable.
+
+## `add_email_inbox_alias`
+
+`POST /email/inboxes/{inbox_id}/aliases`
+
+```python
+Client.add_email_inbox_alias(self, *, inbox_id: str, body: AddInboxAlias) -> InboxAliasResponse
+```
+
+- Response `201`: The alias receives mail into the inbox immediately. Aliases only receive.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Inbox not found.
+- Response `409`: The address is already an inbox or an alias.
+- Response `422`: The address is invalid or not on a receiving-enabled domain of this project, the inbox receives by forwarding, or it already has 3 aliases.
+- Response `503`: Storage unavailable.
+
+## `remove_email_inbox_alias`
+
+`DELETE /email/inboxes/{inbox_id}/aliases/{alias_id}`
+
+```python
+Client.remove_email_inbox_alias(self, *, inbox_id: str, alias_id: str) -> None
+```
+
+- Response `204`: The alias stops receiving. Mail it already received stays in the inbox.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Alias not found.
 - Response `503`: Storage unavailable.
 
 ## `send_email_inbox_message`
@@ -1583,6 +1954,60 @@ Client.mark_email_thread_read(self, *, thread_id: str) -> None
 - Response `404`: Thread not found.
 - Response `503`: Storage unavailable.
 
+## `list_email_topics`
+
+`GET /email/topics`
+
+```python
+Client.list_email_topics(self, *, include_archived: bool | None = None) -> TopicListResponse
+```
+
+- Response `200`: The project's topics, in preference-page order.
+- Response `401`: Missing or invalid API key.
+- Response `503`: Storage unavailable.
+
+## `create_email_topic`
+
+`POST /email/topics`
+
+```python
+Client.create_email_topic(self, *, body: CreateTopic) -> TopicResponse
+```
+
+- Response `201`: The topic was created.
+- Response `401`: Missing or invalid API key.
+- Response `409`: A topic with that name already exists (`topic_name_taken`).
+- Response `422`: The topic is invalid.
+- Response `503`: Storage unavailable.
+
+## `get_email_topic`
+
+`GET /email/topics/{id}`
+
+```python
+Client.get_email_topic(self, *, id: str) -> TopicResponse
+```
+
+- Response `200`: A topic.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Topic not found.
+- Response `503`: Storage unavailable.
+
+## `update_email_topic`
+
+`PATCH /email/topics/{id}`
+
+```python
+Client.update_email_topic(self, *, id: str, body: UpdateTopic) -> TopicResponse
+```
+
+- Response `200`: The updated topic.
+- Response `401`: Missing or invalid API key.
+- Response `404`: Topic not found.
+- Response `409`: The name is taken (`topic_name_taken`), or an opt-in topic was asked to include everyone (`topic_stays_opt_in`).
+- Response `422`: The topic patch is invalid.
+- Response `503`: Storage unavailable.
+
 ## `get_email_usage`
 
 `GET /email/usage`
@@ -1596,132 +2021,164 @@ Client.get_email_usage(self) -> None
 - Response `403`: The key isn't an Email key for a project.
 - Response `503`: Storage unavailable.
 
-## `list_email_webhooks`
+## `create_page`
 
-`GET /email/webhooks`
-
-```python
-Client.list_email_webhooks(self) -> WebhookListResponse
-```
-
-- Response `200`: Webhook subscriptions.
-- Response `401`: Missing or invalid API key.
-- Response `503`: Storage unavailable.
-
-## `create_email_webhook`
-
-`POST /email/webhooks`
+`POST /pages`
 
 ```python
-Client.create_email_webhook(self, *, body: HookCreate) -> CreateWebhookResponse
+Client.create_page(self, *, idempotency_key: str | None = None, body: PagesPageCreate) -> dict[str, Any]
 ```
 
-- Response `200`: Webhook created. The signing secret is returned only once.
-- Response `401`: Missing or invalid API key.
-- Response `422`: The HTTPS URL or event types are invalid.
-- Response `503`: Storage unavailable.
+- Response `200`: The new page
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `delete_email_webhook`
+## `list_page_comments`
 
-`DELETE /email/webhooks/{webhook_id}`
+`GET /pages/comments`
 
 ```python
-Client.delete_email_webhook(self, *, webhook_id: str) -> None
+Client.list_page_comments(self, *, block_id: str, limit: int | None = None, after: str | None = None) -> dict[str, Any]
 ```
 
-- Response `204`: Webhook deleted.
-- Response `401`: Missing or invalid API key.
-- Response `404`: Webhook not found.
-- Response `503`: Storage unavailable.
+- Response `200`: Comments
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `update_email_webhook`
+## `create_page_comment`
 
-`PATCH /email/webhooks/{webhook_id}`
+`POST /pages/comments`
 
 ```python
-Client.update_email_webhook(self, *, webhook_id: str, body: HookUpdate) -> WebhookResponse
+Client.create_page_comment(self, *, idempotency_key: str | None = None, body: PagesCommentCreate) -> dict[str, Any]
 ```
 
-- Response `200`: Updated webhook subscription.
-- Response `401`: Missing or invalid API key.
-- Response `404`: Webhook not found.
-- Response `422`: The webhook patch is invalid.
-- Response `503`: Storage unavailable.
+- Response `200`: The new comment
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `list_email_webhook_deliveries`
+## `search_pages`
 
-`GET /email/webhooks/{webhook_id}/deliveries`
+`POST /pages/search`
 
 ```python
-Client.list_email_webhook_deliveries(self, *, webhook_id: str, limit: int | None = None) -> WebhookDeliveryListResponse
+Client.search_pages(self, *, body: PagesSearchRequest) -> dict[str, Any]
 ```
 
-- Response `200`: Webhook delivery attempts and payloads.
-- Response `401`: Missing or invalid API key.
-- Response `422`: The page is invalid.
-- Response `503`: Storage unavailable.
+- Response `200`: Matching pages
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `replay_email_webhook_delivery`
+## `get_page`
 
-`POST /email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay`
+`GET /pages/{page_id}`
 
 ```python
-Client.replay_email_webhook_delivery(self, *, webhook_id: str, delivery_id: str) -> None
+Client.get_page(self, *, page_id: str) -> dict[str, Any]
 ```
 
-- Response `200`: Delivery re-queued with its original event identity.
-- Response `401`: Missing or invalid API key.
-- Response `404`: Webhook or delivery not found.
-- Response `409`: The webhook is disabled or the delivery is still being attempted.
-- Response `503`: Storage unavailable.
+- Response `200`: The page
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `replay_email_webhook_range`
+## `update_page`
 
-`POST /email/webhooks/{webhook_id}/replay`
+`PATCH /pages/{page_id}`
 
 ```python
-Client.replay_email_webhook_range(self, *, webhook_id: str, body: ReplayRange) -> None
+Client.update_page(self, *, page_id: str, body: PagesPageUpdate) -> dict[str, Any]
 ```
 
-- Response `200`: Finished deliveries recorded in the range were re-queued.
-- Response `401`: Missing or invalid API key.
-- Response `404`: Webhook not found.
-- Response `409`: The webhook is disabled.
-- Response `422`: The range is invalid or holds more than 1000 deliveries.
-- Response `503`: Storage unavailable.
+- Response `200`: The updated page
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `rotate_email_webhook_secret`
+## `get_page_markdown`
 
-`POST /email/webhooks/{webhook_id}/rotate-secret`
+`GET /pages/{page_id}/markdown`
 
 ```python
-Client.rotate_email_webhook_secret(self, *, webhook_id: str) -> None
+Client.get_page_markdown(self, *, page_id: str) -> dict[str, Any]
 ```
 
-- Response `200`: New signing secret, returned only once. The previous secret stops signing immediately.
-- Response `401`: Missing or invalid API key.
-- Response `404`: Webhook not found.
-- Response `503`: Storage or signing unavailable.
+- Response `200`: The page's Markdown
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
-## `get_schedule_booking_page`
+## `move_page`
 
-`GET /schedule/booking-pages/{workspace}/{event}`
+`POST /pages/{page_id}/move`
 
 ```python
-Client.get_schedule_booking_page(self, *, workspace: str, event: str, invite: str | None = None) -> SchedulePublicEvent
+Client.move_page(self, *, page_id: str, body: PagesPageMove) -> dict[str, Any]
 ```
 
-- Response `200`: Public event metadata and verified booking health
-- Response `400`: Invalid link
-- Response `404`: Unavailable link or private invitation
-- Response `503`: Storage or provider verification unavailable
+- Response `200`: The moved page
+- Response `400`: Invalid request
+- Response `401`: Missing or invalid API key
+- Response `403`: Required Pages permission unavailable, or the key has no issuing person
+- Response `404`: Resource unavailable in this workspace
+- Response `409`: Conflict with existing data or dependencies
+- Response `413`: Request body too large
+- Response `415`: Unsupported content type
+- Response `429`: Too many requests; retry after Retry-After seconds
+- Response `503`: Pages temporarily unavailable
 
 ## `list_schedule_bookings`
 
 `GET /schedule/bookings`
 
 ```python
-Client.list_schedule_bookings(self, *, host_id: str | None = None, period: str | None = None, state: str | None = None, page: int | None = None) -> ScheduleHostBookingList
+Client.list_schedule_bookings(self, *, host_id: str | None = None, period: str | None = None, state: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleHostBookingList
 ```
 
 - Response `200`: Successful operation
@@ -1735,26 +2192,12 @@ Client.list_schedule_bookings(self, *, host_id: str | None = None, period: str |
 - Response `422`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `503`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 
-## `create_schedule_booking`
-
-`POST /schedule/bookings`
-
-```python
-Client.create_schedule_booking(self, *, idempotency_key: str, body: SchedulePublicBookingCreate) -> SchedulePublicBookingCreated
-```
-
-- Response `200`: Confirmed standalone booking or processing calendar booking
-- Response `400`: Invalid booking request
-- Response `404`: Unavailable link or private invitation
-- Response `409`: Time, capacity, invitation or idempotency conflict
-- Response `503`: Provider, storage, or fulfillment unavailable
-
 ## `get_schedule_booking`
 
 `GET /schedule/bookings/{id}`
 
 ```python
-Client.get_schedule_booking(self, *, id: str) -> ScheduleHostBookingDetail | ScheduleManagedBookingResponse
+Client.get_schedule_booking(self, *, id: str) -> ScheduleHostBookingDetail
 ```
 
 - Response `200`: Successful operation
@@ -1792,7 +2235,7 @@ Client.mark_schedule_booking_attendance(self, *, id: str, body: ScheduleHostAtte
 `POST /schedule/bookings/{id}/cancel`
 
 ```python
-Client.cancel_schedule_booking(self, *, id: str, body: ScheduleHostCancelInput) -> ScheduleHostCancelResult | ScheduleManagedCancelResponse
+Client.cancel_schedule_booking(self, *, id: str, body: ScheduleHostCancelInput) -> ScheduleHostCancelResult
 ```
 
 - Response `200`: Successful operation
@@ -1805,38 +2248,6 @@ Client.cancel_schedule_booking(self, *, id: str, body: ScheduleHostCancelInput) 
 - Response `415`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `422`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `503`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
-
-## `get_schedule_booking_feedback`
-
-`GET /schedule/bookings/{id}/feedback`
-
-```python
-Client.get_schedule_booking_feedback(self, *, id: str) -> ScheduleFeedbackResponse
-```
-
-- Response `200`: Successful operation
-- Response `400`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `401`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `404`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `409`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `422`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `503`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-
-## `rate_schedule_booking`
-
-`POST /schedule/bookings/{id}/feedback`
-
-```python
-Client.rate_schedule_booking(self, *, id: str, body: ScheduleFeedbackInput) -> ScheduleFeedbackSavedResponse
-```
-
-- Response `200`: Successful operation
-- Response `400`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `401`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `404`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `409`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `422`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `503`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
 
 ## `create_schedule_booking_management_link`
 
@@ -1857,58 +2268,12 @@ Client.create_schedule_booking_management_link(self, *, id: str) -> ScheduleHost
 - Response `422`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `503`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 
-## `reschedule_schedule_booking`
-
-`POST /schedule/bookings/{id}/reschedule`
-
-```python
-Client.reschedule_schedule_booking(self, *, id: str, body: ScheduleManagedRescheduleInput) -> ScheduleManagedRescheduleResponse
-```
-
-- Response `200`: Successful operation
-- Response `400`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `401`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `404`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `409`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `422`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `503`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-
-## `list_schedule_booking_slots`
-
-`GET /schedule/bookings/{id}/slots`
-
-```python
-Client.list_schedule_booking_slots(self, *, id: str, date: str) -> ScheduleManagedSlotsResponse
-```
-
-- Response `200`: Successful operation
-- Response `400`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `401`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `404`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `409`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `422`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-- Response `503`: Invalid capability or request, stale revision, expired deadline, or unavailable booking storage
-
-## `get_schedule_booking_status`
-
-`GET /schedule/bookings/{id}/status`
-
-```python
-Client.get_schedule_booking_status(self, *, id: str, workspace: str, event: str) -> SchedulePublicBookingStatus
-```
-
-- Response `200`: Current booking status
-- Response `400`: Invalid query
-- Response `401`: Missing or invalid booking capability
-- Response `409`: Booking not found
-- Response `503`: Storage unavailable
-
 ## `list_schedule_event_types`
 
 `GET /schedule/event-types`
 
 ```python
-Client.list_schedule_event_types(self, *, host_id: str | None = None) -> ScheduleEventTypeList
+Client.list_schedule_event_types(self, *, host_id: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleEventTypeList
 ```
 
 - Response `200`: Successful operation
@@ -1927,7 +2292,7 @@ Client.list_schedule_event_types(self, *, host_id: str | None = None) -> Schedul
 `POST /schedule/event-types`
 
 ```python
-Client.create_schedule_event_type(self, *, body: ScheduleEventTypeCreate) -> ScheduleSaveResult
+Client.create_schedule_event_type(self, *, body: ScheduleEventTypeCreate) -> ScheduleEventTypeItem
 ```
 
 - Response `200`: Successful operation
@@ -1965,7 +2330,7 @@ Client.get_schedule_event_type(self, *, id: str) -> ScheduleEventTypeItem
 `PUT /schedule/event-types/{id}`
 
 ```python
-Client.replace_schedule_event_type(self, *, id: str, body: ScheduleEventTypeUpdate) -> ScheduleSaveResult
+Client.replace_schedule_event_type(self, *, id: str, body: ScheduleEventTypeUpdate) -> ScheduleEventTypeItem
 ```
 
 - Response `200`: Successful operation
@@ -2041,7 +2406,7 @@ Client.revoke_schedule_private_link(self, *, id: str, link_id: str) -> ScheduleP
 `GET /schedule/hosts/{actor}`
 
 ```python
-Client.get_schedule_host(self, *, actor: str) -> ScheduleConfiguration
+Client.get_schedule_host(self, *, actor: str) -> ScheduleConfigurationResponse
 ```
 
 - Response `200`: Successful operation
@@ -2079,7 +2444,7 @@ Client.get_schedule_host_booking_limits(self, *, actor: str) -> ScheduleHostCapa
 `PUT /schedule/hosts/{actor}/booking-limits`
 
 ```python
-Client.update_schedule_host_booking_limits(self, *, actor: str, body: ScheduleHostCapacityPolicyInput) -> ScheduleHostCapacityPolicy
+Client.update_schedule_host_booking_limits(self, *, actor: str, body: ScheduleHostCapacityPolicyInput) -> ScheduleHostCapacityPolicyResponse
 ```
 
 - Response `200`: Successful operation
@@ -2191,7 +2556,7 @@ Client.save_schedule_notification_settings(self, *, body: ScheduleNotificationSe
 `GET /schedule/schedules`
 
 ```python
-Client.list_schedule_schedules(self, *, host_id: str | None = None) -> ScheduleAvailabilityList
+Client.list_schedule_schedules(self, *, host_id: str | None = None, limit: int | None = None, after: str | None = None) -> ScheduleAvailabilityList
 ```
 
 - Response `200`: Successful operation
@@ -2210,7 +2575,7 @@ Client.list_schedule_schedules(self, *, host_id: str | None = None) -> ScheduleA
 `POST /schedule/schedules`
 
 ```python
-Client.create_schedule_availability(self, *, body: ScheduleAvailabilityCreate) -> ScheduleSaveResult
+Client.create_schedule_availability(self, *, body: ScheduleAvailabilityCreate) -> ScheduleAvailabilityItem
 ```
 
 - Response `200`: Successful operation
@@ -2229,7 +2594,7 @@ Client.create_schedule_availability(self, *, body: ScheduleAvailabilityCreate) -
 `DELETE /schedule/schedules/{id}`
 
 ```python
-Client.delete_schedule_availability(self, *, id: str, body: ScheduleAvailabilityDelete) -> ScheduleSaveResult
+Client.delete_schedule_availability(self, *, id: str, body: ScheduleAvailabilityDelete) -> ScheduleDeleteResult
 ```
 
 - Response `200`: Successful operation
@@ -2267,7 +2632,7 @@ Client.get_schedule_availability(self, *, id: str) -> ScheduleAvailabilityItem
 `PUT /schedule/schedules/{id}`
 
 ```python
-Client.replace_schedule_availability(self, *, id: str, body: ScheduleAvailabilityUpdate) -> ScheduleSaveResult
+Client.replace_schedule_availability(self, *, id: str, body: ScheduleAvailabilityUpdate) -> ScheduleAvailabilityItem
 ```
 
 - Response `200`: Successful operation
@@ -2280,19 +2645,6 @@ Client.replace_schedule_availability(self, *, id: str, body: ScheduleAvailabilit
 - Response `415`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `422`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `503`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
-
-## `list_schedule_slots`
-
-`GET /schedule/slots`
-
-```python
-Client.list_schedule_slots(self, *, workspace: str, event: str, date: str, timezone: str, invite: str | None = None) -> SchedulePublicSlots
-```
-
-- Response `200`: Verified UTC start instants
-- Response `400`: Invalid query
-- Response `404`: Unavailable link or private invitation
-- Response `503`: Calendar, capacity, storage, or transition verification unavailable
 
 ## `diagnose_schedule_slot`
 
@@ -2313,152 +2665,173 @@ Client.diagnose_schedule_slot(self, *, body: ScheduleAvailabilityDiagnosticInput
 - Response `422`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 - Response `503`: Invalid request, unauthorized scope/host, revision or uniqueness conflict, or unavailable storage
 
-## `list_schedule_webhooks`
+## `list_webhooks`
 
-`GET /schedule/webhooks`
+`GET /webhooks`
 
 ```python
-Client.list_schedule_webhooks(self) -> ScheduleWebhookListResponse
+Client.list_webhooks(self) -> WebhookListResponse
 ```
 
 - Response `200`: Successful operation
-- Response `400`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `401`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `403`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `404`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `409`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `413`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `415`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `422`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `503`: Invalid request, unauthorized scope, disabled destination or unavailable storage
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `create_schedule_webhook`
+## `create_webhook`
 
-`POST /schedule/webhooks`
+`POST /webhooks`
 
 ```python
-Client.create_schedule_webhook(self, *, body: ScheduleWebhookCreate) -> ScheduleWebhookCreateResponse
+Client.create_webhook(self, *, body: WebhookCreate) -> WebhookSecretResponse
 ```
 
 - Response `200`: Successful operation
-- Response `400`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `401`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `403`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `404`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `409`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `413`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `415`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `422`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `503`: Invalid request, unauthorized scope, disabled destination or unavailable storage
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `update_schedule_webhook`
+## `delete_webhook`
 
-`PATCH /schedule/webhooks/{id}`
+`DELETE /webhooks/{id}`
 
 ```python
-Client.update_schedule_webhook(self, *, id: str, body: ScheduleWebhookUpdate) -> ScheduleWebhookResponse
+Client.delete_webhook(self, *, id: str) -> WebhookDeleteResponse
 ```
 
 - Response `200`: Successful operation
-- Response `400`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `401`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `403`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `404`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `409`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `413`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `415`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `422`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `503`: Invalid request, unauthorized scope, disabled destination or unavailable storage
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `list_schedule_webhook_deliveries`
+## `get_webhook`
 
-`GET /schedule/webhooks/{id}/deliveries`
+`GET /webhooks/{id}`
 
 ```python
-Client.list_schedule_webhook_deliveries(self, *, id: str) -> ScheduleWebhookDeliveryListResponse
+Client.get_webhook(self, *, id: str) -> WebhookResponse
 ```
 
 - Response `200`: Successful operation
-- Response `400`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `401`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `403`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `404`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `409`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `413`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `415`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `422`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `503`: Invalid request, unauthorized scope, disabled destination or unavailable storage
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `rotate_schedule_webhook_secret`
+## `update_webhook`
 
-`POST /schedule/webhooks/{id}/rotate-secret`
+`PATCH /webhooks/{id}`
 
 ```python
-Client.rotate_schedule_webhook_secret(self, *, id: str) -> ScheduleWebhookRotateResponse
+Client.update_webhook(self, *, id: str, body: WebhookUpdate) -> WebhookResponse
 ```
 
 - Response `200`: Successful operation
-- Response `400`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `401`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `403`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `404`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `409`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `413`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `415`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `422`: Invalid request, unauthorized scope, disabled destination or unavailable storage
-- Response `503`: Invalid request, unauthorized scope, disabled destination or unavailable storage
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `list_schedule_workflows`
+## `list_webhook_deliveries`
 
-`GET /schedule/workflows`
+`GET /webhooks/{id}/deliveries`
 
 ```python
-Client.list_schedule_workflows(self) -> ScheduleWorkflowListResponse
+Client.list_webhook_deliveries(self, *, id: str, limit: int | None = None, before: str | None = None) -> WebhookDeliveryListResponse
 ```
 
-- Response `200`: Workflow configuration
-- Response `400`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `401`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `403`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `404`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `409`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `413`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `422`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `503`: Invalid request, scope, workflow, revision, activation settings or storage
+- Response `200`: Successful operation
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `get_schedule_workflow`
+## `replay_webhook_delivery`
 
-`GET /schedule/workflows/{id}`
+`POST /webhooks/{id}/deliveries/{delivery_id}/replay`
 
 ```python
-Client.get_schedule_workflow(self, *, id: str) -> ScheduleWorkflowResponse
+Client.replay_webhook_delivery(self, *, id: str, delivery_id: str) -> WebhookDeliveryResponse
 ```
 
-- Response `200`: Workflow configuration
-- Response `400`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `401`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `403`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `404`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `409`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `413`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `422`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `503`: Invalid request, scope, workflow, revision, activation settings or storage
+- Response `200`: Successful operation
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 
-## `change_schedule_workflow_state`
+## `replay_failed_webhook_deliveries`
 
-`PUT /schedule/workflows/{id}/state`
+`POST /webhooks/{id}/replay`
 
 ```python
-Client.change_schedule_workflow_state(self, *, id: str, body: ScheduleWorkflowStateInput) -> ScheduleWorkflowResponse
+Client.replay_failed_webhook_deliveries(self, *, id: str, body: WebhookReplay | None = None) -> WebhookReplayResponse
 ```
 
-- Response `200`: Workflow configuration
-- Response `400`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `401`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `403`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `404`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `409`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `413`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `422`: Invalid request, scope, workflow, revision, activation settings or storage
-- Response `503`: Invalid request, scope, workflow, revision, activation settings or storage
+- Response `200`: Successful operation
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
+
+## `rotate_webhook_secret`
+
+`POST /webhooks/{id}/rotate-secret`
+
+```python
+Client.rotate_webhook_secret(self, *, id: str) -> WebhookSecretResponse
+```
+
+- Response `200`: Successful operation
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
+
+## `send_webhook_test`
+
+`POST /webhooks/{id}/test`
+
+```python
+Client.send_webhook_test(self, *, id: str) -> WebhookTestResponse
+```
+
+- Response `200`: Successful operation
+- Response `401`: Missing or invalid API key
+- Response `403`: The key can't manage webhooks
+- Response `404`: Webhook or delivery not found in this workspace
+- Response `409`: Webhook limit reached, webhook paused or off, or delivery still being sent
+- Response `413`: Request body too large
+- Response `422`: Invalid address, event type or limit
+- Response `503`: Storage or signing unavailable
 

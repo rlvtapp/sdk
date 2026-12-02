@@ -4,11 +4,13 @@ defmodule RelevateSdk.Models.ScheduleEventTypeList do
   @moduledoc "Generated model for ScheduleEventTypeList."
   alias RelevateSdk.JSON
 
-  @enforce_keys [:data]
-  defstruct [:data, poolster_present_fields: nil, additional_properties: %{}]
+  @enforce_keys [:api_version, :data, :page]
+  defstruct [:api_version, :data, :page, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
+    api_version: String.t(),
     data: [map()],
+    page: map(),
     poolster_present_fields: [String.t()] | nil,
     additional_properties: map(),
   }
@@ -16,27 +18,31 @@ defmodule RelevateSdk.Models.ScheduleEventTypeList do
   @spec to_map(t()) :: map()
   def to_map(model) do
     [
+      {"api_version", model.api_version},
       {"data", model.data},
+      {"page", model.page},
     ]
-    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["data"] and key not in (model.poolster_present_fields || []) end)
+    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["api_version", "data", "page"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["data"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["api_version", "data", "page"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["data"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["api_version", "data", "page"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
   @spec from_map(map()) :: t()
   def from_map(map) when is_map(map) do
     %__MODULE__{
+      api_version: Map.get(map, "api_version"),
       data: case Map.get(map, "data") do nil -> nil; items when is_list(items) -> Enum.map(items, fn item -> item end); other -> other end,
+      page: Map.get(map, "page"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["data"]),
+      additional_properties: Map.drop(map, ["api_version", "data", "page"]),
     }
   end
   def from_map(value), do: value

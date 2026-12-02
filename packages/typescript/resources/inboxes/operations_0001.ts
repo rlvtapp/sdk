@@ -7,6 +7,8 @@ import { createEmailInbox } from '../../clients/inboxes/createEmailInbox.js'
 import { listProvidedEmailDomains } from '../../clients/inboxes/listProvidedEmailDomains.js'
 import { disableEmailInbox } from '../../clients/inboxes/disableEmailInbox.js'
 import { getEmailInbox } from '../../clients/inboxes/getEmailInbox.js'
+import { addEmailInboxAlias } from '../../clients/inboxes/addEmailInboxAlias.js'
+import { removeEmailInboxAlias } from '../../clients/inboxes/removeEmailInboxAlias.js'
 import { sendEmailInboxMessage } from '../../clients/inboxes/sendEmailInboxMessage.js'
 import { listEmailThreads } from '../../clients/inboxes/listEmailThreads.js'
 import { listEmailLabels } from '../../clients/inboxes/listEmailLabels.js'
@@ -26,6 +28,8 @@ export class InboxesClientOperations0001 {
   readonly listProvidedEmailDomains: typeof listProvidedEmailDomains
   readonly disableEmailInbox: typeof disableEmailInbox
   readonly getEmailInbox: typeof getEmailInbox
+  readonly addEmailInboxAlias: typeof addEmailInboxAlias
+  readonly removeEmailInboxAlias: typeof removeEmailInboxAlias
   readonly sendEmailInboxMessage: typeof sendEmailInboxMessage
   readonly listEmailThreads: typeof listEmailThreads
   readonly listEmailLabels: typeof listEmailLabels
@@ -45,6 +49,8 @@ export class InboxesClientOperations0001 {
     this.listProvidedEmailDomains = ((options: Parameters<typeof listProvidedEmailDomains>[0]) => listProvidedEmailDomains({ ...options, client })) as typeof listProvidedEmailDomains
     this.disableEmailInbox = ((options: Parameters<typeof disableEmailInbox>[0]) => disableEmailInbox({ ...options, client })) as typeof disableEmailInbox
     this.getEmailInbox = ((options: Parameters<typeof getEmailInbox>[0]) => getEmailInbox({ ...options, client })) as typeof getEmailInbox
+    this.addEmailInboxAlias = ((options: Parameters<typeof addEmailInboxAlias>[0]) => addEmailInboxAlias({ ...options, client })) as typeof addEmailInboxAlias
+    this.removeEmailInboxAlias = ((options: Parameters<typeof removeEmailInboxAlias>[0]) => removeEmailInboxAlias({ ...options, client })) as typeof removeEmailInboxAlias
     this.sendEmailInboxMessage = ((options: Parameters<typeof sendEmailInboxMessage>[0]) => sendEmailInboxMessage({ ...options, client })) as typeof sendEmailInboxMessage
     this.listEmailThreads = ((options: Parameters<typeof listEmailThreads>[0]) => listEmailThreads({ ...options, client })) as typeof listEmailThreads
     this.listEmailLabels = ((options: Parameters<typeof listEmailLabels>[0]) => listEmailLabels({ ...options, client })) as typeof listEmailLabels

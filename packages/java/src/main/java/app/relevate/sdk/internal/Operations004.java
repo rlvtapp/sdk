@@ -22,6 +22,546 @@ public class Operations004 extends Operations003 {
   }
   
 
+    /** Inputs accepted by RenderEmailTemplate. */
+    public record RenderEmailTemplateRequest(
+            String template,
+            RenderRequest body
+    ) {}
+
+    /** Invokes POST /email/templates/{template}/render. */
+    public void renderEmailTemplate(RenderEmailTemplateRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/templates/{template}/render";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.template() != null) path = path.replace("{template}", pathValue(input.template()));
+        requestWithRetry("POST", path, query, headers, input.body(), null);
+        } catch (ApiException error) {
+            throw mapRenderEmailTemplateError(error);
+        }
+    }
+
+    /** Inputs accepted by GetEmailThread. */
+    public record GetEmailThreadRequest(
+            String threadId,
+            Long limit,
+            String before
+    ) {}
+
+    /** Invokes GET /email/threads/{thread_id}. */
+    public ThreadResponse getEmailThread(GetEmailThreadRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/threads/{thread_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.threadId() != null) path = path.replace("{thread_id}", pathValue(input.threadId()));
+        query.add(new QueryParameter("limit", input.limit()));
+        query.add(new QueryParameter("before", input.before()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, ThreadResponse.class);
+        } catch (ApiException error) {
+            throw mapGetEmailThreadError(error);
+        }
+    }
+
+    /** Inputs accepted by UpdateEmailThread. */
+    public record UpdateEmailThreadRequest(
+            String threadId,
+            ThreadUpdate body
+    ) {}
+
+    /** Invokes PATCH /email/threads/{thread_id}. */
+    public void updateEmailThread(UpdateEmailThreadRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/threads/{thread_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.threadId() != null) path = path.replace("{thread_id}", pathValue(input.threadId()));
+        requestWithRetry("PATCH", path, query, headers, input.body(), null);
+        } catch (ApiException error) {
+            throw mapUpdateEmailThreadError(error);
+        }
+    }
+
+    /** Inputs accepted by AddEmailThreadNote. */
+    public record AddEmailThreadNoteRequest(
+            String threadId,
+            NoteInput body
+    ) {}
+
+    /** Invokes POST /email/threads/{thread_id}/notes. */
+    public void addEmailThreadNote(AddEmailThreadNoteRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/threads/{thread_id}/notes";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.threadId() != null) path = path.replace("{thread_id}", pathValue(input.threadId()));
+        requestWithRetry("POST", path, query, headers, input.body(), null);
+        } catch (ApiException error) {
+            throw mapAddEmailThreadNoteError(error);
+        }
+    }
+
+    /** Inputs accepted by MarkEmailThreadRead. */
+    public record MarkEmailThreadReadRequest(
+            String threadId
+    ) {}
+
+    /** Invokes POST /email/threads/{thread_id}/read. */
+    public void markEmailThreadRead(MarkEmailThreadReadRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/threads/{thread_id}/read";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.threadId() != null) path = path.replace("{thread_id}", pathValue(input.threadId()));
+        requestWithRetry("POST", path, query, headers, null, null);
+        } catch (ApiException error) {
+            throw mapMarkEmailThreadReadError(error);
+        }
+    }
+
+    /** Inputs accepted by ListEmailTopics. */
+    public record ListEmailTopicsRequest(
+            Boolean includeArchived
+    ) {}
+
+    /** Invokes GET /email/topics. */
+    public TopicListResponse listEmailTopics(ListEmailTopicsRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/topics";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        query.add(new QueryParameter("include_archived", input.includeArchived()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, TopicListResponse.class);
+        } catch (ApiException error) {
+            throw mapListEmailTopicsError(error);
+        }
+    }
+
+    /** Inputs accepted by CreateEmailTopic. */
+    public record CreateEmailTopicRequest(
+            CreateTopic body
+    ) {}
+
+    /** Invokes POST /email/topics. */
+    public TopicResponse createEmailTopic(CreateEmailTopicRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/topics";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, TopicResponse.class);
+        } catch (ApiException error) {
+            throw mapCreateEmailTopicError(error);
+        }
+    }
+
+    /** Inputs accepted by GetEmailTopic. */
+    public record GetEmailTopicRequest(
+            String id
+    ) {}
+
+    /** Invokes GET /email/topics/{id}. */
+    public TopicResponse getEmailTopic(GetEmailTopicRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/topics/{id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, TopicResponse.class);
+        } catch (ApiException error) {
+            throw mapGetEmailTopicError(error);
+        }
+    }
+
+    /** Inputs accepted by UpdateEmailTopic. */
+    public record UpdateEmailTopicRequest(
+            String id,
+            UpdateTopic body
+    ) {}
+
+    /** Invokes PATCH /email/topics/{id}. */
+    public TopicResponse updateEmailTopic(UpdateEmailTopicRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/email/topics/{id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("PATCH", path, query, headers, input.body(), null);
+        return decode(response, TopicResponse.class);
+        } catch (ApiException error) {
+            throw mapUpdateEmailTopicError(error);
+        }
+    }
+
+    /** Invokes GET /email/usage. */
+    public void getEmailUsage() {
+  
+        try {
+        var path = "/email/usage";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        requestWithRetry("GET", path, query, headers, null, null);
+        } catch (ApiException error) {
+            throw mapGetEmailUsageError(error);
+        }
+    }
+
+    /** Inputs accepted by CreatePage. */
+    public record CreatePageRequest(
+            String idempotencyKey,
+            PagesPageCreate body
+    ) {}
+
+    /** Invokes POST /pages. */
+    public JsonNode createPage(CreatePageRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.idempotencyKey() != null) headers.put("Idempotency-Key", String.valueOf(input.idempotencyKey()));
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapCreatePageError(error);
+        }
+    }
+
+    /** Inputs accepted by ListPageComments. */
+    public record ListPageCommentsRequest(
+            String blockId,
+            Long limit,
+            String after
+    ) {}
+
+    /** Invokes GET /pages/comments. */
+    public JsonNode listPageComments(ListPageCommentsRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/comments";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        query.add(new QueryParameter("block_id", input.blockId()));
+        query.add(new QueryParameter("limit", input.limit()));
+        query.add(new QueryParameter("after", input.after()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapListPageCommentsError(error);
+        }
+    }
+
+    /** Inputs accepted by CreatePageComment. */
+    public record CreatePageCommentRequest(
+            String idempotencyKey,
+            PagesCommentCreate body
+    ) {}
+
+    /** Invokes POST /pages/comments. */
+    public JsonNode createPageComment(CreatePageCommentRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/comments";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.idempotencyKey() != null) headers.put("Idempotency-Key", String.valueOf(input.idempotencyKey()));
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapCreatePageCommentError(error);
+        }
+    }
+
+    /** Inputs accepted by SearchPages. */
+    public record SearchPagesRequest(
+            PagesSearchRequest body
+    ) {}
+
+    /** Invokes POST /pages/search. */
+    public JsonNode searchPages(SearchPagesRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/search";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapSearchPagesError(error);
+        }
+    }
+
+    /** Inputs accepted by GetPage. */
+    public record GetPageRequest(
+            String pageId
+    ) {}
+
+    /** Invokes GET /pages/{page_id}. */
+    public JsonNode getPage(GetPageRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/{page_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.pageId() != null) path = path.replace("{page_id}", pathValue(input.pageId()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapGetPageError(error);
+        }
+    }
+
+    /** Inputs accepted by UpdatePage. */
+    public record UpdatePageRequest(
+            String pageId,
+            PagesPageUpdate body
+    ) {}
+
+    /** Invokes PATCH /pages/{page_id}. */
+    public JsonNode updatePage(UpdatePageRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/{page_id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.pageId() != null) path = path.replace("{page_id}", pathValue(input.pageId()));
+        var response = requestWithRetry("PATCH", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapUpdatePageError(error);
+        }
+    }
+
+    /** Inputs accepted by GetPageMarkdown. */
+    public record GetPageMarkdownRequest(
+            String pageId
+    ) {}
+
+    /** Invokes GET /pages/{page_id}/markdown. */
+    public JsonNode getPageMarkdown(GetPageMarkdownRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/{page_id}/markdown";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.pageId() != null) path = path.replace("{page_id}", pathValue(input.pageId()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapGetPageMarkdownError(error);
+        }
+    }
+
+    /** Inputs accepted by MovePage. */
+    public record MovePageRequest(
+            String pageId,
+            PagesPageMove body
+    ) {}
+
+    /** Invokes POST /pages/{page_id}/move. */
+    public JsonNode movePage(MovePageRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/pages/{page_id}/move";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.pageId() != null) path = path.replace("{page_id}", pathValue(input.pageId()));
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, JsonNode.class);
+        } catch (ApiException error) {
+            throw mapMovePageError(error);
+        }
+    }
+
+    /** Inputs accepted by ListScheduleBookings. */
+    public record ListScheduleBookingsRequest(
+            String hostId,
+            String period,
+            String state,
+            Long limit,
+            String after
+    ) {}
+
+    /** Invokes GET /schedule/bookings. */
+    public ScheduleHostBookingList listScheduleBookings(ListScheduleBookingsRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/bookings";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        query.add(new QueryParameter("host_id", input.hostId()));
+        query.add(new QueryParameter("period", input.period()));
+        query.add(new QueryParameter("state", input.state()));
+        query.add(new QueryParameter("limit", input.limit()));
+        query.add(new QueryParameter("after", input.after()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, ScheduleHostBookingList.class);
+        } catch (ApiException error) {
+            throw mapListScheduleBookingsError(error);
+        }
+    }
+
+    /** Inputs accepted by GetScheduleBooking. */
+    public record GetScheduleBookingRequest(
+            String id
+    ) {}
+
+    /** Invokes GET /schedule/bookings/{id}. */
+    public ScheduleHostBookingDetail getScheduleBooking(GetScheduleBookingRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/bookings/{id}";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, ScheduleHostBookingDetail.class);
+        } catch (ApiException error) {
+            throw mapGetScheduleBookingError(error);
+        }
+    }
+
+    /** Inputs accepted by MarkScheduleBookingAttendance. */
+    public record MarkScheduleBookingAttendanceRequest(
+            String id,
+            ScheduleHostAttendanceInput body
+    ) {}
+
+    /** Invokes POST /schedule/bookings/{id}/attendance. */
+    public ScheduleHostAttendanceResult markScheduleBookingAttendance(MarkScheduleBookingAttendanceRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/bookings/{id}/attendance";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, ScheduleHostAttendanceResult.class);
+        } catch (ApiException error) {
+            throw mapMarkScheduleBookingAttendanceError(error);
+        }
+    }
+
+    /** Inputs accepted by CancelScheduleBooking. */
+    public record CancelScheduleBookingRequest(
+            String id,
+            ScheduleHostCancelInput body
+    ) {}
+
+    /** Invokes POST /schedule/bookings/{id}/cancel. */
+    public ScheduleHostCancelResult cancelScheduleBooking(CancelScheduleBookingRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/bookings/{id}/cancel";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, ScheduleHostCancelResult.class);
+        } catch (ApiException error) {
+            throw mapCancelScheduleBookingError(error);
+        }
+    }
+
+    /** Inputs accepted by CreateScheduleBookingManagementLink. */
+    public record CreateScheduleBookingManagementLinkRequest(
+            String id
+    ) {}
+
+    /** Invokes POST /schedule/bookings/{id}/management-link. */
+    public ScheduleHostManagementLink createScheduleBookingManagementLink(CreateScheduleBookingManagementLinkRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/bookings/{id}/management-link";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
+        var response = requestWithRetry("POST", path, query, headers, null, null);
+        return decode(response, ScheduleHostManagementLink.class);
+        } catch (ApiException error) {
+            throw mapCreateScheduleBookingManagementLinkError(error);
+        }
+    }
+
+    /** Inputs accepted by ListScheduleEventTypes. */
+    public record ListScheduleEventTypesRequest(
+            String hostId,
+            Long limit,
+            String after
+    ) {}
+
+    /** Invokes GET /schedule/event-types. */
+    public ScheduleEventTypeList listScheduleEventTypes(ListScheduleEventTypesRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/event-types";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        query.add(new QueryParameter("host_id", input.hostId()));
+        query.add(new QueryParameter("limit", input.limit()));
+        query.add(new QueryParameter("after", input.after()));
+        var response = requestWithRetry("GET", path, query, headers, null, null);
+        return decode(response, ScheduleEventTypeList.class);
+        } catch (ApiException error) {
+            throw mapListScheduleEventTypesError(error);
+        }
+    }
+
+    /** Inputs accepted by CreateScheduleEventType. */
+    public record CreateScheduleEventTypeRequest(
+            ScheduleEventTypeCreate body
+    ) {}
+
+    /** Invokes POST /schedule/event-types. */
+    public ScheduleEventTypeItem createScheduleEventType(CreateScheduleEventTypeRequest input) {
+  
+        Objects.requireNonNull(input, "input");
+        try {
+        var path = "/schedule/event-types";
+        var query = new ArrayList<QueryParameter>();
+        var headers = new java.util.LinkedHashMap<String, String>();
+        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
+        return decode(response, ScheduleEventTypeItem.class);
+        } catch (ApiException error) {
+            throw mapCreateScheduleEventTypeError(error);
+        }
+    }
+
     /** Inputs accepted by GetScheduleEventType. */
     public record GetScheduleEventTypeRequest(
             String id
@@ -43,464 +583,3385 @@ public class Operations004 extends Operations003 {
         }
     }
 
-    /** Inputs accepted by ReplaceScheduleEventType. */
-    public record ReplaceScheduleEventTypeRequest(
-            String id,
-            ScheduleEventTypeUpdate body
-    ) {}
-
-    /** Invokes PUT /schedule/event-types/{id}. */
-    public ScheduleSaveResult replaceScheduleEventType(ReplaceScheduleEventTypeRequest input) {
-  
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/event-types/{id}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("PUT", path, query, headers, input.body(), null);
-        return decode(response, ScheduleSaveResult.class);
-        } catch (ApiException error) {
-            throw mapReplaceScheduleEventTypeError(error);
-        }
+    private RuntimeException mapRenderEmailTemplateError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 404 -> new RenderEmailTemplateStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 409 -> new RenderEmailTemplateStatus409Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new RenderEmailTemplateStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ListSchedulePrivateLinks. */
-    public record ListSchedulePrivateLinksRequest(
-            String id
-    ) {}
-
-    /** Invokes GET /schedule/event-types/{id}/private-links. */
-    public SchedulePrivateLinkList listSchedulePrivateLinks(ListSchedulePrivateLinksRequest input) {
+    public static final class RenderEmailTemplateStatus404Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/event-types/{id}/private-links";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, SchedulePrivateLinkList.class);
-        } catch (ApiException error) {
-            throw mapListSchedulePrivateLinksError(error);
-        }
+        private RenderEmailTemplateStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class RenderEmailTemplateStatus409Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private RenderEmailTemplateStatus409Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class RenderEmailTemplateStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private RenderEmailTemplateStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetEmailThreadError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new GetEmailThreadStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new GetEmailThreadStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new GetEmailThreadStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new GetEmailThreadStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by IssueSchedulePrivateLink. */
-    public record IssueSchedulePrivateLinkRequest(
-            String id,
-            SchedulePrivateLinkIssue body
-    ) {}
-
-    /** Invokes POST /schedule/event-types/{id}/private-links. */
-    public SchedulePrivateLinkIssued issueSchedulePrivateLink(IssueSchedulePrivateLinkRequest input) {
+    public static final class GetEmailThreadStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/event-types/{id}/private-links";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
-        return decode(response, SchedulePrivateLinkIssued.class);
-        } catch (ApiException error) {
-            throw mapIssueSchedulePrivateLinkError(error);
-        }
+        private GetEmailThreadStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailThreadStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailThreadStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailThreadStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailThreadStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailThreadStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailThreadStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapUpdateEmailThreadError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new UpdateEmailThreadStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new UpdateEmailThreadStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new UpdateEmailThreadStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new UpdateEmailThreadStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by RevokeSchedulePrivateLink. */
-    public record RevokeSchedulePrivateLinkRequest(
-            String id,
-            String linkId
-    ) {}
-
-    /** Invokes DELETE /schedule/event-types/{id}/private-links/{link_id}. */
-    public SchedulePrivateLinkRevoked revokeSchedulePrivateLink(RevokeSchedulePrivateLinkRequest input) {
+    public static final class UpdateEmailThreadStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/event-types/{id}/private-links/{link_id}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        if (input.linkId() != null) path = path.replace("{link_id}", pathValue(input.linkId()));
-        var response = requestWithRetry("DELETE", path, query, headers, null, null);
-        return decode(response, SchedulePrivateLinkRevoked.class);
-        } catch (ApiException error) {
-            throw mapRevokeSchedulePrivateLinkError(error);
-        }
+        private UpdateEmailThreadStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailThreadStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailThreadStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailThreadStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailThreadStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailThreadStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailThreadStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapAddEmailThreadNoteError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new AddEmailThreadNoteStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new AddEmailThreadNoteStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new AddEmailThreadNoteStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new AddEmailThreadNoteStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by GetScheduleHost. */
-    public record GetScheduleHostRequest(
-            String actor
-    ) {}
-
-    /** Invokes GET /schedule/hosts/{actor}. */
-    public ScheduleConfiguration getScheduleHost(GetScheduleHostRequest input) {
+    public static final class AddEmailThreadNoteStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/hosts/{actor}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.actor() != null) path = path.replace("{actor}", pathValue(input.actor()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleConfiguration.class);
-        } catch (ApiException error) {
-            throw mapGetScheduleHostError(error);
-        }
+        private AddEmailThreadNoteStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AddEmailThreadNoteStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private AddEmailThreadNoteStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AddEmailThreadNoteStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private AddEmailThreadNoteStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class AddEmailThreadNoteStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private AddEmailThreadNoteStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapMarkEmailThreadReadError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new MarkEmailThreadReadStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new MarkEmailThreadReadStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new MarkEmailThreadReadStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by GetScheduleHostBookingLimits. */
-    public record GetScheduleHostBookingLimitsRequest(
-            String actor
-    ) {}
-
-    /** Invokes GET /schedule/hosts/{actor}/booking-limits. */
-    public ScheduleHostCapacityPolicyRead getScheduleHostBookingLimits(GetScheduleHostBookingLimitsRequest input) {
+    public static final class MarkEmailThreadReadStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/hosts/{actor}/booking-limits";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.actor() != null) path = path.replace("{actor}", pathValue(input.actor()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleHostCapacityPolicyRead.class);
-        } catch (ApiException error) {
-            throw mapGetScheduleHostBookingLimitsError(error);
-        }
+        private MarkEmailThreadReadStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkEmailThreadReadStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private MarkEmailThreadReadStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkEmailThreadReadStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private MarkEmailThreadReadStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapListEmailTopicsError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new ListEmailTopicsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new ListEmailTopicsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by UpdateScheduleHostBookingLimits. */
-    public record UpdateScheduleHostBookingLimitsRequest(
-            String actor,
-            ScheduleHostCapacityPolicyInput body
-    ) {}
-
-    /** Invokes PUT /schedule/hosts/{actor}/booking-limits. */
-    public ScheduleHostCapacityPolicy updateScheduleHostBookingLimits(UpdateScheduleHostBookingLimitsRequest input) {
+    public static final class ListEmailTopicsStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/hosts/{actor}/booking-limits";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.actor() != null) path = path.replace("{actor}", pathValue(input.actor()));
-        var response = requestWithRetry("PUT", path, query, headers, input.body(), null);
-        return decode(response, ScheduleHostCapacityPolicy.class);
-        } catch (ApiException error) {
-            throw mapUpdateScheduleHostBookingLimitsError(error);
-        }
+        private ListEmailTopicsStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListEmailTopicsStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private ListEmailTopicsStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCreateEmailTopicError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new CreateEmailTopicStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 409 -> new CreateEmailTopicStatus409Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new CreateEmailTopicStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new CreateEmailTopicStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by GetScheduleHostInsights. */
-    public record GetScheduleHostInsightsRequest(
-            String actor,
-            String from,
-            String to
-    ) {}
-
-    /** Invokes GET /schedule/hosts/{actor}/insights. */
-    public ScheduleInsightReport getScheduleHostInsights(GetScheduleHostInsightsRequest input) {
+    public static final class CreateEmailTopicStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/hosts/{actor}/insights";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.actor() != null) path = path.replace("{actor}", pathValue(input.actor()));
-        query.add(new QueryParameter("from", input.from()));
-        query.add(new QueryParameter("to", input.to()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleInsightReport.class);
-        } catch (ApiException error) {
-            throw mapGetScheduleHostInsightsError(error);
-        }
+        private CreateEmailTopicStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateEmailTopicStatus409Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private CreateEmailTopicStatus409Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateEmailTopicStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private CreateEmailTopicStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateEmailTopicStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private CreateEmailTopicStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetEmailTopicError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new GetEmailTopicStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new GetEmailTopicStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new GetEmailTopicStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ExportScheduleHostInsightsCsv. */
-    public record ExportScheduleHostInsightsCsvRequest(
-            String actor,
-            String from,
-            String to
-    ) {}
-
-    /** Invokes GET /schedule/hosts/{actor}/insights/export. */
-    public byte[] exportScheduleHostInsightsCsv(ExportScheduleHostInsightsCsvRequest input) {
+    public static final class GetEmailTopicStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/hosts/{actor}/insights/export";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.actor() != null) path = path.replace("{actor}", pathValue(input.actor()));
-        query.add(new QueryParameter("from", input.from()));
-        query.add(new QueryParameter("to", input.to()));
-        return requestBinary("GET", path, query, headers, null);
-        } catch (ApiException error) {
-            throw mapExportScheduleHostInsightsCsvError(error);
-        }
+        private GetEmailTopicStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailTopicStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailTopicStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailTopicStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailTopicStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapUpdateEmailTopicError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new UpdateEmailTopicStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 404 -> new UpdateEmailTopicStatus404Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 409 -> new UpdateEmailTopicStatus409Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 422 -> new UpdateEmailTopicStatus422Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new UpdateEmailTopicStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ListScheduleNotificationHistory. */
-    public record ListScheduleNotificationHistoryRequest(
-            String bookingId
-    ) {}
-
-    /** Invokes GET /schedule/notification-history. */
-    public ScheduleNotificationHistoryResponse listScheduleNotificationHistory(ListScheduleNotificationHistoryRequest input) {
+    public static final class UpdateEmailTopicStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/notification-history";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        query.add(new QueryParameter("bookingId", input.bookingId()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleNotificationHistoryResponse.class);
-        } catch (ApiException error) {
-            throw mapListScheduleNotificationHistoryError(error);
-        }
+        private UpdateEmailTopicStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailTopicStatus404Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailTopicStatus404Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailTopicStatus409Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailTopicStatus409Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailTopicStatus422Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailTopicStatus422Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdateEmailTopicStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private UpdateEmailTopicStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetEmailUsageError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 401 -> new GetEmailUsageStatus401Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 403 -> new GetEmailUsageStatus403Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            case 503 -> new GetEmailUsageStatus503Exception(error, decodeDeclaredError(error.responseBody(), ErrorResponse.class));
+            default -> error;
+        };
     }
 
-    /** Invokes GET /schedule/notification-senders. */
-    public ScheduleNotificationSenderListResponse listScheduleNotificationSenders() {
+    public static final class GetEmailUsageStatus401Exception extends ApiException {
+  private final ErrorResponse body;
   
-        try {
-        var path = "/schedule/notification-senders";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleNotificationSenderListResponse.class);
-        } catch (ApiException error) {
-            throw mapListScheduleNotificationSendersError(error);
-        }
+        private GetEmailUsageStatus401Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailUsageStatus403Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailUsageStatus403Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetEmailUsageStatus503Exception extends ApiException {
+  private final ErrorResponse body;
+  
+        private GetEmailUsageStatus503Exception(ApiException source, ErrorResponse body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ErrorResponse body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCreatePageError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new CreatePageStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new CreatePageStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new CreatePageStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new CreatePageStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new CreatePageStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new CreatePageStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new CreatePageStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new CreatePageStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new CreatePageStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Invokes GET /schedule/notification-settings. */
-    public ScheduleNotificationSettingsResponse getScheduleNotificationSettings() {
+    public static final class CreatePageStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        try {
-        var path = "/schedule/notification-settings";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleNotificationSettingsResponse.class);
-        } catch (ApiException error) {
-            throw mapGetScheduleNotificationSettingsError(error);
-        }
+        private CreatePageStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapListPageCommentsError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new ListPageCommentsStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new ListPageCommentsStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new ListPageCommentsStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new ListPageCommentsStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new ListPageCommentsStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new ListPageCommentsStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new ListPageCommentsStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new ListPageCommentsStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new ListPageCommentsStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by SaveScheduleNotificationSettings. */
-    public record SaveScheduleNotificationSettingsRequest(
-            ScheduleNotificationSettingsInput body
-    ) {}
-
-    /** Invokes PUT /schedule/notification-settings. */
-    public ScheduleNotificationSettingsResponse saveScheduleNotificationSettings(SaveScheduleNotificationSettingsRequest input) {
+    public static final class ListPageCommentsStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/notification-settings";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("PUT", path, query, headers, input.body(), null);
-        return decode(response, ScheduleNotificationSettingsResponse.class);
-        } catch (ApiException error) {
-            throw mapSaveScheduleNotificationSettingsError(error);
-        }
+        private ListPageCommentsStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListPageCommentsStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private ListPageCommentsStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCreatePageCommentError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new CreatePageCommentStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new CreatePageCommentStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new CreatePageCommentStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new CreatePageCommentStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new CreatePageCommentStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new CreatePageCommentStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new CreatePageCommentStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new CreatePageCommentStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new CreatePageCommentStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ListScheduleSchedules. */
-    public record ListScheduleSchedulesRequest(
-            String hostId
-    ) {}
-
-    /** Invokes GET /schedule/schedules. */
-    public ScheduleAvailabilityList listScheduleSchedules(ListScheduleSchedulesRequest input) {
+    public static final class CreatePageCommentStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/schedules";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        query.add(new QueryParameter("host_id", input.hostId()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleAvailabilityList.class);
-        } catch (ApiException error) {
-            throw mapListScheduleSchedulesError(error);
-        }
+        private CreatePageCommentStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreatePageCommentStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private CreatePageCommentStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapSearchPagesError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new SearchPagesStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new SearchPagesStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new SearchPagesStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new SearchPagesStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new SearchPagesStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new SearchPagesStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new SearchPagesStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new SearchPagesStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new SearchPagesStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by CreateScheduleAvailability. */
-    public record CreateScheduleAvailabilityRequest(
-            ScheduleAvailabilityCreate body
-    ) {}
-
-    /** Invokes POST /schedule/schedules. */
-    public ScheduleSaveResult createScheduleAvailability(CreateScheduleAvailabilityRequest input) {
+    public static final class SearchPagesStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/schedules";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
-        return decode(response, ScheduleSaveResult.class);
-        } catch (ApiException error) {
-            throw mapCreateScheduleAvailabilityError(error);
-        }
+        private SearchPagesStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class SearchPagesStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private SearchPagesStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetPageError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new GetPageStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new GetPageStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new GetPageStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new GetPageStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new GetPageStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new GetPageStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new GetPageStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new GetPageStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new GetPageStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by DeleteScheduleAvailability. */
-    public record DeleteScheduleAvailabilityRequest(
-            String id,
-            ScheduleAvailabilityDelete body
-    ) {}
-
-    /** Invokes DELETE /schedule/schedules/{id}. */
-    public ScheduleSaveResult deleteScheduleAvailability(DeleteScheduleAvailabilityRequest input) {
+    public static final class GetPageStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/schedules/{id}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("DELETE", path, query, headers, input.body(), null);
-        return decode(response, ScheduleSaveResult.class);
-        } catch (ApiException error) {
-            throw mapDeleteScheduleAvailabilityError(error);
-        }
+        private GetPageStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapUpdatePageError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new UpdatePageStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new UpdatePageStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new UpdatePageStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new UpdatePageStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new UpdatePageStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new UpdatePageStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new UpdatePageStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new UpdatePageStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new UpdatePageStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by GetScheduleAvailability. */
-    public record GetScheduleAvailabilityRequest(
-            String id
-    ) {}
-
-    /** Invokes GET /schedule/schedules/{id}. */
-    public ScheduleAvailabilityItem getScheduleAvailability(GetScheduleAvailabilityRequest input) {
+    public static final class UpdatePageStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/schedules/{id}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleAvailabilityItem.class);
-        } catch (ApiException error) {
-            throw mapGetScheduleAvailabilityError(error);
-        }
+        private UpdatePageStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class UpdatePageStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private UpdatePageStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetPageMarkdownError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new GetPageMarkdownStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new GetPageMarkdownStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new GetPageMarkdownStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new GetPageMarkdownStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new GetPageMarkdownStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new GetPageMarkdownStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new GetPageMarkdownStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new GetPageMarkdownStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new GetPageMarkdownStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ReplaceScheduleAvailability. */
-    public record ReplaceScheduleAvailabilityRequest(
-            String id,
-            ScheduleAvailabilityUpdate body
-    ) {}
-
-    /** Invokes PUT /schedule/schedules/{id}. */
-    public ScheduleSaveResult replaceScheduleAvailability(ReplaceScheduleAvailabilityRequest input) {
+    public static final class GetPageMarkdownStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/schedules/{id}";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        if (input.id() != null) path = path.replace("{id}", pathValue(input.id()));
-        var response = requestWithRetry("PUT", path, query, headers, input.body(), null);
-        return decode(response, ScheduleSaveResult.class);
-        } catch (ApiException error) {
-            throw mapReplaceScheduleAvailabilityError(error);
-        }
+        private GetPageMarkdownStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetPageMarkdownStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private GetPageMarkdownStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapMovePageError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new MovePageStatus400Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 401 -> new MovePageStatus401Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 403 -> new MovePageStatus403Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 404 -> new MovePageStatus404Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 409 -> new MovePageStatus409Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 413 -> new MovePageStatus413Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 415 -> new MovePageStatus415Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 429 -> new MovePageStatus429Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            case 503 -> new MovePageStatus503Exception(error, decodeDeclaredError(error.responseBody(), PagesApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by ListScheduleSlots. */
-    public record ListScheduleSlotsRequest(
-            String workspace,
-            String event,
-            String date,
-            String timezone,
-            String invite
-    ) {}
-
-    /** Invokes GET /schedule/slots. */
-    public SchedulePublicSlots listScheduleSlots(ListScheduleSlotsRequest input) {
+    public static final class MovePageStatus400Exception extends ApiException {
+  private final PagesApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/slots";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        query.add(new QueryParameter("workspace", input.workspace()));
-        query.add(new QueryParameter("event", input.event()));
-        query.add(new QueryParameter("date", input.date()));
-        query.add(new QueryParameter("timezone", input.timezone()));
-        query.add(new QueryParameter("invite", input.invite()));
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, SchedulePublicSlots.class);
-        } catch (ApiException error) {
-            throw mapListScheduleSlotsError(error);
-        }
+        private MovePageStatus400Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus401Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus401Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus403Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus403Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus404Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus404Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus409Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus409Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus413Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus413Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus415Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus415Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus429Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus429Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MovePageStatus503Exception extends ApiException {
+  private final PagesApiError body;
+  
+        private MovePageStatus503Exception(ApiException source, PagesApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public PagesApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapListScheduleBookingsError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new ListScheduleBookingsStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new ListScheduleBookingsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new ListScheduleBookingsStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new ListScheduleBookingsStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new ListScheduleBookingsStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new ListScheduleBookingsStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new ListScheduleBookingsStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new ListScheduleBookingsStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new ListScheduleBookingsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by DiagnoseScheduleSlot. */
-    public record DiagnoseScheduleSlotRequest(
-            ScheduleAvailabilityDiagnosticInput body
-    ) {}
-
-    /** Invokes POST /schedule/slots/diagnose. */
-    public ScheduleAvailabilityDiagnosticResponse diagnoseScheduleSlot(DiagnoseScheduleSlotRequest input) {
+    public static final class ListScheduleBookingsStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/slots/diagnose";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
-        return decode(response, ScheduleAvailabilityDiagnosticResponse.class);
-        } catch (ApiException error) {
-            throw mapDiagnoseScheduleSlotError(error);
-        }
+        private ListScheduleBookingsStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleBookingsStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleBookingsStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapGetScheduleBookingError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new GetScheduleBookingStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new GetScheduleBookingStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new GetScheduleBookingStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new GetScheduleBookingStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new GetScheduleBookingStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new GetScheduleBookingStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new GetScheduleBookingStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new GetScheduleBookingStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new GetScheduleBookingStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
     }
 
-    /** Invokes GET /schedule/webhooks. */
-    public ScheduleWebhookListResponse listScheduleWebhooks() {
+    public static final class GetScheduleBookingStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
   
-        try {
-        var path = "/schedule/webhooks";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("GET", path, query, headers, null, null);
-        return decode(response, ScheduleWebhookListResponse.class);
-        } catch (ApiException error) {
-            throw mapListScheduleWebhooksError(error);
-        }
+        private GetScheduleBookingStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class GetScheduleBookingStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private GetScheduleBookingStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapMarkScheduleBookingAttendanceError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new MarkScheduleBookingAttendanceStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new MarkScheduleBookingAttendanceStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new MarkScheduleBookingAttendanceStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new MarkScheduleBookingAttendanceStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new MarkScheduleBookingAttendanceStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new MarkScheduleBookingAttendanceStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new MarkScheduleBookingAttendanceStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new MarkScheduleBookingAttendanceStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new MarkScheduleBookingAttendanceStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
     }
 
-    /** Inputs accepted by CreateScheduleWebhook. */
-    public record CreateScheduleWebhookRequest(
-            ScheduleWebhookCreate body
-    ) {}
-
-    /** Invokes POST /schedule/webhooks. */
-    public ScheduleWebhookCreateResponse createScheduleWebhook(CreateScheduleWebhookRequest input) {
+    public static final class MarkScheduleBookingAttendanceStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
   
-        Objects.requireNonNull(input, "input");
-        try {
-        var path = "/schedule/webhooks";
-        var query = new ArrayList<QueryParameter>();
-        var headers = new java.util.LinkedHashMap<String, String>();
-        var response = requestWithRetry("POST", path, query, headers, input.body(), null);
-        return decode(response, ScheduleWebhookCreateResponse.class);
-        } catch (ApiException error) {
-            throw mapCreateScheduleWebhookError(error);
-        }
+        private MarkScheduleBookingAttendanceStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class MarkScheduleBookingAttendanceStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private MarkScheduleBookingAttendanceStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCancelScheduleBookingError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new CancelScheduleBookingStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new CancelScheduleBookingStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new CancelScheduleBookingStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new CancelScheduleBookingStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new CancelScheduleBookingStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new CancelScheduleBookingStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new CancelScheduleBookingStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new CancelScheduleBookingStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new CancelScheduleBookingStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
     }
+
+    public static final class CancelScheduleBookingStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CancelScheduleBookingStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CancelScheduleBookingStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCreateScheduleBookingManagementLinkError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new CreateScheduleBookingManagementLinkStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new CreateScheduleBookingManagementLinkStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new CreateScheduleBookingManagementLinkStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new CreateScheduleBookingManagementLinkStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new CreateScheduleBookingManagementLinkStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new CreateScheduleBookingManagementLinkStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new CreateScheduleBookingManagementLinkStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new CreateScheduleBookingManagementLinkStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new CreateScheduleBookingManagementLinkStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
+    }
+
+    public static final class CreateScheduleBookingManagementLinkStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleBookingManagementLinkStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleBookingManagementLinkStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapListScheduleEventTypesError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new ListScheduleEventTypesStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new ListScheduleEventTypesStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new ListScheduleEventTypesStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new ListScheduleEventTypesStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new ListScheduleEventTypesStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new ListScheduleEventTypesStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new ListScheduleEventTypesStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new ListScheduleEventTypesStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new ListScheduleEventTypesStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
+    }
+
+    public static final class ListScheduleEventTypesStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class ListScheduleEventTypesStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private ListScheduleEventTypesStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    private RuntimeException mapCreateScheduleEventTypeError(ApiException error) {
+        return switch (error.statusCode()) {
+            case 400 -> new CreateScheduleEventTypeStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 401 -> new CreateScheduleEventTypeStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 403 -> new CreateScheduleEventTypeStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 404 -> new CreateScheduleEventTypeStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 409 -> new CreateScheduleEventTypeStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 413 -> new CreateScheduleEventTypeStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 415 -> new CreateScheduleEventTypeStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 422 -> new CreateScheduleEventTypeStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            case 503 -> new CreateScheduleEventTypeStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
+            default -> error;
+        };
+    }
+
+    public static final class CreateScheduleEventTypeStatus400Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus400Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus401Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus401Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus403Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus403Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus404Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus404Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus409Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus409Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus413Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus413Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus415Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus415Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus422Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus422Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
+
+    public static final class CreateScheduleEventTypeStatus503Exception extends ApiException {
+  private final ScheduleApiError body;
+  
+        private CreateScheduleEventTypeStatus503Exception(ApiException source, ScheduleApiError body) {
+    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
+    this.body = body;
+
+  }
+  
+        public ScheduleApiError body() {
+    return body;
+
+  }
+  
+
+}
+
 
     private RuntimeException mapGetScheduleEventTypeError(ApiException error) {
         return switch (error.statusCode()) {
@@ -665,3267 +4126,6 @@ public class Operations004 extends Operations003 {
   private final ScheduleApiError body;
   
         private GetScheduleEventTypeStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapReplaceScheduleEventTypeError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ReplaceScheduleEventTypeStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ReplaceScheduleEventTypeStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ReplaceScheduleEventTypeStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new ReplaceScheduleEventTypeStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new ReplaceScheduleEventTypeStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ReplaceScheduleEventTypeStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ReplaceScheduleEventTypeStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ReplaceScheduleEventTypeStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ReplaceScheduleEventTypeStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ReplaceScheduleEventTypeStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleEventTypeStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleEventTypeStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListSchedulePrivateLinksError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListSchedulePrivateLinksStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ListSchedulePrivateLinksStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ListSchedulePrivateLinksStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new ListSchedulePrivateLinksStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new ListSchedulePrivateLinksStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ListSchedulePrivateLinksStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ListSchedulePrivateLinksStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ListSchedulePrivateLinksStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ListSchedulePrivateLinksStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ListSchedulePrivateLinksStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListSchedulePrivateLinksStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListSchedulePrivateLinksStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapIssueSchedulePrivateLinkError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new IssueSchedulePrivateLinkStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new IssueSchedulePrivateLinkStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new IssueSchedulePrivateLinkStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new IssueSchedulePrivateLinkStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new IssueSchedulePrivateLinkStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new IssueSchedulePrivateLinkStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new IssueSchedulePrivateLinkStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new IssueSchedulePrivateLinkStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new IssueSchedulePrivateLinkStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class IssueSchedulePrivateLinkStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class IssueSchedulePrivateLinkStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private IssueSchedulePrivateLinkStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapRevokeSchedulePrivateLinkError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new RevokeSchedulePrivateLinkStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new RevokeSchedulePrivateLinkStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new RevokeSchedulePrivateLinkStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new RevokeSchedulePrivateLinkStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new RevokeSchedulePrivateLinkStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new RevokeSchedulePrivateLinkStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new RevokeSchedulePrivateLinkStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new RevokeSchedulePrivateLinkStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new RevokeSchedulePrivateLinkStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class RevokeSchedulePrivateLinkStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class RevokeSchedulePrivateLinkStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private RevokeSchedulePrivateLinkStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetScheduleHostError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetScheduleHostStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new GetScheduleHostStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new GetScheduleHostStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new GetScheduleHostStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new GetScheduleHostStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new GetScheduleHostStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new GetScheduleHostStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new GetScheduleHostStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new GetScheduleHostStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class GetScheduleHostStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetScheduleHostBookingLimitsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetScheduleHostBookingLimitsStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new GetScheduleHostBookingLimitsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new GetScheduleHostBookingLimitsStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new GetScheduleHostBookingLimitsStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new GetScheduleHostBookingLimitsStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new GetScheduleHostBookingLimitsStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new GetScheduleHostBookingLimitsStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new GetScheduleHostBookingLimitsStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new GetScheduleHostBookingLimitsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class GetScheduleHostBookingLimitsStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostBookingLimitsStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleHostBookingLimitsStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapUpdateScheduleHostBookingLimitsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new UpdateScheduleHostBookingLimitsStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new UpdateScheduleHostBookingLimitsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new UpdateScheduleHostBookingLimitsStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new UpdateScheduleHostBookingLimitsStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new UpdateScheduleHostBookingLimitsStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new UpdateScheduleHostBookingLimitsStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new UpdateScheduleHostBookingLimitsStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new UpdateScheduleHostBookingLimitsStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new UpdateScheduleHostBookingLimitsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class UpdateScheduleHostBookingLimitsStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class UpdateScheduleHostBookingLimitsStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private UpdateScheduleHostBookingLimitsStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetScheduleHostInsightsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetScheduleHostInsightsStatus400Exception(error);
-            case 401 -> new GetScheduleHostInsightsStatus401Exception(error);
-            case 403 -> new GetScheduleHostInsightsStatus403Exception(error);
-            case 503 -> new GetScheduleHostInsightsStatus503Exception(error);
-            default -> error;
-        };
-    }
-
-    public static final class GetScheduleHostInsightsStatus400Exception extends ApiException {
-  private GetScheduleHostInsightsStatus400Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostInsightsStatus401Exception extends ApiException {
-  private GetScheduleHostInsightsStatus401Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostInsightsStatus403Exception extends ApiException {
-  private GetScheduleHostInsightsStatus403Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleHostInsightsStatus503Exception extends ApiException {
-  private GetScheduleHostInsightsStatus503Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapExportScheduleHostInsightsCsvError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ExportScheduleHostInsightsCsvStatus400Exception(error);
-            case 401 -> new ExportScheduleHostInsightsCsvStatus401Exception(error);
-            case 403 -> new ExportScheduleHostInsightsCsvStatus403Exception(error);
-            case 503 -> new ExportScheduleHostInsightsCsvStatus503Exception(error);
-            default -> error;
-        };
-    }
-
-    public static final class ExportScheduleHostInsightsCsvStatus400Exception extends ApiException {
-  private ExportScheduleHostInsightsCsvStatus400Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ExportScheduleHostInsightsCsvStatus401Exception extends ApiException {
-  private ExportScheduleHostInsightsCsvStatus401Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ExportScheduleHostInsightsCsvStatus403Exception extends ApiException {
-  private ExportScheduleHostInsightsCsvStatus403Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ExportScheduleHostInsightsCsvStatus503Exception extends ApiException {
-  private ExportScheduleHostInsightsCsvStatus503Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListScheduleNotificationHistoryError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListScheduleNotificationHistoryStatus400Exception(error);
-            case 401 -> new ListScheduleNotificationHistoryStatus401Exception(error);
-            case 403 -> new ListScheduleNotificationHistoryStatus403Exception(error);
-            case 503 -> new ListScheduleNotificationHistoryStatus503Exception(error);
-            default -> error;
-        };
-    }
-
-    public static final class ListScheduleNotificationHistoryStatus400Exception extends ApiException {
-  private ListScheduleNotificationHistoryStatus400Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationHistoryStatus401Exception extends ApiException {
-  private ListScheduleNotificationHistoryStatus401Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationHistoryStatus403Exception extends ApiException {
-  private ListScheduleNotificationHistoryStatus403Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationHistoryStatus503Exception extends ApiException {
-  private ListScheduleNotificationHistoryStatus503Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListScheduleNotificationSendersError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListScheduleNotificationSendersStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ListScheduleNotificationSendersStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ListScheduleNotificationSendersStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ListScheduleNotificationSendersStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ListScheduleNotificationSendersStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ListScheduleNotificationSendersStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ListScheduleNotificationSendersStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ListScheduleNotificationSendersStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleNotificationSendersStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleNotificationSendersStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetScheduleNotificationSettingsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetScheduleNotificationSettingsStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new GetScheduleNotificationSettingsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new GetScheduleNotificationSettingsStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new GetScheduleNotificationSettingsStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new GetScheduleNotificationSettingsStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new GetScheduleNotificationSettingsStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new GetScheduleNotificationSettingsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class GetScheduleNotificationSettingsStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleNotificationSettingsStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleNotificationSettingsStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapSaveScheduleNotificationSettingsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new SaveScheduleNotificationSettingsStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new SaveScheduleNotificationSettingsStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new SaveScheduleNotificationSettingsStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new SaveScheduleNotificationSettingsStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new SaveScheduleNotificationSettingsStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new SaveScheduleNotificationSettingsStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new SaveScheduleNotificationSettingsStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class SaveScheduleNotificationSettingsStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class SaveScheduleNotificationSettingsStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private SaveScheduleNotificationSettingsStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListScheduleSchedulesError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListScheduleSchedulesStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ListScheduleSchedulesStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ListScheduleSchedulesStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new ListScheduleSchedulesStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new ListScheduleSchedulesStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ListScheduleSchedulesStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ListScheduleSchedulesStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ListScheduleSchedulesStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ListScheduleSchedulesStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ListScheduleSchedulesStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSchedulesStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleSchedulesStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapCreateScheduleAvailabilityError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new CreateScheduleAvailabilityStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new CreateScheduleAvailabilityStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new CreateScheduleAvailabilityStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new CreateScheduleAvailabilityStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new CreateScheduleAvailabilityStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new CreateScheduleAvailabilityStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new CreateScheduleAvailabilityStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new CreateScheduleAvailabilityStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new CreateScheduleAvailabilityStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class CreateScheduleAvailabilityStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleAvailabilityStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleAvailabilityStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapDeleteScheduleAvailabilityError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new DeleteScheduleAvailabilityStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new DeleteScheduleAvailabilityStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new DeleteScheduleAvailabilityStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new DeleteScheduleAvailabilityStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new DeleteScheduleAvailabilityStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new DeleteScheduleAvailabilityStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new DeleteScheduleAvailabilityStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new DeleteScheduleAvailabilityStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new DeleteScheduleAvailabilityStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class DeleteScheduleAvailabilityStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DeleteScheduleAvailabilityStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DeleteScheduleAvailabilityStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapGetScheduleAvailabilityError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new GetScheduleAvailabilityStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new GetScheduleAvailabilityStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new GetScheduleAvailabilityStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new GetScheduleAvailabilityStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new GetScheduleAvailabilityStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new GetScheduleAvailabilityStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new GetScheduleAvailabilityStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new GetScheduleAvailabilityStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new GetScheduleAvailabilityStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class GetScheduleAvailabilityStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class GetScheduleAvailabilityStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private GetScheduleAvailabilityStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapReplaceScheduleAvailabilityError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ReplaceScheduleAvailabilityStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ReplaceScheduleAvailabilityStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ReplaceScheduleAvailabilityStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new ReplaceScheduleAvailabilityStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new ReplaceScheduleAvailabilityStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ReplaceScheduleAvailabilityStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ReplaceScheduleAvailabilityStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ReplaceScheduleAvailabilityStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ReplaceScheduleAvailabilityStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ReplaceScheduleAvailabilityStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ReplaceScheduleAvailabilityStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ReplaceScheduleAvailabilityStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListScheduleSlotsError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListScheduleSlotsStatus400Exception(error);
-            case 404 -> new ListScheduleSlotsStatus404Exception(error);
-            case 503 -> new ListScheduleSlotsStatus503Exception(error);
-            default -> error;
-        };
-    }
-
-    public static final class ListScheduleSlotsStatus400Exception extends ApiException {
-  private ListScheduleSlotsStatus400Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSlotsStatus404Exception extends ApiException {
-  private ListScheduleSlotsStatus404Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleSlotsStatus503Exception extends ApiException {
-  private ListScheduleSlotsStatus503Exception(ApiException source) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapDiagnoseScheduleSlotError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new DiagnoseScheduleSlotStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new DiagnoseScheduleSlotStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new DiagnoseScheduleSlotStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new DiagnoseScheduleSlotStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new DiagnoseScheduleSlotStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new DiagnoseScheduleSlotStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new DiagnoseScheduleSlotStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new DiagnoseScheduleSlotStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new DiagnoseScheduleSlotStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class DiagnoseScheduleSlotStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class DiagnoseScheduleSlotStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private DiagnoseScheduleSlotStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapListScheduleWebhooksError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new ListScheduleWebhooksStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new ListScheduleWebhooksStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new ListScheduleWebhooksStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new ListScheduleWebhooksStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new ListScheduleWebhooksStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new ListScheduleWebhooksStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new ListScheduleWebhooksStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new ListScheduleWebhooksStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new ListScheduleWebhooksStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class ListScheduleWebhooksStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class ListScheduleWebhooksStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private ListScheduleWebhooksStatus503Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    private RuntimeException mapCreateScheduleWebhookError(ApiException error) {
-        return switch (error.statusCode()) {
-            case 400 -> new CreateScheduleWebhookStatus400Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 401 -> new CreateScheduleWebhookStatus401Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 403 -> new CreateScheduleWebhookStatus403Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 404 -> new CreateScheduleWebhookStatus404Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 409 -> new CreateScheduleWebhookStatus409Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 413 -> new CreateScheduleWebhookStatus413Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 415 -> new CreateScheduleWebhookStatus415Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 422 -> new CreateScheduleWebhookStatus422Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            case 503 -> new CreateScheduleWebhookStatus503Exception(error, decodeDeclaredError(error.responseBody(), ScheduleApiError.class));
-            default -> error;
-        };
-    }
-
-    public static final class CreateScheduleWebhookStatus400Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus400Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus401Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus401Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus403Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus403Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus404Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus404Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus409Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus409Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus413Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus413Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus415Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus415Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus422Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus422Exception(ApiException source, ScheduleApiError body) {
-    super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
-    this.body = body;
-
-  }
-  
-        public ScheduleApiError body() {
-    return body;
-
-  }
-  
-
-}
-
-
-    public static final class CreateScheduleWebhookStatus503Exception extends ApiException {
-  private final ScheduleApiError body;
-  
-        private CreateScheduleWebhookStatus503Exception(ApiException source, ScheduleApiError body) {
     super(source.statusCode(), source.responseBody(), source.retryAfter(), source.retryAfterMillis());
     this.body = body;
 

@@ -32,6 +32,8 @@ public record ScheduleEventType(
         @JsonProperty("capacity_limits") JsonNode capacityLimits,
         @JsonProperty("description") String description,
         @JsonProperty("duration_minutes") Long durationMinutes,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        @JsonProperty("host_handle") String hostHandle,
         @JsonProperty("id") String id,
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("max_active_bookings_per_booker") Long maxActiveBookingsPerBooker,
@@ -64,6 +66,7 @@ public record ScheduleEventType(
         if (additionalProperties.containsKey("capacity_limits")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("description")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("duration_minutes")) throw new IllegalArgumentException("additional property shadows declared field");
+        if (additionalProperties.containsKey("host_handle")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("id")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("max_active_bookings_per_booker")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("minimum_notice_minutes")) throw new IllegalArgumentException("additional property shadows declared field");
@@ -76,8 +79,8 @@ public record ScheduleEventType(
         if (additionalProperties.containsKey("success_redirect")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("visibility")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public ScheduleEventType(Boolean allowBookingViewSwitch, String availabilityScheduleId, Long bookingHorizonDays, List<JsonNode> bookingQuestions, String bookingView, Long bufferAfterMinutes, Long bufferBeforeMinutes, String calendarTitle, Long cancellationNoticeMinutes, JsonNode capacityLimits, String description, Long durationMinutes, String id, Long maxActiveBookingsPerBooker, Long minimumNoticeMinutes, String name, Long rescheduleNoticeMinutes, Long revision, Long slotIntervalMinutes, String slug, String state, JsonNode successRedirect, String visibility) {
-  this(allowBookingViewSwitch, availabilityScheduleId, bookingHorizonDays, bookingQuestions, bookingView, bufferAfterMinutes, bufferBeforeMinutes, calendarTitle, cancellationNoticeMinutes, capacityLimits, description, durationMinutes, id, maxActiveBookingsPerBooker, minimumNoticeMinutes, name, rescheduleNoticeMinutes, revision, slotIntervalMinutes, slug, state, successRedirect, visibility, Map.of());
+    public ScheduleEventType(Boolean allowBookingViewSwitch, String availabilityScheduleId, Long bookingHorizonDays, List<JsonNode> bookingQuestions, String bookingView, Long bufferAfterMinutes, Long bufferBeforeMinutes, String calendarTitle, Long cancellationNoticeMinutes, JsonNode capacityLimits, String description, Long durationMinutes, String hostHandle, String id, Long maxActiveBookingsPerBooker, Long minimumNoticeMinutes, String name, Long rescheduleNoticeMinutes, Long revision, Long slotIntervalMinutes, String slug, String state, JsonNode successRedirect, String visibility) {
+  this(allowBookingViewSwitch, availabilityScheduleId, bookingHorizonDays, bookingQuestions, bookingView, bufferAfterMinutes, bufferBeforeMinutes, calendarTitle, cancellationNoticeMinutes, capacityLimits, description, durationMinutes, hostHandle, id, maxActiveBookingsPerBooker, minimumNoticeMinutes, name, rescheduleNoticeMinutes, revision, slotIntervalMinutes, slug, state, successRedirect, visibility, Map.of());
 
 }
 }

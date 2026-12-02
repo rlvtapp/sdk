@@ -6,7 +6,7 @@ Generated Python SDK for Relevate. This package uses the `namespaced` client sty
 from relevate_sdk import Client
 
 client = Client("https://api.example.com", api_key="…")
-client.crm.list_crm_lists()
+client.blocks.delete(block_id="example")
 ```
 
 ## Customer middleware

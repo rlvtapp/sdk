@@ -5,181 +5,198 @@ use super::super::*;
 #[allow(unused_imports)]
 use crate::models::*;
 
-/// Errors returned by `getScheduleHost`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `createPage`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum GetScheduleHostError {
+pub enum CreatePageError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
     UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct CreatePageRequest {
+    pub idempotency_key: Option<String>,
+}
+
+/// Errors returned by `listPageComments`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum ListPageCommentsError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug)]
-pub struct GetScheduleHostRequest {
-    pub actor: String,
+pub struct ListPageCommentsRequest {
+    pub block_id: String,
+    pub limit: Option<i64>,
+    pub after: Option<String>,
 }
 
-/// Errors returned by `getScheduleHostBookingLimits`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `createPageComment`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum GetScheduleHostBookingLimitsError {
+pub enum CreatePageCommentError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
     UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct CreatePageCommentRequest {
+    pub idempotency_key: Option<String>,
+}
+
+/// Errors returned by `searchPages`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum SearchPagesError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+/// Errors returned by `getPage`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetPageError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug)]
-pub struct GetScheduleHostBookingLimitsRequest {
-    pub actor: String,
+pub struct GetPageRequest {
+    pub page_id: String,
 }
 
-/// Errors returned by `updateScheduleHostBookingLimits`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `updatePage`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum UpdateScheduleHostBookingLimitsError {
+pub enum UpdatePageError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
     UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug)]
-pub struct UpdateScheduleHostBookingLimitsRequest {
-    pub actor: String,
+pub struct UpdatePageRequest {
+    pub page_id: String,
 }
 
-/// Errors returned by `getScheduleHostInsights`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `getPageMarkdown`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum GetScheduleHostInsightsError {
+pub enum GetPageMarkdownError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
     UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug)]
-pub struct GetScheduleHostInsightsRequest {
-    pub actor: String,
-    pub from: String,
-    pub to: String,
+pub struct GetPageMarkdownRequest {
+    pub page_id: String,
 }
 
-/// Errors returned by `exportScheduleHostInsightsCsv`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `movePage`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum ExportScheduleHostInsightsCsvError {
+pub enum MovePageError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
     UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::PagesApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::PagesApiError, response: ApiResponse },
+    Forbidden { body: crate::models::PagesApiError, response: ApiResponse },
+    NotFound { body: crate::models::PagesApiError, response: ApiResponse },
+    Conflict { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::PagesApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::PagesApiError, response: ApiResponse },
+    TooManyRequests { body: crate::models::PagesApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::PagesApiError, response: ApiResponse },
     Unexpected(ApiResponse),
 }
 
 #[derive(Clone, Debug)]
-pub struct ExportScheduleHostInsightsCsvRequest {
-    pub actor: String,
-    pub from: String,
-    pub to: String,
+pub struct MovePageRequest {
+    pub page_id: String,
 }
 
-/// Errors returned by `listScheduleNotificationHistory`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `listScheduleBookings`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum ListScheduleNotificationHistoryError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ListScheduleNotificationHistoryRequest {
-    pub booking_id: String,
-}
-
-/// Errors returned by `listScheduleNotificationSenders`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListScheduleNotificationSendersError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `getScheduleNotificationSettings`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetScheduleNotificationSettingsError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `saveScheduleNotificationSettings`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum SaveScheduleNotificationSettingsError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `listScheduleSchedules`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListScheduleSchedulesError {
+pub enum ListScheduleBookingsError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -197,32 +214,17 @@ pub enum ListScheduleSchedulesError {
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct ListScheduleSchedulesRequest {
+pub struct ListScheduleBookingsRequest {
     pub host_id: Option<String>,
+    pub period: Option<String>,
+    pub state: Option<String>,
+    pub limit: Option<i64>,
+    pub after: Option<String>,
 }
 
-/// Errors returned by `createScheduleAvailability`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `getScheduleBooking`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum CreateScheduleAvailabilityError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
-    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
-    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-/// Errors returned by `deleteScheduleAvailability`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum DeleteScheduleAvailabilityError {
+pub enum GetScheduleBookingError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -240,13 +242,13 @@ pub enum DeleteScheduleAvailabilityError {
 }
 
 #[derive(Clone, Debug)]
-pub struct DeleteScheduleAvailabilityRequest {
+pub struct GetScheduleBookingRequest {
     pub id: String,
 }
 
-/// Errors returned by `getScheduleAvailability`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `markScheduleBookingAttendance`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum GetScheduleAvailabilityError {
+pub enum MarkScheduleBookingAttendanceError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -264,13 +266,13 @@ pub enum GetScheduleAvailabilityError {
 }
 
 #[derive(Clone, Debug)]
-pub struct GetScheduleAvailabilityRequest {
+pub struct MarkScheduleBookingAttendanceRequest {
     pub id: String,
 }
 
-/// Errors returned by `replaceScheduleAvailability`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `cancelScheduleBooking`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum ReplaceScheduleAvailabilityError {
+pub enum CancelScheduleBookingError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -288,32 +290,13 @@ pub enum ReplaceScheduleAvailabilityError {
 }
 
 #[derive(Clone, Debug)]
-pub struct ReplaceScheduleAvailabilityRequest {
+pub struct CancelScheduleBookingRequest {
     pub id: String,
 }
 
-/// Errors returned by `listScheduleSlots`. Declared OpenAPI error bodies are decoded into typed variants.
+/// Errors returned by `createScheduleBookingManagementLink`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum ListScheduleSlotsError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ListScheduleSlotsRequest {
-    pub workspace: String,
-    pub event: String,
-    pub date: String,
-    pub timezone: String,
-    pub invite: Option<String>,
-}
-
-/// Errors returned by `diagnoseScheduleSlot`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum DiagnoseScheduleSlotError {
+pub enum CreateScheduleBookingManagementLinkError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -330,9 +313,40 @@ pub enum DiagnoseScheduleSlotError {
     Unexpected(ApiResponse),
 }
 
-/// Errors returned by `listScheduleWebhooks`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Clone, Debug)]
+pub struct CreateScheduleBookingManagementLinkRequest {
+    pub id: String,
+}
+
+/// Errors returned by `listScheduleEventTypes`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
-pub enum ListScheduleWebhooksError {
+pub enum ListScheduleEventTypesError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::ScheduleApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::ScheduleApiError, response: ApiResponse },
+    Forbidden { body: crate::models::ScheduleApiError, response: ApiResponse },
+    NotFound { body: crate::models::ScheduleApiError, response: ApiResponse },
+    Conflict { body: crate::models::ScheduleApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::ScheduleApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::ScheduleApiError, response: ApiResponse },
+    UnprocessableEntity { body: crate::models::ScheduleApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::ScheduleApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ListScheduleEventTypesRequest {
+    pub host_id: Option<String>,
+    pub limit: Option<i64>,
+    pub after: Option<String>,
+}
+
+/// Errors returned by `createScheduleEventType`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum CreateScheduleEventTypeError {
     Transport(reqwest::Error),
     TokenProvider(TokenProviderError),
     Decode { source: serde_json::Error, response: ApiResponse },
@@ -350,11 +364,85 @@ pub enum ListScheduleWebhooksError {
 }
 
 impl Client {
-    /// Invokes GET /schedule/hosts/{actor}.
-    pub async fn get_schedule_host(&self, input: crate::client::operations::GetScheduleHostRequest) -> Result<crate::models::ScheduleConfiguration, GetScheduleHostError> {
-        let mut path = "/schedule/hosts/{actor}".to_owned();
+    /// Invokes POST /pages.
+    pub async fn create_page(&self, input: crate::client::operations::CreatePageRequest, body: &crate::models::PagesPageCreate) -> Result<serde_json::Value, CreatePageError> {
+        let path = "/pages".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{actor}", &poolster_path_segment(&poolster_query_value(&input.actor)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = input.idempotency_key.as_ref().is_some_and(|key| !poolster_query_value(key).trim().is_empty());
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if let Some(value) = input.idempotency_key.as_ref() { request = request.header("Idempotency-Key", poolster_query_value(value)); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(CreatePageError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreatePageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreatePageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(CreatePageError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(CreatePageError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreatePageError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(CreatePageError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(CreatePageError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /pages/comments.
+    pub async fn list_page_comments(&self, input: crate::client::operations::ListPageCommentsRequest) -> Result<serde_json::Value, ListPageCommentsError> {
+        let path = "/pages/comments".to_owned();
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.extend(poolster_query_pairs("block_id", &input.block_id, "form", true));
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -371,8 +459,8 @@ impl Client {
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleHostError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleHostError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleHostError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ListPageCommentsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListPageCommentsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListPageCommentsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -381,7 +469,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleHostError::Transport(source));
+                    return Err(ListPageCommentsError::Transport(source));
                 }
             };
             let status = response.status();
@@ -394,42 +482,41 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleHostError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ListPageCommentsError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetScheduleHostError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => ListPageCommentsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListPageCommentsError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleHostError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleConfiguration>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(ListPageCommentsError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleHostError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(ListPageCommentsError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes GET /schedule/hosts/{actor}/booking-limits.
-    pub async fn get_schedule_host_booking_limits(&self, input: crate::client::operations::GetScheduleHostBookingLimitsRequest) -> Result<crate::models::ScheduleHostCapacityPolicyRead, GetScheduleHostBookingLimitsError> {
-        let mut path = "/schedule/hosts/{actor}/booking-limits".to_owned();
+    /// Invokes POST /pages/comments.
+    pub async fn create_page_comment(&self, input: crate::client::operations::CreatePageCommentRequest, body: &crate::models::PagesCommentCreate) -> Result<serde_json::Value, CreatePageCommentError> {
+        let path = "/pages/comments".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{actor}", &poolster_path_segment(&poolster_query_value(&input.actor)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = true;
+        let retry_allowed = input.idempotency_key.as_ref().is_some_and(|key| !poolster_query_value(key).trim().is_empty());
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -437,13 +524,15 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
+        if let Some(value) = input.idempotency_key.as_ref() { request = request.header("Idempotency-Key", poolster_query_value(value)); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleHostBookingLimitsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleHostBookingLimitsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleHostBookingLimitsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(CreatePageCommentError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreatePageCommentError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreatePageCommentError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -452,7 +541,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleHostBookingLimitsError::Transport(source));
+                    return Err(CreatePageCommentError::Transport(source));
                 }
             };
             let status = response.status();
@@ -465,42 +554,41 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleHostBookingLimitsError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(CreatePageCommentError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleHostBookingLimitsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => CreatePageCommentError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreatePageCommentError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleHostBookingLimitsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleHostCapacityPolicyRead>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(CreatePageCommentError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleHostBookingLimitsError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(CreatePageCommentError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes PUT /schedule/hosts/{actor}/booking-limits.
-    pub async fn update_schedule_host_booking_limits(&self, input: crate::client::operations::UpdateScheduleHostBookingLimitsRequest, body: &crate::models::ScheduleHostCapacityPolicyInput) -> Result<crate::models::ScheduleHostCapacityPolicy, UpdateScheduleHostBookingLimitsError> {
-        let mut path = "/schedule/hosts/{actor}/booking-limits".to_owned();
+    /// Invokes POST /pages/search.
+    pub async fn search_pages(&self, body: &crate::models::PagesSearchRequest) -> Result<serde_json::Value, SearchPagesError> {
+        let path = "/pages/search".to_owned();
         let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{actor}", &poolster_path_segment(&poolster_query_value(&input.actor)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PUT, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = true;
+        let retry_allowed = false;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -508,14 +596,14 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PUT, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(UpdateScheduleHostBookingLimitsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdateScheduleHostBookingLimitsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdateScheduleHostBookingLimitsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(SearchPagesError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(SearchPagesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| SearchPagesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -524,7 +612,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(UpdateScheduleHostBookingLimitsError::Transport(source));
+                    return Err(SearchPagesError::Transport(source));
                 }
             };
             let status = response.status();
@@ -537,219 +625,38 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(UpdateScheduleHostBookingLimitsError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(SearchPagesError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => UpdateScheduleHostBookingLimitsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => UpdateScheduleHostBookingLimitsError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => SearchPagesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SearchPagesError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => SearchPagesError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(UpdateScheduleHostBookingLimitsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleHostCapacityPolicy>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(SearchPagesError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(UpdateScheduleHostBookingLimitsError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(SearchPagesError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes GET /schedule/hosts/{actor}/insights.
-    pub async fn get_schedule_host_insights(&self, input: crate::client::operations::GetScheduleHostInsightsRequest) -> Result<crate::models::ScheduleInsightReport, GetScheduleHostInsightsError> {
-        let mut path = "/schedule/hosts/{actor}/insights".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{actor}", &poolster_path_segment(&poolster_query_value(&input.actor)));
-        query.extend(poolster_query_pairs("from", &input.from, "form", true));
-        query.extend(poolster_query_pairs("to", &input.to, "form", true));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleHostInsightsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleHostInsightsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleHostInsightsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleHostInsightsError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleHostInsightsError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                _ => GetScheduleHostInsightsError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleHostInsightsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleInsightReport>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleHostInsightsError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /schedule/hosts/{actor}/insights/export.
-    pub async fn export_schedule_host_insights_csv(&self, input: crate::client::operations::ExportScheduleHostInsightsCsvRequest) -> Result<String, ExportScheduleHostInsightsCsvError> {
-        let mut path = "/schedule/hosts/{actor}/insights/export".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{actor}", &poolster_path_segment(&poolster_query_value(&input.actor)));
-        query.extend(poolster_query_pairs("from", &input.from, "form", true));
-        query.extend(poolster_query_pairs("to", &input.to, "form", true));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ExportScheduleHostInsightsCsvError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ExportScheduleHostInsightsCsvError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ExportScheduleHostInsightsCsvError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ExportScheduleHostInsightsCsvError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ExportScheduleHostInsightsCsvError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                _ => ExportScheduleHostInsightsCsvError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            return response.bytes().await.map(|body| String::from_utf8_lossy(&body).into_owned()).map_err(ExportScheduleHostInsightsCsvError::Transport);
-        }
-    }
-
-    /// Invokes GET /schedule/notification-history.
-    pub async fn list_schedule_notification_history(&self, input: crate::client::operations::ListScheduleNotificationHistoryRequest) -> Result<crate::models::ScheduleNotificationHistoryResponse, ListScheduleNotificationHistoryError> {
-        let path = "/schedule/notification-history".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        query.extend(poolster_query_pairs("bookingId", &input.booking_id, "form", true));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleNotificationHistoryError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleNotificationHistoryError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleNotificationHistoryError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleNotificationHistoryError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleNotificationHistoryError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                _ => ListScheduleNotificationHistoryError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleNotificationHistoryError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleNotificationHistoryResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleNotificationHistoryError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /schedule/notification-senders.
-    pub async fn list_schedule_notification_senders(&self) -> Result<crate::models::ScheduleNotificationSenderListResponse, ListScheduleNotificationSendersError> {
-        let path = "/schedule/notification-senders".to_owned();
+    /// Invokes GET /pages/{page_id}.
+    pub async fn get_page(&self, input: crate::client::operations::GetPageRequest) -> Result<serde_json::Value, GetPageError> {
+        let mut path = "/pages/{page_id}".to_owned();
         let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{page_id}", &poolster_path_segment(&poolster_query_value(&input.page_id)));
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -766,8 +673,8 @@ impl Client {
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleNotificationSendersError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleNotificationSendersError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleNotificationSendersError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(GetPageError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetPageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetPageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -776,7 +683,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleNotificationSendersError::Transport(source));
+                    return Err(GetPageError::Transport(source));
                 }
             };
             let status = response.status();
@@ -789,39 +696,42 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleNotificationSendersError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(GetPageError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleNotificationSendersError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListScheduleNotificationSendersError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetPageError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleNotificationSendersError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleNotificationSenderListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(GetPageError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleNotificationSendersError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(GetPageError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes GET /schedule/notification-settings.
-    pub async fn get_schedule_notification_settings(&self) -> Result<crate::models::ScheduleNotificationSettingsResponse, GetScheduleNotificationSettingsError> {
-        let path = "/schedule/notification-settings".to_owned();
+    /// Invokes PATCH /pages/{page_id}.
+    pub async fn update_page(&self, input: crate::client::operations::UpdatePageRequest, body: &crate::models::PagesPageUpdate) -> Result<serde_json::Value, UpdatePageError> {
+        let mut path = "/pages/{page_id}".to_owned();
         let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{page_id}", &poolster_path_segment(&poolster_query_value(&input.page_id)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::PATCH, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = true;
+        let retry_allowed = false;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -829,82 +739,14 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleNotificationSettingsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleNotificationSettingsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleNotificationSettingsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleNotificationSettingsError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleNotificationSettingsError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleNotificationSettingsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleNotificationSettingsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleNotificationSettingsResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleNotificationSettingsError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes PUT /schedule/notification-settings.
-    pub async fn save_schedule_notification_settings(&self, body: &crate::models::ScheduleNotificationSettingsInput) -> Result<crate::models::ScheduleNotificationSettingsResponse, SaveScheduleNotificationSettingsError> {
-        let path = "/schedule/notification-settings".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PUT, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PUT, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::PATCH, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(SaveScheduleNotificationSettingsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(SaveScheduleNotificationSettingsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| SaveScheduleNotificationSettingsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(UpdatePageError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdatePageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdatePageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -913,7 +755,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(SaveScheduleNotificationSettingsError::Transport(source));
+                    return Err(UpdatePageError::Transport(source));
                 }
             };
             let status = response.status();
@@ -926,36 +768,185 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(SaveScheduleNotificationSettingsError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(UpdatePageError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => SaveScheduleNotificationSettingsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => SaveScheduleNotificationSettingsError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => UpdatePageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdatePageError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => UpdatePageError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(SaveScheduleNotificationSettingsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleNotificationSettingsResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(UpdatePageError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(SaveScheduleNotificationSettingsError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(UpdatePageError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes GET /schedule/schedules.
-    pub async fn list_schedule_schedules(&self, input: crate::client::operations::ListScheduleSchedulesRequest) -> Result<crate::models::ScheduleAvailabilityList, ListScheduleSchedulesError> {
-        let path = "/schedule/schedules".to_owned();
+    /// Invokes GET /pages/{page_id}/markdown.
+    pub async fn get_page_markdown(&self, input: crate::client::operations::GetPageMarkdownRequest) -> Result<serde_json::Value, GetPageMarkdownError> {
+        let mut path = "/pages/{page_id}/markdown".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{page_id}", &poolster_path_segment(&poolster_query_value(&input.page_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetPageMarkdownError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetPageMarkdownError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetPageMarkdownError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetPageMarkdownError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetPageMarkdownError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => GetPageMarkdownError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetPageMarkdownError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetPageMarkdownError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetPageMarkdownError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes POST /pages/{page_id}/move.
+    pub async fn move_page(&self, input: crate::client::operations::MovePageRequest, body: &crate::models::PagesPageMove) -> Result<serde_json::Value, MovePageError> {
+        let mut path = "/pages/{page_id}/move".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{page_id}", &poolster_path_segment(&poolster_query_value(&input.page_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = false;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(MovePageError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(MovePageError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| MovePageError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(MovePageError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(MovePageError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                429 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::TooManyRequests { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::PagesApiError>(&body) { Ok(decoded_body) => MovePageError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MovePageError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => MovePageError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(MovePageError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(MovePageError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /schedule/bookings.
+    pub async fn list_schedule_bookings(&self, input: crate::client::operations::ListScheduleBookingsRequest) -> Result<crate::models::ScheduleHostBookingList, ListScheduleBookingsError> {
+        let path = "/schedule/bookings".to_owned();
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = input.host_id.as_ref() { query.extend(poolster_query_pairs("host_id", value, "form", true)); }
+        if let Some(value) = input.period.as_ref() { query.extend(poolster_query_pairs("period", value, "form", true)); }
+        if let Some(value) = input.state.as_ref() { query.extend(poolster_query_pairs("state", value, "form", true)); }
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -972,8 +963,8 @@ impl Client {
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleSchedulesError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleSchedulesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleSchedulesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(ListScheduleBookingsError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleBookingsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleBookingsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -982,7 +973,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleSchedulesError::Transport(source));
+                    return Err(ListScheduleBookingsError::Transport(source));
                 }
             };
             let status = response.status();
@@ -995,37 +986,109 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleSchedulesError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ListScheduleBookingsError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleSchedulesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListScheduleSchedulesError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleBookingsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListScheduleBookingsError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleSchedulesError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleAvailabilityList>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(ListScheduleBookingsError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleHostBookingList>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleSchedulesError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(ListScheduleBookingsError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes POST /schedule/schedules.
-    pub async fn create_schedule_availability(&self, body: &crate::models::ScheduleAvailabilityCreate) -> Result<crate::models::ScheduleSaveResult, CreateScheduleAvailabilityError> {
-        let path = "/schedule/schedules".to_owned();
+    /// Invokes GET /schedule/bookings/{id}.
+    pub async fn get_schedule_booking(&self, input: crate::client::operations::GetScheduleBookingRequest) -> Result<crate::models::ScheduleHostBookingDetail, GetScheduleBookingError> {
+        let mut path = "/schedule/bookings/{id}".to_owned();
         let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetScheduleBookingError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleBookingError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleBookingError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetScheduleBookingError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetScheduleBookingError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleBookingError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetScheduleBookingError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetScheduleBookingError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleHostBookingDetail>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetScheduleBookingError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes POST /schedule/bookings/{id}/attendance.
+    pub async fn mark_schedule_booking_attendance(&self, input: crate::client::operations::MarkScheduleBookingAttendanceRequest, body: &crate::models::ScheduleHostAttendanceInput) -> Result<crate::models::ScheduleHostAttendanceResult, MarkScheduleBookingAttendanceError> {
+        let mut path = "/schedule/bookings/{id}/attendance".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -1043,8 +1106,8 @@ impl Client {
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(CreateScheduleAvailabilityError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateScheduleAvailabilityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateScheduleAvailabilityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(MarkScheduleBookingAttendanceError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(MarkScheduleBookingAttendanceError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| MarkScheduleBookingAttendanceError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1053,7 +1116,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(CreateScheduleAvailabilityError::Transport(source));
+                    return Err(MarkScheduleBookingAttendanceError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1066,42 +1129,42 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(CreateScheduleAvailabilityError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(MarkScheduleBookingAttendanceError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleAvailabilityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => CreateScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => MarkScheduleBookingAttendanceError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => MarkScheduleBookingAttendanceError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(CreateScheduleAvailabilityError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleSaveResult>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(MarkScheduleBookingAttendanceError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleHostAttendanceResult>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(CreateScheduleAvailabilityError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(MarkScheduleBookingAttendanceError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes DELETE /schedule/schedules/{id}.
-    pub async fn delete_schedule_availability(&self, input: crate::client::operations::DeleteScheduleAvailabilityRequest, body: &crate::models::ScheduleAvailabilityDelete) -> Result<crate::models::ScheduleSaveResult, DeleteScheduleAvailabilityError> {
-        let mut path = "/schedule/schedules/{id}".to_owned();
+    /// Invokes POST /schedule/bookings/{id}/cancel.
+    pub async fn cancel_schedule_booking(&self, input: crate::client::operations::CancelScheduleBookingRequest, body: &crate::models::ScheduleHostCancelInput) -> Result<crate::models::ScheduleHostCancelResult, CancelScheduleBookingError> {
+        let mut path = "/schedule/bookings/{id}/cancel".to_owned();
         let query: Vec<(String, String)> = Vec::new();
         path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = true;
+        let retry_allowed = false;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -1109,14 +1172,14 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(DeleteScheduleAvailabilityError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteScheduleAvailabilityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteScheduleAvailabilityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(CancelScheduleBookingError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CancelScheduleBookingError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CancelScheduleBookingError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1125,7 +1188,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(DeleteScheduleAvailabilityError::Transport(source));
+                    return Err(CancelScheduleBookingError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1138,42 +1201,42 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(DeleteScheduleAvailabilityError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(CancelScheduleBookingError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DeleteScheduleAvailabilityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => DeleteScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CancelScheduleBookingError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CancelScheduleBookingError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(DeleteScheduleAvailabilityError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleSaveResult>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(CancelScheduleBookingError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleHostCancelResult>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(DeleteScheduleAvailabilityError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(CancelScheduleBookingError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes GET /schedule/schedules/{id}.
-    pub async fn get_schedule_availability(&self, input: crate::client::operations::GetScheduleAvailabilityRequest) -> Result<crate::models::ScheduleAvailabilityItem, GetScheduleAvailabilityError> {
-        let mut path = "/schedule/schedules/{id}".to_owned();
+    /// Invokes POST /schedule/bookings/{id}/management-link.
+    pub async fn create_schedule_booking_management_link(&self, input: crate::client::operations::CreateScheduleBookingManagementLinkRequest) -> Result<crate::models::ScheduleHostManagementLink, CreateScheduleBookingManagementLinkError> {
+        let mut path = "/schedule/bookings/{id}/management-link".to_owned();
         let query: Vec<(String, String)> = Vec::new();
         path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
         let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
         self.poolster_before_request(&request_info);
-        let retry_allowed = true;
+        let retry_allowed = false;
         let max_attempts = self.retry.max_attempts.max(1);
         let mut attempt = 0_usize;
         let mut oauth_replayed = false;
@@ -1181,13 +1244,13 @@ impl Client {
         let mut oauth_token: Option<String> = None;
         loop {
             attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetScheduleAvailabilityError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetScheduleAvailabilityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetScheduleAvailabilityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(CreateScheduleBookingManagementLinkError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateScheduleBookingManagementLinkError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateScheduleBookingManagementLinkError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1196,7 +1259,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetScheduleAvailabilityError::Transport(source));
+                    return Err(CreateScheduleBookingManagementLinkError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1209,114 +1272,40 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetScheduleAvailabilityError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(CreateScheduleBookingManagementLinkError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => GetScheduleAvailabilityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleBookingManagementLinkError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreateScheduleBookingManagementLinkError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetScheduleAvailabilityError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleAvailabilityItem>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(CreateScheduleBookingManagementLinkError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleHostManagementLink>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetScheduleAvailabilityError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(CreateScheduleBookingManagementLinkError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes PUT /schedule/schedules/{id}.
-    pub async fn replace_schedule_availability(&self, input: crate::client::operations::ReplaceScheduleAvailabilityRequest, body: &crate::models::ScheduleAvailabilityUpdate) -> Result<crate::models::ScheduleSaveResult, ReplaceScheduleAvailabilityError> {
-        let mut path = "/schedule/schedules/{id}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{id}", &poolster_path_segment(&poolster_query_value(&input.id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::PUT, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::PUT, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ReplaceScheduleAvailabilityError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ReplaceScheduleAvailabilityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ReplaceScheduleAvailabilityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ReplaceScheduleAvailabilityError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ReplaceScheduleAvailabilityError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ReplaceScheduleAvailabilityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ReplaceScheduleAvailabilityError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ReplaceScheduleAvailabilityError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleSaveResult>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ReplaceScheduleAvailabilityError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /schedule/slots.
-    pub async fn list_schedule_slots(&self, input: crate::client::operations::ListScheduleSlotsRequest) -> Result<crate::models::SchedulePublicSlots, ListScheduleSlotsError> {
-        let path = "/schedule/slots".to_owned();
+    /// Invokes GET /schedule/event-types.
+    pub async fn list_schedule_event_types(&self, input: crate::client::operations::ListScheduleEventTypesRequest) -> Result<crate::models::ScheduleEventTypeList, ListScheduleEventTypesError> {
+        let path = "/schedule/event-types".to_owned();
         let mut query: Vec<(String, String)> = Vec::new();
-        query.extend(poolster_query_pairs("workspace", &input.workspace, "form", true));
-        query.extend(poolster_query_pairs("event", &input.event, "form", true));
-        query.extend(poolster_query_pairs("date", &input.date, "form", true));
-        query.extend(poolster_query_pairs("timezone", &input.timezone, "form", true));
-        if let Some(value) = input.invite.as_ref() { query.extend(poolster_query_pairs("invite", value, "form", true)); }
+        if let Some(value) = input.host_id.as_ref() { query.extend(poolster_query_pairs("host_id", value, "form", true)); }
+        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
+        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
         self.poolster_before_request(&request_info);
@@ -1331,8 +1320,10 @@ impl Client {
             let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
             if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
             if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleSlotsError::Transport)?;
+            let mut request = request.build().map_err(ListScheduleEventTypesError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleEventTypesError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleEventTypesError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1341,7 +1332,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleSlotsError::Transport(source));
+                    return Err(ListScheduleEventTypesError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1354,27 +1345,36 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleSlotsError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(ListScheduleEventTypesError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                _ => ListScheduleSlotsError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleEventTypesError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => ListScheduleEventTypesError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleSlotsError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::SchedulePublicSlots>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(ListScheduleEventTypesError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleEventTypeList>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleSlotsError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(ListScheduleEventTypesError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }
     }
 
-    /// Invokes POST /schedule/slots/diagnose.
-    pub async fn diagnose_schedule_slot(&self, body: &crate::models::ScheduleAvailabilityDiagnosticInput) -> Result<crate::models::ScheduleAvailabilityDiagnosticResponse, DiagnoseScheduleSlotError> {
-        let path = "/schedule/slots/diagnose".to_owned();
+    /// Invokes POST /schedule/event-types.
+    pub async fn create_schedule_event_type(&self, body: &crate::models::ScheduleEventTypeCreate) -> Result<crate::models::ScheduleEventTypeItem, CreateScheduleEventTypeError> {
+        let path = "/schedule/event-types".to_owned();
         let query: Vec<(String, String)> = Vec::new();
         let request_url = format!("{}{}", self.base_url, path);
         let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
@@ -1393,8 +1393,8 @@ impl Client {
         if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
         request = request.json(body);
             #[allow(unused_mut)]
-            let mut request = request.build().map_err(DiagnoseScheduleSlotError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DiagnoseScheduleSlotError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DiagnoseScheduleSlotError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let mut request = request.build().map_err(CreateScheduleEventTypeError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateScheduleEventTypeError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateScheduleEventTypeError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
             let response = match self.transport.execute(request).await {
                 Ok(response) => response,
                 Err(source) => {
@@ -1403,7 +1403,7 @@ impl Client {
                         continue;
                     }
                     self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(DiagnoseScheduleSlotError::Transport(source));
+                    return Err(CreateScheduleEventTypeError::Transport(source));
                 }
             };
             let status = response.status();
@@ -1416,98 +1416,28 @@ impl Client {
             self.poolster_after_response(&request_info, &response);
             if !status.is_success() {
                 let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(DiagnoseScheduleSlotError::Transport)?.to_vec();
+                let body = response.bytes().await.map_err(CreateScheduleEventTypeError::Transport)?.to_vec();
                 self.poolster_on_error(&request_info, &format!("HTTP {}", status));
                 return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => DiagnoseScheduleSlotError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => DiagnoseScheduleSlotError::Unexpected(ApiResponse { status, headers, body }),
+                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => CreateScheduleEventTypeError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => CreateScheduleEventTypeError::Unexpected(ApiResponse { status, headers, body }),
             });
             }
             let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(DiagnoseScheduleSlotError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleAvailabilityDiagnosticResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+            let body = response.bytes().await.map_err(CreateScheduleEventTypeError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::ScheduleEventTypeItem>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
                 Ok(value) => Ok(value),
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
-                    Err(DiagnoseScheduleSlotError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /schedule/webhooks.
-    pub async fn list_schedule_webhooks(&self) -> Result<crate::models::ScheduleWebhookListResponse, ListScheduleWebhooksError> {
-        let path = "/schedule/webhooks".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListScheduleWebhooksError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListScheduleWebhooksError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListScheduleWebhooksError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListScheduleWebhooksError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListScheduleWebhooksError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                422 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::UnprocessableEntity { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::ScheduleApiError>(&body) { Ok(decoded_body) => ListScheduleWebhooksError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListScheduleWebhooksError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListScheduleWebhooksError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::ScheduleWebhookListResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListScheduleWebhooksError::Decode { source, response: ApiResponse { status, headers, body } })
+                    Err(CreateScheduleEventTypeError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }

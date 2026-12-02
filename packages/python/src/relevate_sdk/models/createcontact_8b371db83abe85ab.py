@@ -8,13 +8,21 @@ from ._model_codec import decode_model_value
 if TYPE_CHECKING:
     from typing import TypeAlias
 
+if TYPE_CHECKING:
+    from . import ConsentInput
+    from . import Preference
+    from . import TopicChoice
+
 @dataclass
 class CreateContact:
     email: str
     attributes: dict[str, Any] | None | None = None
+    consent: None | ConsentInput | None = None
     first_name: str | None | None = None
     last_name: str | None | None = None
     locale: str | None | None = None
+    marketing_status: None | Preference | None = None
+    topics: list[TopicChoice] | None | None = None
     additional_properties: dict[str, Any] = _poolster_field(default_factory=dict, metadata={"additional_properties": True})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
 
@@ -22,11 +30,14 @@ class CreateContact:
     def from_dict(cls, value: dict[str, Any]) -> "CreateContact":
         instance = cls(
             attributes=decode_model_value(value.get("attributes"), ("object", {})),
+            consent=value.get("consent"),
             email=value["email"],
             first_name=value.get("first_name"),
             last_name=value.get("last_name"),
             locale=value.get("locale"),
-            additional_properties={key: item for key, item in value.items() if key not in ["attributes", "email", "first_name", "last_name", "locale"]},
+            marketing_status=value.get("marketing_status"),
+            topics=decode_model_value(value.get("topics"), ("array", ("ref", "TopicChoice"))),
+            additional_properties={key: item for key, item in value.items() if key not in ["attributes", "consent", "email", "first_name", "last_name", "locale", "marketing_status", "topics"]},
         )
         instance._poolster_present_fields = frozenset(value)
         return instance

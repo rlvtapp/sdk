@@ -4,11 +4,12 @@ defmodule RelevateSdk.Models.Inbox do
   @moduledoc "Generated model for Inbox."
   alias RelevateSdk.JSON
 
-  @enforce_keys [:address, :can_send, :created_at, :created_via, :id, :kind, :name, :receives_via, :status, :updated_at, :visibility]
-  defstruct [:address, :can_send, :created_at, :created_via, :forwarding_address, :forwarding_verified_at, :id, :kind, :name, :owner_user_id, :receives_via, :reference, :sending_identity_id, :status, :updated_at, :visibility, poolster_present_fields: nil, additional_properties: %{}]
+  @enforce_keys [:address, :aliases, :can_send, :created_at, :created_via, :id, :kind, :name, :receives_via, :status, :updated_at, :visibility]
+  defstruct [:address, :aliases, :can_send, :created_at, :created_via, :forwarding_address, :forwarding_verified_at, :id, :kind, :name, :owner_user_id, :receives_via, :reference, :sending_identity_id, :status, :updated_at, :visibility, poolster_present_fields: nil, additional_properties: %{}]
 
   @type t :: %__MODULE__{
     address: String.t(),
+    aliases: [RelevateSdk.Models.InboxAlias.t()],
     can_send: boolean(),
     created_at: String.t(),
     created_via: String.t(),
@@ -32,6 +33,7 @@ defmodule RelevateSdk.Models.Inbox do
   def to_map(model) do
     [
       {"address", model.address},
+      {"aliases", model.aliases},
       {"can_send", model.can_send},
       {"created_at", model.created_at},
       {"created_via", model.created_via},
@@ -48,16 +50,16 @@ defmodule RelevateSdk.Models.Inbox do
       {"updated_at", model.updated_at},
       {"visibility", model.visibility},
     ]
-    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["address", "can_send", "created_at", "created_via", "id", "kind", "name", "receives_via", "status", "updated_at", "visibility"] and key not in (model.poolster_present_fields || []) end)
+    |> Enum.reject(fn {key, value} -> is_nil(value) and key not in ["address", "aliases", "can_send", "created_at", "created_via", "id", "kind", "name", "receives_via", "status", "updated_at", "visibility"] and key not in (model.poolster_present_fields || []) end)
     |> Map.new(fn {key, value} -> {key, JSON.to_wire(value)} end)
-    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["address", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]), known) end)
+    |> then(fn known -> Map.merge(Map.drop(JSON.to_wire(model.additional_properties), ["address", "aliases", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]), known) end)
   end
 
   @doc "Return a copy with explicit nulls present at the given wire keys."
   @spec with_present_fields(t(), [String.t() | atom()]) :: t()
   def with_present_fields(model, fields) when is_list(fields) do
     keys = Enum.map(fields, &to_string/1)
-    if Enum.any?(keys, &(&1 not in ["address", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"])), do: raise(ArgumentError, "unknown model wire field")
+    if Enum.any?(keys, &(&1 not in ["address", "aliases", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"])), do: raise(ArgumentError, "unknown model wire field")
     %{model | poolster_present_fields: Enum.uniq((model.poolster_present_fields || []) ++ keys)}
   end
 
@@ -65,6 +67,7 @@ defmodule RelevateSdk.Models.Inbox do
   def from_map(map) when is_map(map) do
     %__MODULE__{
       address: Map.get(map, "address"),
+      aliases: case Map.get(map, "aliases") do nil -> nil; items when is_list(items) -> Enum.map(items, fn item -> case item do nil -> nil; map when is_map(map) or is_list(map) -> RelevateSdk.Models.InboxAlias.from_map(map); other -> other end end); other -> other end,
       can_send: Map.get(map, "can_send"),
       created_at: Map.get(map, "created_at"),
       created_via: Map.get(map, "created_via"),
@@ -81,7 +84,7 @@ defmodule RelevateSdk.Models.Inbox do
       updated_at: Map.get(map, "updated_at"),
       visibility: Map.get(map, "visibility"),
       poolster_present_fields: Map.keys(map),
-      additional_properties: Map.drop(map, ["address", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]),
+      additional_properties: Map.drop(map, ["address", "aliases", "can_send", "created_at", "created_via", "forwarding_address", "forwarding_verified_at", "id", "kind", "name", "owner_user_id", "receives_via", "reference", "sending_identity_id", "status", "updated_at", "visibility"]),
     }
   end
   def from_map(value), do: value

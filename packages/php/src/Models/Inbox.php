@@ -14,6 +14,7 @@ final class Inbox implements JsonSerializable
 
     public function __construct(
         public readonly string $address,
+        public readonly array $aliases,
         public readonly bool $canSend,
         public readonly string $createdAt,
         public readonly string $createdVia,
@@ -38,6 +39,7 @@ final class Inbox implements JsonSerializable
     {
         $instance = new self(
             address: (string) $data['address'],
+            aliases: array_map(static fn (mixed $item): mixed => InboxAlias::fromArray($item), $data['aliases']),
             canSend: (bool) $data['can_send'],
             createdAt: (string) $data['created_at'],
             createdVia: (string) $data['created_via'],
@@ -53,7 +55,7 @@ final class Inbox implements JsonSerializable
             status: (string) $data['status'],
             updatedAt: (string) $data['updated_at'],
             visibility: (string) $data['visibility'],
-            additionalProperties: array_diff_key($data, array_fill_keys(['address', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['address', 'aliases', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -63,7 +65,7 @@ final class Inbox implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['address', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['address', 'aliases', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -73,8 +75,9 @@ final class Inbox implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['address', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['address', 'aliases', 'can_send', 'created_at', 'created_via', 'forwarding_address', 'forwarding_verified_at', 'id', 'kind', 'name', 'owner_user_id', 'receives_via', 'reference', 'sending_identity_id', 'status', 'updated_at', 'visibility'], true));
         $value['address'] = $this->address;
+        $value['aliases'] = $this->aliases;
         $value['can_send'] = $this->canSend;
         $value['created_at'] = $this->createdAt;
         $value['created_via'] = $this->createdVia;

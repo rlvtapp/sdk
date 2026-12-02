@@ -8,7 +8,7 @@ const manifests = { typescript: 'package.json', python: 'pyproject.toml', go: 'g
 const methods = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace']);
 const ids = new Set();
 for (const [path, item] of Object.entries(spec.paths)) {
-  assert.match(path, /^\/(crm|email|schedule)\//, `Unexpected public route: ${path}`);
+  assert.match(path, /^\/(crm|email|schedule|webhooks|pages|blocks)(\/|$)/, `Unexpected public route: ${path}`);
   for (const [method, operation] of Object.entries(item)) {
     if (!methods.has(method)) continue;
     assert.ok(operation.operationId, `${method} ${path} needs an operationId`);
@@ -33,7 +33,15 @@ assert.deepEqual([...lock.api.operations].sort(), expected.sort(), 'Combined SDK
 for (const product of ['crm', 'email']) {
   assert.ok(lock.api.operations.some(operation => operation.includes(`/${product}/`)));
 }
-console.log(`Combined CRM and Email contract: ${ids.size} operations, ${languages.length} SDK packages plus shared mock server`);
+// Webhook events are schemas (scripts/webhook-events.mjs), never callable paths.
+assert.equal(spec.webhooks, undefined, 'Import the contract with npm run spec:import');
+const events = spec.components.schemas.WebhookEventType?.enum ?? [];
+assert.ok(events.length > 0, 'Missing webhook event types');
+for (const type of events) {
+  const ref = spec.components.schemas.AnyWebhookEvent.discriminator.mapping[type];
+  assert.ok(spec.components.schemas[ref.split('/').pop()], `Missing schema for ${type}`);
+}
+console.log(`Combined contract: ${ids.size} operations, ${events.length} webhook events, ${languages.length} SDK packages plus shared mock server`);
 const ts = read('packages/typescript/package.json');
 for (const entry of ['react-query', 'vue-query']) {
   assert.ok(ts.exports[`./${entry}`]);

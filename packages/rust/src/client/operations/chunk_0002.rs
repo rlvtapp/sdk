@@ -5,6 +5,124 @@ use super::super::*;
 #[allow(unused_imports)]
 use crate::models::*;
 
+/// Errors returned by `deleteCrmListEntry`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum DeleteCrmListEntryError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
+    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
+    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
+    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct DeleteCrmListEntryRequest {
+    pub list: String,
+    pub entry: String,
+}
+
+/// Errors returned by `getCrmListEntry`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetCrmListEntryError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
+    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
+    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
+    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetCrmListEntryRequest {
+    pub list: String,
+    pub entry: String,
+}
+
+/// Errors returned by `updateCrmListEntry`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum UpdateCrmListEntryError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
+    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
+    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
+    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct UpdateCrmListEntryRequest {
+    pub list: String,
+    pub entry: String,
+}
+
+/// Errors returned by `deleteCrmNote`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum DeleteCrmNoteError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
+    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
+    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
+    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct DeleteCrmNoteRequest {
+    pub note_id: String,
+}
+
+/// Errors returned by `getCrmNote`. Declared OpenAPI error bodies are decoded into typed variants.
+#[derive(Debug)]
+pub enum GetCrmNoteError {
+    Transport(reqwest::Error),
+    TokenProvider(TokenProviderError),
+    Decode { source: serde_json::Error, response: ApiResponse },
+    UnsupportedRequestMedia(&'static str),
+    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
+    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
+    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
+    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
+    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
+    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
+    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
+    Unexpected(ApiResponse),
+}
+
+#[derive(Clone, Debug)]
+pub struct GetCrmNoteRequest {
+    pub note_id: String,
+}
+
 /// Errors returned by `updateCrmNote`. Declared OpenAPI error bodies are decoded into typed variants.
 #[derive(Debug)]
 pub enum UpdateCrmNoteError {
@@ -257,129 +375,361 @@ pub struct PreviewCrmObjectDeletionRequest {
     pub object: String,
 }
 
-/// Errors returned by `getCrmObjectQuality`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum GetCrmObjectQualityError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
-    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
-    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
-    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct GetCrmObjectQualityRequest {
-    pub object: String,
-    pub limit: Option<i64>,
-    pub after: Option<String>,
-    pub include_archived: Option<bool>,
-}
-
-/// Errors returned by `listCrmRecords`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ListCrmRecordsError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
-    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
-    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
-    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ListCrmRecordsRequest {
-    pub object: String,
-    pub limit: Option<i64>,
-    pub after: Option<String>,
-    pub external_id: Option<String>,
-    pub include_archived: Option<bool>,
-}
-
-/// Errors returned by `createCrmRecord`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum CreateCrmRecordError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
-    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
-    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
-    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct CreateCrmRecordRequest {
-    pub object: String,
-}
-
-/// Errors returned by `upsertCrmRecord`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum UpsertCrmRecordError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
-    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
-    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
-    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct UpsertCrmRecordRequest {
-    pub object: String,
-}
-
-/// Errors returned by `archiveCrmRecord`. Declared OpenAPI error bodies are decoded into typed variants.
-#[derive(Debug)]
-pub enum ArchiveCrmRecordError {
-    Transport(reqwest::Error),
-    TokenProvider(TokenProviderError),
-    Decode { source: serde_json::Error, response: ApiResponse },
-    UnsupportedRequestMedia(&'static str),
-    BadRequest { body: crate::models::CrmApiError, response: ApiResponse },
-    Unauthorized { body: crate::models::CrmApiError, response: ApiResponse },
-    Forbidden { body: crate::models::CrmApiError, response: ApiResponse },
-    NotFound { body: crate::models::CrmApiError, response: ApiResponse },
-    Conflict { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue413 { body: crate::models::CrmApiError, response: ApiResponse },
-    StatusValue415 { body: crate::models::CrmApiError, response: ApiResponse },
-    ServiceUnavailable { body: crate::models::CrmApiError, response: ApiResponse },
-    Unexpected(ApiResponse),
-}
-
-#[derive(Clone, Debug)]
-pub struct ArchiveCrmRecordRequest {
-    pub record_id: String,
-}
-
 impl Client {
+    /// Invokes DELETE /crm/lists/{list}/entries/{entry}.
+    pub async fn delete_crm_list_entry(&self, input: crate::client::operations::DeleteCrmListEntryRequest) -> Result<crate::models::CrmListDeletionResponse, DeleteCrmListEntryError> {
+        let mut path = "/crm/lists/{list}/entries/{entry}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{list}", &poolster_path_segment(&poolster_query_value(&input.list)));
+        path = path.replace("{entry}", &poolster_path_segment(&poolster_query_value(&input.entry)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(DeleteCrmListEntryError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteCrmListEntryError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteCrmListEntryError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(DeleteCrmListEntryError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(DeleteCrmListEntryError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmListEntryError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => DeleteCrmListEntryError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(DeleteCrmListEntryError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::CrmListDeletionResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(DeleteCrmListEntryError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /crm/lists/{list}/entries/{entry}.
+    pub async fn get_crm_list_entry(&self, input: crate::client::operations::GetCrmListEntryRequest) -> Result<crate::models::CrmListEntryResponse, GetCrmListEntryError> {
+        let mut path = "/crm/lists/{list}/entries/{entry}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{list}", &poolster_path_segment(&poolster_query_value(&input.list)));
+        path = path.replace("{entry}", &poolster_path_segment(&poolster_query_value(&input.entry)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetCrmListEntryError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetCrmListEntryError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetCrmListEntryError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetCrmListEntryError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetCrmListEntryError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmListEntryError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetCrmListEntryError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetCrmListEntryError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::CrmListEntryResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetCrmListEntryError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes PATCH /crm/lists/{list}/entries/{entry}.
+    pub async fn update_crm_list_entry(&self, input: crate::client::operations::UpdateCrmListEntryRequest, body: &crate::models::CrmUpdateListEntry) -> Result<crate::models::CrmListEntryResponse, UpdateCrmListEntryError> {
+        let mut path = "/crm/lists/{list}/entries/{entry}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{list}", &poolster_path_segment(&poolster_query_value(&input.list)));
+        path = path.replace("{entry}", &poolster_path_segment(&poolster_query_value(&input.entry)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::PATCH, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = false;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::PATCH, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+        request = request.json(body);
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(UpdateCrmListEntryError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpdateCrmListEntryError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpdateCrmListEntryError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(UpdateCrmListEntryError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(UpdateCrmListEntryError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpdateCrmListEntryError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => UpdateCrmListEntryError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(UpdateCrmListEntryError::Transport)?.to_vec();
+            return match poolster_decode_json::<crate::models::CrmListEntryResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(UpdateCrmListEntryError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes DELETE /crm/notes/{note_id}.
+    pub async fn delete_crm_note(&self, input: crate::client::operations::DeleteCrmNoteRequest) -> Result<serde_json::Value, DeleteCrmNoteError> {
+        let mut path = "/crm/notes/{note_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{note_id}", &poolster_path_segment(&poolster_query_value(&input.note_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(DeleteCrmNoteError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(DeleteCrmNoteError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| DeleteCrmNoteError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(DeleteCrmNoteError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(DeleteCrmNoteError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => DeleteCrmNoteError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => DeleteCrmNoteError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(DeleteCrmNoteError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(DeleteCrmNoteError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
+    /// Invokes GET /crm/notes/{note_id}.
+    pub async fn get_crm_note(&self, input: crate::client::operations::GetCrmNoteRequest) -> Result<serde_json::Value, GetCrmNoteError> {
+        let mut path = "/crm/notes/{note_id}".to_owned();
+        let query: Vec<(String, String)> = Vec::new();
+        path = path.replace("{note_id}", &poolster_path_segment(&poolster_query_value(&input.note_id)));
+        let request_url = format!("{}{}", self.base_url, path);
+        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
+        self.poolster_before_request(&request_info);
+        let retry_allowed = true;
+        let max_attempts = self.retry.max_attempts.max(1);
+        let mut attempt = 0_usize;
+        let mut oauth_replayed = false;
+        #[allow(unused_mut)]
+        let mut oauth_token: Option<String> = None;
+        loop {
+            attempt += 1;
+            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
+            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
+            if !query.is_empty() { request = request.query(&query); }
+        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
+            #[allow(unused_mut)]
+            let mut request = request.build().map_err(GetCrmNoteError::Transport)?;
+            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetCrmNoteError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetCrmNoteError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
+            let response = match self.transport.execute(request).await {
+                Ok(response) => response,
+                Err(source) => {
+                    if retry_allowed && attempt < max_attempts {
+                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
+                        continue;
+                    }
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    return Err(GetCrmNoteError::Transport(source));
+                }
+            };
+            let status = response.status();
+            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
+            let retry_after = poolster_retry_after(response.headers());
+            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
+                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
+                continue;
+            }
+            self.poolster_after_response(&request_info, &response);
+            if !status.is_success() {
+                let headers = response.headers().clone();
+                let body = response.bytes().await.map_err(GetCrmNoteError::Transport)?.to_vec();
+                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
+                return Err(match status.as_u16() {
+                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmNoteError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }) },
+                _ => GetCrmNoteError::Unexpected(ApiResponse { status, headers, body }),
+            });
+            }
+            let headers = response.headers().clone();
+            let body = response.bytes().await.map_err(GetCrmNoteError::Transport)?.to_vec();
+            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
+                Ok(value) => Ok(value),
+                Err(source) => {
+                    self.poolster_on_error(&request_info, &source.to_string());
+                    Err(GetCrmNoteError::Decode { source, response: ApiResponse { status, headers, body } })
+                }
+            };
+        }
+    }
+
     /// Invokes PATCH /crm/notes/{note_id}.
     pub async fn update_crm_note(&self, input: crate::client::operations::UpdateCrmNoteRequest, body: &crate::models::CrmNoteWrite) -> Result<serde_json::Value, UpdateCrmNoteError> {
         let mut path = "/crm/notes/{note_id}".to_owned();
@@ -1154,365 +1504,6 @@ impl Client {
                 Err(source) => {
                     self.poolster_on_error(&request_info, &source.to_string());
                     Err(PreviewCrmObjectDeletionError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /crm/objects/{object}/quality.
-    pub async fn get_crm_object_quality(&self, input: crate::client::operations::GetCrmObjectQualityRequest) -> Result<crate::models::CrmQualityResponse, GetCrmObjectQualityError> {
-        let mut path = "/crm/objects/{object}/quality".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{object}", &poolster_path_segment(&poolster_query_value(&input.object)));
-        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
-        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
-        if let Some(value) = input.include_archived.as_ref() { query.extend(poolster_query_pairs("include_archived", value, "form", true)); }
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(GetCrmObjectQualityError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(GetCrmObjectQualityError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| GetCrmObjectQualityError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(GetCrmObjectQualityError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(GetCrmObjectQualityError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => GetCrmObjectQualityError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => GetCrmObjectQualityError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(GetCrmObjectQualityError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::CrmQualityResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(GetCrmObjectQualityError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes GET /crm/objects/{object}/records.
-    pub async fn list_crm_records(&self, input: crate::client::operations::ListCrmRecordsRequest) -> Result<serde_json::Value, ListCrmRecordsError> {
-        let mut path = "/crm/objects/{object}/records".to_owned();
-        let mut query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{object}", &poolster_path_segment(&poolster_query_value(&input.object)));
-        if let Some(value) = input.limit.as_ref() { query.extend(poolster_query_pairs("limit", value, "form", true)); }
-        if let Some(value) = input.after.as_ref() { query.extend(poolster_query_pairs("after", value, "form", true)); }
-        if let Some(value) = input.external_id.as_ref() { query.extend(poolster_query_pairs("external_id", value, "form", true)); }
-        if let Some(value) = input.include_archived.as_ref() { query.extend(poolster_query_pairs("include_archived", value, "form", true)); }
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::GET, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::GET, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ListCrmRecordsError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ListCrmRecordsError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ListCrmRecordsError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ListCrmRecordsError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ListCrmRecordsError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ListCrmRecordsError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ListCrmRecordsError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ListCrmRecordsError::Transport)?.to_vec();
-            return match poolster_decode_json::<serde_json::Value>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ListCrmRecordsError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes POST /crm/objects/{object}/records.
-    pub async fn create_crm_record(&self, input: crate::client::operations::CreateCrmRecordRequest, body: &crate::models::CrmRecordCreate) -> Result<crate::models::CrmRecordResponse, CreateCrmRecordError> {
-        let mut path = "/crm/objects/{object}/records".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{object}", &poolster_path_segment(&poolster_query_value(&input.object)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(CreateCrmRecordError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(CreateCrmRecordError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| CreateCrmRecordError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(CreateCrmRecordError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(CreateCrmRecordError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => CreateCrmRecordError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => CreateCrmRecordError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(CreateCrmRecordError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::CrmRecordResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(CreateCrmRecordError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes POST /crm/objects/{object}/records/upsert.
-    pub async fn upsert_crm_record(&self, input: crate::client::operations::UpsertCrmRecordRequest, body: &crate::models::CrmUpsert) -> Result<crate::models::CrmRecordResponse, UpsertCrmRecordError> {
-        let mut path = "/crm/objects/{object}/records/upsert".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{object}", &poolster_path_segment(&poolster_query_value(&input.object)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::POST, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = false;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::POST, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-        request = request.json(body);
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(UpsertCrmRecordError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(UpsertCrmRecordError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| UpsertCrmRecordError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(UpsertCrmRecordError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(UpsertCrmRecordError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => UpsertCrmRecordError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => UpsertCrmRecordError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(UpsertCrmRecordError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::CrmRecordResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(UpsertCrmRecordError::Decode { source, response: ApiResponse { status, headers, body } })
-                }
-            };
-        }
-    }
-
-    /// Invokes DELETE /crm/records/{record_id}.
-    pub async fn archive_crm_record(&self, input: crate::client::operations::ArchiveCrmRecordRequest) -> Result<crate::models::CrmRecordResponse, ArchiveCrmRecordError> {
-        let mut path = "/crm/records/{record_id}".to_owned();
-        let query: Vec<(String, String)> = Vec::new();
-        path = path.replace("{record_id}", &poolster_path_segment(&poolster_query_value(&input.record_id)));
-        let request_url = format!("{}{}", self.base_url, path);
-        let request_info = RequestInfo { method: reqwest::Method::DELETE, url: request_url.clone() };
-        self.poolster_before_request(&request_info);
-        let retry_allowed = true;
-        let max_attempts = self.retry.max_attempts.max(1);
-        let mut attempt = 0_usize;
-        let mut oauth_replayed = false;
-        #[allow(unused_mut)]
-        let mut oauth_token: Option<String> = None;
-        loop {
-            attempt += 1;
-            let mut request = self.http.request(reqwest::Method::DELETE, request_url.clone()).headers(self.call_options.headers.clone());
-            if let Some(timeout) = self.call_options.timeout { request = request.timeout(timeout); }
-            if !query.is_empty() { request = request.query(&query); }
-        if !self.call_options.headers.contains_key(reqwest::header::AUTHORIZATION) { if let Some(token) = &self.bearer_token { request = request.bearer_auth(token); } }
-            #[allow(unused_mut)]
-            let mut request = request.build().map_err(ArchiveCrmRecordError::Transport)?;
-            if !request.headers().contains_key(reqwest::header::AUTHORIZATION) { if let Some(provider) = &self.token_provider { let token = provider.token().await.map_err(ArchiveCrmRecordError::TokenProvider)?; let header = reqwest::header::HeaderValue::from_str(&format!("Bearer {token}")).map_err(|_| ArchiveCrmRecordError::TokenProvider(TokenProviderError))?; request.headers_mut().insert(reqwest::header::AUTHORIZATION, header); oauth_token = Some(token); } }
-            let response = match self.transport.execute(request).await {
-                Ok(response) => response,
-                Err(source) => {
-                    if retry_allowed && attempt < max_attempts {
-                        tokio::time::sleep(self.poolster_retry_delay(attempt, None)).await;
-                        continue;
-                    }
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    return Err(ArchiveCrmRecordError::Transport(source));
-                }
-            };
-            let status = response.status();
-            if status.as_u16() == 401 && retry_allowed && !oauth_replayed { if let (Some(provider), Some(token)) = (&self.token_provider, oauth_token.take()) { provider.invalidate(&token); oauth_replayed = true; continue; } }
-            let retry_after = poolster_retry_after(response.headers());
-            if retry_allowed && attempt < max_attempts && matches!(status.as_u16(), 408 | 429 | 500 | 502 | 503 | 504) {
-                tokio::time::sleep(self.poolster_retry_delay(attempt, retry_after)).await;
-                continue;
-            }
-            self.poolster_after_response(&request_info, &response);
-            if !status.is_success() {
-                let headers = response.headers().clone();
-                let body = response.bytes().await.map_err(ArchiveCrmRecordError::Transport)?.to_vec();
-                self.poolster_on_error(&request_info, &format!("HTTP {}", status));
-                return Err(match status.as_u16() {
-                400 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::BadRequest { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                401 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::Unauthorized { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                403 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::Forbidden { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                404 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::NotFound { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                409 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::Conflict { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                413 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::StatusValue413 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                415 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::StatusValue415 { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                503 => match serde_json::from_slice::<crate::models::CrmApiError>(&body) { Ok(decoded_body) => ArchiveCrmRecordError::ServiceUnavailable { body: decoded_body, response: ApiResponse { status, headers, body } }, Err(_) => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }) },
-                _ => ArchiveCrmRecordError::Unexpected(ApiResponse { status, headers, body }),
-            });
-            }
-            let headers = response.headers().clone();
-            let body = response.bytes().await.map_err(ArchiveCrmRecordError::Transport)?.to_vec();
-            return match poolster_decode_json::<crate::models::CrmRecordResponse>(&body, headers.get(reqwest::header::CONTENT_TYPE).and_then(|value|value.to_str().ok()).unwrap_or("")) {
-                Ok(value) => Ok(value),
-                Err(source) => {
-                    self.poolster_on_error(&request_info, &source.to_string());
-                    Err(ArchiveCrmRecordError::Decode { source, response: ApiResponse { status, headers, body } })
                 }
             };
         }

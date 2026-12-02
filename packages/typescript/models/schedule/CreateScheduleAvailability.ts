@@ -6,9 +6,9 @@
 
 import type { ScheduleApiError } from '../ScheduleApiError.js'
 import type { ScheduleAvailabilityCreate } from '../ScheduleAvailabilityCreate.js'
-import type { ScheduleSaveResult } from '../ScheduleSaveResult.js'
+import type { ScheduleAvailabilityItem } from '../ScheduleAvailabilityItem.js'
 
-export type CreateScheduleAvailabilityStatus200 = ScheduleSaveResult
+export type CreateScheduleAvailabilityStatus200 = ScheduleAvailabilityItem
 
 export type CreateScheduleAvailabilityStatus400 = ScheduleApiError
 

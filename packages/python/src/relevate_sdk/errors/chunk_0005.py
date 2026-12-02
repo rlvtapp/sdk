@@ -3,598 +3,604 @@ from __future__ import annotations
 from ..runtime import ApiError
 from ..models import *
 
-class ListEmailSuppressionsStatus503Error(ApiError):
-    """Declared 503 error response for `listEmailSuppressions`."""
+class CreateEmailContactStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailSuppression`."""
+class CreateEmailContactStatus429Error(ApiError):
+    """Declared 429 error response for `createEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionStatus403Error(ApiError):
-    """Declared 403 error response for `createEmailSuppression`."""
+class CreateEmailContactStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailSuppression`."""
+class QueryEmailContactsStatus401Error(ApiError):
+    """Declared 401 error response for `queryEmailContacts`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionStatus503Error(ApiError):
-    """Declared 503 error response for `createEmailSuppression`."""
+class QueryEmailContactsStatus422Error(ApiError):
+    """Declared 422 error response for `queryEmailContacts`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionBatchStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailSuppressionBatch`."""
+class QueryEmailContactsStatus503Error(ApiError):
+    """Declared 503 error response for `queryEmailContacts`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionBatchStatus403Error(ApiError):
-    """Declared 403 error response for `createEmailSuppressionBatch`."""
+class DeleteEmailContactStatus401Error(ApiError):
+    """Declared 401 error response for `deleteEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionBatchStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailSuppressionBatch`."""
+class DeleteEmailContactStatus404Error(ApiError):
+    """Declared 404 error response for `deleteEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailSuppressionBatchStatus503Error(ApiError):
-    """Declared 503 error response for `createEmailSuppressionBatch`."""
+class DeleteEmailContactStatus503Error(ApiError):
+    """Declared 503 error response for `deleteEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus401Error(ApiError):
-    """Declared 401 error response for `deleteEmailSuppression`."""
+class GetEmailContactStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus403Error(ApiError):
-    """Declared 403 error response for `deleteEmailSuppression`."""
+class GetEmailContactStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus404Error(ApiError):
-    """Declared 404 error response for `deleteEmailSuppression`."""
+class GetEmailContactStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus409Error(ApiError):
-    """Declared 409 error response for `deleteEmailSuppression`."""
+class UpdateEmailContactStatus401Error(ApiError):
+    """Declared 401 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus422Error(ApiError):
-    """Declared 422 error response for `deleteEmailSuppression`."""
+class UpdateEmailContactStatus404Error(ApiError):
+    """Declared 404 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailSuppressionStatus503Error(ApiError):
-    """Declared 503 error response for `deleteEmailSuppression`."""
+class UpdateEmailContactStatus409Error(ApiError):
+    """Declared 409 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailSuppressionStatus401Error(ApiError):
-    """Declared 401 error response for `getEmailSuppression`."""
+class UpdateEmailContactStatus422Error(ApiError):
+    """Declared 422 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailSuppressionStatus403Error(ApiError):
-    """Declared 403 error response for `getEmailSuppression`."""
+class UpdateEmailContactStatus429Error(ApiError):
+    """Declared 429 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailSuppressionStatus404Error(ApiError):
-    """Declared 404 error response for `getEmailSuppression`."""
+class UpdateEmailContactStatus503Error(ApiError):
+    """Declared 503 error response for `updateEmailContact`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailSuppressionStatus422Error(ApiError):
-    """Declared 422 error response for `getEmailSuppression`."""
+class ListEmailContactTopicsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailSuppressionStatus503Error(ApiError):
-    """Declared 503 error response for `getEmailSuppression`."""
+class ListEmailContactTopicsStatus404Error(ApiError):
+    """Declared 404 error response for `listEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailTemplatesStatus401Error(ApiError):
-    """Declared 401 error response for `listEmailTemplates`."""
+class ListEmailContactTopicsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailTemplatesStatus403Error(ApiError):
-    """Declared 403 error response for `listEmailTemplates`."""
+class UpdateEmailContactTopicsStatus401Error(ApiError):
+    """Declared 401 error response for `updateEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailTemplateStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailTemplate`."""
+class UpdateEmailContactTopicsStatus404Error(ApiError):
+    """Declared 404 error response for `updateEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailTemplateStatus403Error(ApiError):
-    """Declared 403 error response for `createEmailTemplate`."""
+class UpdateEmailContactTopicsStatus409Error(ApiError):
+    """Declared 409 error response for `updateEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `createEmailTemplate`."""
+class UpdateEmailContactTopicsStatus422Error(ApiError):
+    """Declared 422 error response for `updateEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailTemplate`."""
+class UpdateEmailContactTopicsStatus503Error(ApiError):
+    """Declared 503 error response for `updateEmailContactTopics`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `deleteEmailTemplate`."""
+class ListEmailDomainsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailDomains`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `deleteEmailTemplate`."""
+class ListEmailDomainsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailDomains`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `getEmailTemplate`."""
+class CreateEmailDomainStatus401Error(ApiError):
+    """Declared 401 error response for `createEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `getEmailTemplate`."""
+class CreateEmailDomainStatus403Error(ApiError):
+    """Declared 403 error response for `createEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `getEmailTemplate`."""
+class CreateEmailDomainStatus409Error(ApiError):
+    """Declared 409 error response for `createEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `updateEmailTemplate`."""
+class CreateEmailDomainStatus422Error(ApiError):
+    """Declared 422 error response for `createEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `updateEmailTemplate`."""
+class CreateEmailDomainStatus503Error(ApiError):
+    """Declared 503 error response for `createEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `updateEmailTemplate`."""
+class DeleteEmailDomainStatus401Error(ApiError):
+    """Declared 401 error response for `deleteEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DuplicateEmailTemplateStatus401Error(ApiError):
-    """Declared 401 error response for `duplicateEmailTemplate`."""
+class DeleteEmailDomainStatus403Error(ApiError):
+    """Declared 403 error response for `deleteEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DuplicateEmailTemplateStatus403Error(ApiError):
-    """Declared 403 error response for `duplicateEmailTemplate`."""
+class DeleteEmailDomainStatus404Error(ApiError):
+    """Declared 404 error response for `deleteEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DuplicateEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `duplicateEmailTemplate`."""
+class DeleteEmailDomainStatus409Error(ApiError):
+    """Declared 409 error response for `deleteEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DuplicateEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `duplicateEmailTemplate`."""
+class DeleteEmailDomainStatus503Error(ApiError):
+    """Declared 503 error response for `deleteEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DuplicateEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `duplicateEmailTemplate`."""
+class GetEmailDomainStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class PublishEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `publishEmailTemplate`."""
+class GetEmailDomainStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class PublishEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `publishEmailTemplate`."""
+class GetEmailDomainStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RenderEmailTemplateStatus404Error(ApiError):
-    """Declared 404 error response for `renderEmailTemplate`."""
+class VerifyEmailDomainStatus401Error(ApiError):
+    """Declared 401 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RenderEmailTemplateStatus409Error(ApiError):
-    """Declared 409 error response for `renderEmailTemplate`."""
+class VerifyEmailDomainStatus403Error(ApiError):
+    """Declared 403 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RenderEmailTemplateStatus422Error(ApiError):
-    """Declared 422 error response for `renderEmailTemplate`."""
+class VerifyEmailDomainStatus404Error(ApiError):
+    """Declared 404 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailThreadStatus401Error(ApiError):
-    """Declared 401 error response for `getEmailThread`."""
+class VerifyEmailDomainStatus409Error(ApiError):
+    """Declared 409 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailThreadStatus404Error(ApiError):
-    """Declared 404 error response for `getEmailThread`."""
+class VerifyEmailDomainStatus429Error(ApiError):
+    """Declared 429 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailThreadStatus422Error(ApiError):
-    """Declared 422 error response for `getEmailThread`."""
+class VerifyEmailDomainStatus503Error(ApiError):
+    """Declared 503 error response for `verifyEmailDomain`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailThreadStatus503Error(ApiError):
-    """Declared 503 error response for `getEmailThread`."""
+class SendEmailStatus401Error(ApiError):
+    """Declared 401 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailThreadStatus401Error(ApiError):
-    """Declared 401 error response for `updateEmailThread`."""
+class SendEmailStatus403Error(ApiError):
+    """Declared 403 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailThreadStatus404Error(ApiError):
-    """Declared 404 error response for `updateEmailThread`."""
+class SendEmailStatus409Error(ApiError):
+    """Declared 409 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailThreadStatus422Error(ApiError):
-    """Declared 422 error response for `updateEmailThread`."""
+class SendEmailStatus422Error(ApiError):
+    """Declared 422 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailThreadStatus503Error(ApiError):
-    """Declared 503 error response for `updateEmailThread`."""
+class SendEmailStatus429Error(ApiError):
+    """Declared 429 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class AddEmailThreadNoteStatus401Error(ApiError):
-    """Declared 401 error response for `addEmailThreadNote`."""
+class SendEmailStatus503Error(ApiError):
+    """Declared 503 error response for `sendEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class AddEmailThreadNoteStatus404Error(ApiError):
-    """Declared 404 error response for `addEmailThreadNote`."""
+class SendEmailBatchStatus401Error(ApiError):
+    """Declared 401 error response for `sendEmailBatch`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class AddEmailThreadNoteStatus422Error(ApiError):
-    """Declared 422 error response for `addEmailThreadNote`."""
+class SendEmailBatchStatus403Error(ApiError):
+    """Declared 403 error response for `sendEmailBatch`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class AddEmailThreadNoteStatus503Error(ApiError):
-    """Declared 503 error response for `addEmailThreadNote`."""
+class SendEmailBatchStatus422Error(ApiError):
+    """Declared 422 error response for `sendEmailBatch`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkEmailThreadReadStatus401Error(ApiError):
-    """Declared 401 error response for `markEmailThreadRead`."""
+class QueryEmailsStatus401Error(ApiError):
+    """Declared 401 error response for `queryEmails`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkEmailThreadReadStatus404Error(ApiError):
-    """Declared 404 error response for `markEmailThreadRead`."""
+class QueryEmailsStatus403Error(ApiError):
+    """Declared 403 error response for `queryEmails`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class MarkEmailThreadReadStatus503Error(ApiError):
-    """Declared 503 error response for `markEmailThreadRead`."""
+class QueryEmailsStatus422Error(ApiError):
+    """Declared 422 error response for `queryEmails`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailUsageStatus401Error(ApiError):
-    """Declared 401 error response for `getEmailUsage`."""
+class QueryEmailsStatus503Error(ApiError):
+    """Declared 503 error response for `queryEmails`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailUsageStatus403Error(ApiError):
-    """Declared 403 error response for `getEmailUsage`."""
+class CancelEmailStatus401Error(ApiError):
+    """Declared 401 error response for `cancelEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetEmailUsageStatus503Error(ApiError):
-    """Declared 503 error response for `getEmailUsage`."""
+class CancelEmailStatus403Error(ApiError):
+    """Declared 403 error response for `cancelEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailWebhooksStatus401Error(ApiError):
-    """Declared 401 error response for `listEmailWebhooks`."""
+class CancelEmailStatus404Error(ApiError):
+    """Declared 404 error response for `cancelEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailWebhooksStatus503Error(ApiError):
-    """Declared 503 error response for `listEmailWebhooks`."""
+class CancelEmailStatus409Error(ApiError):
+    """Declared 409 error response for `cancelEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailWebhookStatus401Error(ApiError):
-    """Declared 401 error response for `createEmailWebhook`."""
+class CancelEmailStatus503Error(ApiError):
+    """Declared 503 error response for `cancelEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailWebhookStatus422Error(ApiError):
-    """Declared 422 error response for `createEmailWebhook`."""
+class GetEmailStatus401Error(ApiError):
+    """Declared 401 error response for `getEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class CreateEmailWebhookStatus503Error(ApiError):
-    """Declared 503 error response for `createEmailWebhook`."""
+class GetEmailStatus403Error(ApiError):
+    """Declared 403 error response for `getEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailWebhookStatus401Error(ApiError):
-    """Declared 401 error response for `deleteEmailWebhook`."""
+class GetEmailStatus404Error(ApiError):
+    """Declared 404 error response for `getEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailWebhookStatus404Error(ApiError):
-    """Declared 404 error response for `deleteEmailWebhook`."""
+class GetEmailStatus503Error(ApiError):
+    """Declared 503 error response for `getEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class DeleteEmailWebhookStatus503Error(ApiError):
-    """Declared 503 error response for `deleteEmailWebhook`."""
+class RescheduleEmailStatus401Error(ApiError):
+    """Declared 401 error response for `rescheduleEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailWebhookStatus401Error(ApiError):
-    """Declared 401 error response for `updateEmailWebhook`."""
+class RescheduleEmailStatus403Error(ApiError):
+    """Declared 403 error response for `rescheduleEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailWebhookStatus404Error(ApiError):
-    """Declared 404 error response for `updateEmailWebhook`."""
+class RescheduleEmailStatus404Error(ApiError):
+    """Declared 404 error response for `rescheduleEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailWebhookStatus422Error(ApiError):
-    """Declared 422 error response for `updateEmailWebhook`."""
+class RescheduleEmailStatus409Error(ApiError):
+    """Declared 409 error response for `rescheduleEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class UpdateEmailWebhookStatus503Error(ApiError):
-    """Declared 503 error response for `updateEmailWebhook`."""
+class RescheduleEmailStatus422Error(ApiError):
+    """Declared 422 error response for `rescheduleEmail`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailWebhookDeliveriesStatus401Error(ApiError):
-    """Declared 401 error response for `listEmailWebhookDeliveries`."""
+class ListEmailEventsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailWebhookDeliveriesStatus422Error(ApiError):
-    """Declared 422 error response for `listEmailWebhookDeliveries`."""
+class ListEmailEventsStatus403Error(ApiError):
+    """Declared 403 error response for `listEmailEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListEmailWebhookDeliveriesStatus503Error(ApiError):
-    """Declared 503 error response for `listEmailWebhookDeliveries`."""
+class ListEmailEventsStatus404Error(ApiError):
+    """Declared 404 error response for `listEmailEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookDeliveryStatus401Error(ApiError):
-    """Declared 401 error response for `replayEmailWebhookDelivery`."""
+class ListEmailEventsStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookDeliveryStatus404Error(ApiError):
-    """Declared 404 error response for `replayEmailWebhookDelivery`."""
+class ListEmailEventsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookDeliveryStatus409Error(ApiError):
-    """Declared 409 error response for `replayEmailWebhookDelivery`."""
+class ListEmailRecipientEventsStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailRecipientEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookDeliveryStatus503Error(ApiError):
-    """Declared 503 error response for `replayEmailWebhookDelivery`."""
+class ListEmailRecipientEventsStatus403Error(ApiError):
+    """Declared 403 error response for `listEmailRecipientEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookRangeStatus401Error(ApiError):
-    """Declared 401 error response for `replayEmailWebhookRange`."""
+class ListEmailRecipientEventsStatus404Error(ApiError):
+    """Declared 404 error response for `listEmailRecipientEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookRangeStatus404Error(ApiError):
-    """Declared 404 error response for `replayEmailWebhookRange`."""
+class ListEmailRecipientEventsStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailRecipientEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookRangeStatus409Error(ApiError):
-    """Declared 409 error response for `replayEmailWebhookRange`."""
+class ListEmailRecipientEventsStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailRecipientEvents`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookRangeStatus422Error(ApiError):
-    """Declared 422 error response for `replayEmailWebhookRange`."""
+class TrackEmailEventStatus401Error(ApiError):
+    """Declared 401 error response for `trackEmailEvent`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ReplayEmailWebhookRangeStatus503Error(ApiError):
-    """Declared 503 error response for `replayEmailWebhookRange`."""
+class TrackEmailEventStatus403Error(ApiError):
+    """Declared 403 error response for `trackEmailEvent`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateEmailWebhookSecretStatus401Error(ApiError):
-    """Declared 401 error response for `rotateEmailWebhookSecret`."""
+class TrackEmailEventStatus409Error(ApiError):
+    """Declared 409 error response for `trackEmailEvent`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateEmailWebhookSecretStatus404Error(ApiError):
-    """Declared 404 error response for `rotateEmailWebhookSecret`."""
+class TrackEmailEventStatus422Error(ApiError):
+    """Declared 422 error response for `trackEmailEvent`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class RotateEmailWebhookSecretStatus503Error(ApiError):
-    """Declared 503 error response for `rotateEmailWebhookSecret`."""
+class TrackEmailEventStatus503Error(ApiError):
+    """Declared 503 error response for `trackEmailEvent`."""
 
     body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class GetScheduleBookingPageStatus400Error(ApiError):
-    """Declared 400 error response for `getScheduleBookingPage`."""
+class ListEmailInboundStatus401Error(ApiError):
+    """Declared 401 error response for `listEmailInbound`."""
+
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListEmailInboundStatus422Error(ApiError):
+    """Declared 422 error response for `listEmailInbound`."""
 
-class GetScheduleBookingPageStatus404Error(ApiError):
-    """Declared 404 error response for `getScheduleBookingPage`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
+
+class ListEmailInboundStatus503Error(ApiError):
+    """Declared 503 error response for `listEmailInbound`."""
 
-class GetScheduleBookingPageStatus503Error(ApiError):
-    """Declared 503 error response for `getScheduleBookingPage`."""
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus400Error(ApiError):
-    """Declared 400 error response for `listScheduleBookings`."""
+class GetEmailInboundStatus401Error(ApiError):
+    """Declared 401 error response for `getEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus401Error(ApiError):
-    """Declared 401 error response for `listScheduleBookings`."""
+class GetEmailInboundStatus404Error(ApiError):
+    """Declared 404 error response for `getEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus403Error(ApiError):
-    """Declared 403 error response for `listScheduleBookings`."""
+class GetEmailInboundStatus503Error(ApiError):
+    """Declared 503 error response for `getEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus404Error(ApiError):
-    """Declared 404 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus401Error(ApiError):
+    """Declared 401 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus409Error(ApiError):
-    """Declared 409 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus404Error(ApiError):
+    """Declared 404 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus413Error(ApiError):
-    """Declared 413 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus409Error(ApiError):
+    """Declared 409 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus415Error(ApiError):
-    """Declared 415 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus422Error(ApiError):
+    """Declared 422 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-class ListScheduleBookingsStatus422Error(ApiError):
-    """Declared 422 error response for `listScheduleBookings`."""
+class ForwardEmailInboundStatus429Error(ApiError):
+    """Declared 429 error response for `forwardEmailInbound`."""
 
-    body: ScheduleApiError
+    body: ErrorResponse
     __module__ = __package__.rsplit('.', 1)[0] + '.runtime'
 
-__all__ = ["ListEmailSuppressionsStatus503Error","CreateEmailSuppressionStatus401Error","CreateEmailSuppressionStatus403Error","CreateEmailSuppressionStatus422Error","CreateEmailSuppressionStatus503Error","CreateEmailSuppressionBatchStatus401Error","CreateEmailSuppressionBatchStatus403Error","CreateEmailSuppressionBatchStatus422Error","CreateEmailSuppressionBatchStatus503Error","DeleteEmailSuppressionStatus401Error","DeleteEmailSuppressionStatus403Error","DeleteEmailSuppressionStatus404Error","DeleteEmailSuppressionStatus409Error","DeleteEmailSuppressionStatus422Error","DeleteEmailSuppressionStatus503Error","GetEmailSuppressionStatus401Error","GetEmailSuppressionStatus403Error","GetEmailSuppressionStatus404Error","GetEmailSuppressionStatus422Error","GetEmailSuppressionStatus503Error","ListEmailTemplatesStatus401Error","ListEmailTemplatesStatus403Error","CreateEmailTemplateStatus401Error","CreateEmailTemplateStatus403Error","CreateEmailTemplateStatus409Error","CreateEmailTemplateStatus422Error","DeleteEmailTemplateStatus404Error","DeleteEmailTemplateStatus409Error","GetEmailTemplateStatus404Error","GetEmailTemplateStatus409Error","GetEmailTemplateStatus422Error","UpdateEmailTemplateStatus404Error","UpdateEmailTemplateStatus409Error","UpdateEmailTemplateStatus422Error","DuplicateEmailTemplateStatus401Error","DuplicateEmailTemplateStatus403Error","DuplicateEmailTemplateStatus404Error","DuplicateEmailTemplateStatus409Error","DuplicateEmailTemplateStatus422Error","PublishEmailTemplateStatus404Error","PublishEmailTemplateStatus422Error","RenderEmailTemplateStatus404Error","RenderEmailTemplateStatus409Error","RenderEmailTemplateStatus422Error","GetEmailThreadStatus401Error","GetEmailThreadStatus404Error","GetEmailThreadStatus422Error","GetEmailThreadStatus503Error","UpdateEmailThreadStatus401Error","UpdateEmailThreadStatus404Error","UpdateEmailThreadStatus422Error","UpdateEmailThreadStatus503Error","AddEmailThreadNoteStatus401Error","AddEmailThreadNoteStatus404Error","AddEmailThreadNoteStatus422Error","AddEmailThreadNoteStatus503Error","MarkEmailThreadReadStatus401Error","MarkEmailThreadReadStatus404Error","MarkEmailThreadReadStatus503Error","GetEmailUsageStatus401Error","GetEmailUsageStatus403Error","GetEmailUsageStatus503Error","ListEmailWebhooksStatus401Error","ListEmailWebhooksStatus503Error","CreateEmailWebhookStatus401Error","CreateEmailWebhookStatus422Error","CreateEmailWebhookStatus503Error","DeleteEmailWebhookStatus401Error","DeleteEmailWebhookStatus404Error","DeleteEmailWebhookStatus503Error","UpdateEmailWebhookStatus401Error","UpdateEmailWebhookStatus404Error","UpdateEmailWebhookStatus422Error","UpdateEmailWebhookStatus503Error","ListEmailWebhookDeliveriesStatus401Error","ListEmailWebhookDeliveriesStatus422Error","ListEmailWebhookDeliveriesStatus503Error","ReplayEmailWebhookDeliveryStatus401Error","ReplayEmailWebhookDeliveryStatus404Error","ReplayEmailWebhookDeliveryStatus409Error","ReplayEmailWebhookDeliveryStatus503Error","ReplayEmailWebhookRangeStatus401Error","ReplayEmailWebhookRangeStatus404Error","ReplayEmailWebhookRangeStatus409Error","ReplayEmailWebhookRangeStatus422Error","ReplayEmailWebhookRangeStatus503Error","RotateEmailWebhookSecretStatus401Error","RotateEmailWebhookSecretStatus404Error","RotateEmailWebhookSecretStatus503Error","GetScheduleBookingPageStatus400Error","GetScheduleBookingPageStatus404Error","GetScheduleBookingPageStatus503Error","ListScheduleBookingsStatus400Error","ListScheduleBookingsStatus401Error","ListScheduleBookingsStatus403Error","ListScheduleBookingsStatus404Error","ListScheduleBookingsStatus409Error","ListScheduleBookingsStatus413Error","ListScheduleBookingsStatus415Error","ListScheduleBookingsStatus422Error"]
+__all__ = ["CreateEmailContactStatus422Error","CreateEmailContactStatus429Error","CreateEmailContactStatus503Error","QueryEmailContactsStatus401Error","QueryEmailContactsStatus422Error","QueryEmailContactsStatus503Error","DeleteEmailContactStatus401Error","DeleteEmailContactStatus404Error","DeleteEmailContactStatus503Error","GetEmailContactStatus401Error","GetEmailContactStatus404Error","GetEmailContactStatus503Error","UpdateEmailContactStatus401Error","UpdateEmailContactStatus404Error","UpdateEmailContactStatus409Error","UpdateEmailContactStatus422Error","UpdateEmailContactStatus429Error","UpdateEmailContactStatus503Error","ListEmailContactTopicsStatus401Error","ListEmailContactTopicsStatus404Error","ListEmailContactTopicsStatus503Error","UpdateEmailContactTopicsStatus401Error","UpdateEmailContactTopicsStatus404Error","UpdateEmailContactTopicsStatus409Error","UpdateEmailContactTopicsStatus422Error","UpdateEmailContactTopicsStatus503Error","ListEmailDomainsStatus401Error","ListEmailDomainsStatus503Error","CreateEmailDomainStatus401Error","CreateEmailDomainStatus403Error","CreateEmailDomainStatus409Error","CreateEmailDomainStatus422Error","CreateEmailDomainStatus503Error","DeleteEmailDomainStatus401Error","DeleteEmailDomainStatus403Error","DeleteEmailDomainStatus404Error","DeleteEmailDomainStatus409Error","DeleteEmailDomainStatus503Error","GetEmailDomainStatus401Error","GetEmailDomainStatus404Error","GetEmailDomainStatus503Error","VerifyEmailDomainStatus401Error","VerifyEmailDomainStatus403Error","VerifyEmailDomainStatus404Error","VerifyEmailDomainStatus409Error","VerifyEmailDomainStatus429Error","VerifyEmailDomainStatus503Error","SendEmailStatus401Error","SendEmailStatus403Error","SendEmailStatus409Error","SendEmailStatus422Error","SendEmailStatus429Error","SendEmailStatus503Error","SendEmailBatchStatus401Error","SendEmailBatchStatus403Error","SendEmailBatchStatus422Error","QueryEmailsStatus401Error","QueryEmailsStatus403Error","QueryEmailsStatus422Error","QueryEmailsStatus503Error","CancelEmailStatus401Error","CancelEmailStatus403Error","CancelEmailStatus404Error","CancelEmailStatus409Error","CancelEmailStatus503Error","GetEmailStatus401Error","GetEmailStatus403Error","GetEmailStatus404Error","GetEmailStatus503Error","RescheduleEmailStatus401Error","RescheduleEmailStatus403Error","RescheduleEmailStatus404Error","RescheduleEmailStatus409Error","RescheduleEmailStatus422Error","ListEmailEventsStatus401Error","ListEmailEventsStatus403Error","ListEmailEventsStatus404Error","ListEmailEventsStatus422Error","ListEmailEventsStatus503Error","ListEmailRecipientEventsStatus401Error","ListEmailRecipientEventsStatus403Error","ListEmailRecipientEventsStatus404Error","ListEmailRecipientEventsStatus422Error","ListEmailRecipientEventsStatus503Error","TrackEmailEventStatus401Error","TrackEmailEventStatus403Error","TrackEmailEventStatus409Error","TrackEmailEventStatus422Error","TrackEmailEventStatus503Error","ListEmailInboundStatus401Error","ListEmailInboundStatus422Error","ListEmailInboundStatus503Error","GetEmailInboundStatus401Error","GetEmailInboundStatus404Error","GetEmailInboundStatus503Error","ForwardEmailInboundStatus401Error","ForwardEmailInboundStatus404Error","ForwardEmailInboundStatus409Error","ForwardEmailInboundStatus422Error","ForwardEmailInboundStatus429Error"]

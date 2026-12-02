@@ -10,7 +10,7 @@ Use the direct operation methods when a compact client is preferable.
 using Poolster.RelevateSdk;
 
 var client = new PoolsterClient(httpClient, options);
-await client.ListCrmListsAsync(/* typed arguments */);
+await client.DeleteBlockAsync(/* typed arguments */);
 ```
 
 ## Namespaced
@@ -21,7 +21,7 @@ Use resource properties to make a larger API easier to navigate. Poolster uses t
 using Poolster.RelevateSdk;
 
 var client = new PoolsterClient(httpClient, options);
-await client.APIKeys.ListCrmListsAsync(/* typed arguments */);
+await client.APIKeys.DeleteBlockAsync(/* typed arguments */);
 ```
 
 ## Pagination

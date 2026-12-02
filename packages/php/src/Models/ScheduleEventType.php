@@ -32,6 +32,7 @@ final class ScheduleEventType implements JsonSerializable
         public readonly ?string $calendarTitle = null,
         public readonly ?int $cancellationNoticeMinutes = null,
         public readonly ?array $capacityLimits = null,
+        public readonly ?string $hostHandle = null,
         public readonly ?int $maxActiveBookingsPerBooker = null,
         public readonly ?int $rescheduleNoticeMinutes = null,
         public readonly mixed $successRedirect = null,
@@ -56,6 +57,7 @@ final class ScheduleEventType implements JsonSerializable
             capacityLimits: array_key_exists('capacity_limits', $data) && $data['capacity_limits'] !== null ? $data['capacity_limits'] : null,
             description: (string) $data['description'],
             durationMinutes: (int) $data['duration_minutes'],
+            hostHandle: array_key_exists('host_handle', $data) && $data['host_handle'] !== null ? ($data['host_handle'] === null ? null : (string) $data['host_handle']) : null,
             id: (string) $data['id'],
             maxActiveBookingsPerBooker: array_key_exists('max_active_bookings_per_booker', $data) && $data['max_active_bookings_per_booker'] !== null ? ($data['max_active_bookings_per_booker'] === null ? null : (int) $data['max_active_bookings_per_booker']) : null,
             minimumNoticeMinutes: (int) $data['minimum_notice_minutes'],
@@ -67,7 +69,7 @@ final class ScheduleEventType implements JsonSerializable
             state: (string) $data['state'],
             successRedirect: array_key_exists('success_redirect', $data) && $data['success_redirect'] !== null ? $data['success_redirect'] : null,
             visibility: array_key_exists('visibility', $data) && $data['visibility'] !== null ? (string) $data['visibility'] : null,
-            additionalProperties: array_diff_key($data, array_fill_keys(['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true)),
+            additionalProperties: array_diff_key($data, array_fill_keys(['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'host_handle', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -77,7 +79,7 @@ final class ScheduleEventType implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'host_handle', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -87,7 +89,7 @@ final class ScheduleEventType implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['allow_booking_view_switch', 'availability_schedule_id', 'booking_horizon_days', 'booking_questions', 'booking_view', 'buffer_after_minutes', 'buffer_before_minutes', 'calendar_title', 'cancellation_notice_minutes', 'capacity_limits', 'description', 'duration_minutes', 'host_handle', 'id', 'max_active_bookings_per_booker', 'minimum_notice_minutes', 'name', 'reschedule_notice_minutes', 'revision', 'slot_interval_minutes', 'slug', 'state', 'success_redirect', 'visibility'], true));
         if ($this->allowBookingViewSwitch !== null || in_array('allow_booking_view_switch', $this->poolsterPresentFields ?? [], true)) { $value['allow_booking_view_switch'] = $this->allowBookingViewSwitch; }
         $value['availability_schedule_id'] = $this->availabilityScheduleId;
         $value['booking_horizon_days'] = $this->bookingHorizonDays;
@@ -100,6 +102,7 @@ final class ScheduleEventType implements JsonSerializable
         if ($this->capacityLimits !== null || in_array('capacity_limits', $this->poolsterPresentFields ?? [], true)) { $value['capacity_limits'] = $this->capacityLimits; }
         $value['description'] = $this->description;
         $value['duration_minutes'] = $this->durationMinutes;
+        if ($this->hostHandle !== null || in_array('host_handle', $this->poolsterPresentFields ?? [], true)) { $value['host_handle'] = $this->hostHandle; }
         $value['id'] = $this->id;
         if ($this->maxActiveBookingsPerBooker !== null || in_array('max_active_bookings_per_booker', $this->poolsterPresentFields ?? [], true)) { $value['max_active_bookings_per_booker'] = $this->maxActiveBookingsPerBooker; }
         $value['minimum_notice_minutes'] = $this->minimumNoticeMinutes;

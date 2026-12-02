@@ -13,7 +13,9 @@ final class ScheduleEventTypeList implements JsonSerializable
     private ?array $poolsterPresentFields = null;
 
     public function __construct(
+        public readonly string $apiVersion,
         public readonly array $data,
+        public readonly array $page,
         public readonly array $additionalProperties = [], // array<string, mixed>
     ) {
     }
@@ -22,8 +24,10 @@ final class ScheduleEventTypeList implements JsonSerializable
     public static function fromArray(array $data): self
     {
         $instance = new self(
+            apiVersion: (string) $data['api_version'],
             data: array_map(static fn (mixed $item): mixed => $item, $data['data']),
-            additionalProperties: array_diff_key($data, array_fill_keys(['data'], true)),
+            page: $data['page'],
+            additionalProperties: array_diff_key($data, array_fill_keys(['api_version', 'data', 'page'], true)),
         );
         $instance->poolsterPresentFields = array_keys($data);
         return $instance;
@@ -33,7 +37,7 @@ final class ScheduleEventTypeList implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['data'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['api_version', 'data', 'page'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -43,8 +47,10 @@ final class ScheduleEventTypeList implements JsonSerializable
     public function jsonSerialize(): object
     {
         $value = [];
-        $value = array_diff_key($this->additionalProperties, array_fill_keys(['data'], true));
+        $value = array_diff_key($this->additionalProperties, array_fill_keys(['api_version', 'data', 'page'], true));
+        $value['api_version'] = $this->apiVersion;
         $value['data'] = $this->data;
+        $value['page'] = $this->page;
         return (object) $value;
     }
 }

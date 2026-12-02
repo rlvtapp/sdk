@@ -16,8 +16,6 @@ final class ScheduleNotificationSettings implements JsonSerializable
         public readonly bool $enabled,
         public readonly bool $notifyHost,
         public readonly string $projectId,
-        public readonly bool $reminder1h,
-        public readonly bool $reminder24h,
         public readonly string $senderIdentityId,
     ) {
     }
@@ -29,8 +27,6 @@ final class ScheduleNotificationSettings implements JsonSerializable
             enabled: (bool) $data['enabled'],
             notifyHost: (bool) $data['notifyHost'],
             projectId: (string) $data['projectId'],
-            reminder1h: (bool) $data['reminder1h'],
-            reminder24h: (bool) $data['reminder24h'],
             senderIdentityId: (string) $data['senderIdentityId'],
         );
         $instance->poolsterPresentFields = array_keys($data);
@@ -41,7 +37,7 @@ final class ScheduleNotificationSettings implements JsonSerializable
     public function withPresentFields(array $fields): self
     {
         foreach ($fields as $field) {
-            if (!is_string($field) || !in_array($field, ['enabled', 'notifyHost', 'projectId', 'reminder1h', 'reminder24h', 'senderIdentityId'], true)) throw new \InvalidArgumentException('unknown model wire field');
+            if (!is_string($field) || !in_array($field, ['enabled', 'notifyHost', 'projectId', 'senderIdentityId'], true)) throw new \InvalidArgumentException('unknown model wire field');
         }
         $copy = clone $this;
         $copy->poolsterPresentFields = array_values(array_unique(array_merge($this->poolsterPresentFields ?? [], $fields)));
@@ -54,8 +50,6 @@ final class ScheduleNotificationSettings implements JsonSerializable
         $value['enabled'] = $this->enabled;
         $value['notifyHost'] = $this->notifyHost;
         $value['projectId'] = $this->projectId;
-        $value['reminder1h'] = $this->reminder1h;
-        $value['reminder24h'] = $this->reminder24h;
         $value['senderIdentityId'] = $this->senderIdentityId;
         return (object) $value;
     }

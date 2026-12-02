@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const sdk = fileURLToPath(new URL('../packages/typescript/', import.meta.url));
+const { operationCount } = await import('./spec-operations.mjs');
 // Check real package exports, rather than importing source files directly.
 const integrations = spawnSync(process.execPath, ['--input-type=module', '-e', `
   import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ const integrations = spawnSync(process.execPath, ['--input-type=module', '-e', `
   import * as vue from '@relevate/sdk/vue-query';
   import { handlers } from '@relevate/sdk/mocks';
   import { createContact } from '@relevate/sdk/fixtures';
-  assert.equal(handlers.length, 154);
+  assert.equal(handlers.length, ${operationCount});
   assert.equal(typeof createContact().id, 'string');
   assert.equal(typeof Relevate, 'function');
   for (const helpers of [react, vue]) {
@@ -46,9 +47,28 @@ try {
     assert.equal(captured.headers.get('Idempotency-Key'), 'order-A-1');
     assert.deepEqual(await captured.json(), body);
     assert.equal(result.id, 'email-template-check');
+
+    // A webhook from Relevate: Standard Webhooks headers, checked and typed.
+    // The vector Poolster's verifiers are tested with, signed as Relevate signs.
+    const { verifyRelevateWebhook, WebhookVerificationError } = await import('@relevate/sdk');
+    const { createHmac } = await import('node:crypto');
+    const secret = 'whsec_MDEyMzQ1Njc4OWFiY2RlZmdoaWprbG1u';
+    const event = JSON.stringify({ id: 'evt_1', type: 'crm.record.created', version: 1, data: { record_id: 'rec_1' } });
+    const t = Math.floor(Date.now() / 1000);
+    const sign = (key, id, body) => 'v1,' + createHmac('sha256', Buffer.from(key.slice(6), 'base64')).update(id + '.' + t + '.' + body).digest('base64');
+    const headers = new Headers({ 'webhook-id': 'evt_1', 'webhook-timestamp': String(t), 'webhook-signature': sign(secret, 'evt_1', event), 'Relevate-Event': 'crm.record.created' });
+    const verified = await verifyRelevateWebhook(event, headers, secret);
+    assert.equal(verified.type, 'crm.record.created');
+    assert.equal(verified.data.record_id, 'rec_1');
+    // Node's plain header objects, and a rotation's second secret, work too.
+    const other = 'whsec_' + Buffer.alloc(32, 7).toString('base64');
+    const plainHeaders = Object.fromEntries(headers);
+    assert.equal((await verifyRelevateWebhook(new TextEncoder().encode(event), plainHeaders, [other, secret])).id, 'evt_1');
+    await assert.rejects(verifyRelevateWebhook(event.replace('rec_1', 'rec_2'), headers, secret), WebhookVerificationError);
+    await assert.rejects(verifyRelevateWebhook(event, headers, other), WebhookVerificationError);
   `], { cwd: isolated, encoding: 'utf8' });
   assert.equal(core.status, 0, core.stderr);
 } finally {
   rmSync(isolated, { recursive: true, force: true });
 }
-console.log('Core SDK loads without frameworks; React and Vue package exports work.');
+console.log('Core SDK loads without frameworks; React and Vue package exports work; webhooks verify and type.');

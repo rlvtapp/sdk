@@ -17,8 +17,6 @@ public record VariableDefinition(
         @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("description") String description,
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        @JsonProperty("example") String example,
-        @JsonInclude(JsonInclude.Include.NON_NULL)
         @JsonProperty("fallback") String fallback,
         @JsonProperty("name") String name,
         @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -31,14 +29,13 @@ public record VariableDefinition(
     additionalProperties = additionalProperties == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(additionalProperties));
     
         if (additionalProperties.containsKey("description")) throw new IllegalArgumentException("additional property shadows declared field");
-        if (additionalProperties.containsKey("example")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("fallback")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("name")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("required")) throw new IllegalArgumentException("additional property shadows declared field");
         if (additionalProperties.containsKey("type")) throw new IllegalArgumentException("additional property shadows declared field");
     }
-    public VariableDefinition(String description, String example, String fallback, String name, Boolean required, String type) {
-  this(description, example, fallback, name, required, type, Map.of());
+    public VariableDefinition(String description, String fallback, String name, Boolean required, String type) {
+  this(description, fallback, name, required, type, Map.of());
 
 }
 }

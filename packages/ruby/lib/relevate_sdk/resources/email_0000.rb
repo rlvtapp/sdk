@@ -25,6 +25,54 @@ module RelevateSdk
       @client.check_email_auth(request_options: request_options)
     end
 
+    def list_email_campaigns(status: nil, search: nil, limit: nil, offset: nil, request_options: nil)
+      @client.list_email_campaigns(status: status, search: search, limit: limit, offset: offset, request_options: request_options)
+    end
+
+    def create_email_campaign(body:, request_options: nil)
+      @client.create_email_campaign(body: body, request_options: request_options)
+    end
+
+    def list_email_campaign_options(request_options: nil)
+      @client.list_email_campaign_options(request_options: request_options)
+    end
+
+    def get_email_campaign(campaign_id:, include_html: nil, request_options: nil)
+      @client.get_email_campaign(campaign_id: campaign_id, include_html: include_html, request_options: request_options)
+    end
+
+    def update_email_campaign(campaign_id:, body:, request_options: nil)
+      @client.update_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
+    end
+
+    def get_email_campaign_audience(campaign_id:, request_options: nil)
+      @client.get_email_campaign_audience(campaign_id: campaign_id, request_options: request_options)
+    end
+
+    def cancel_email_campaign(campaign_id:, request_options: nil)
+      @client.cancel_email_campaign(campaign_id: campaign_id, request_options: request_options)
+    end
+
+    def duplicate_email_campaign(campaign_id:, body:, request_options: nil)
+      @client.duplicate_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
+    end
+
+    def resend_email_campaign(campaign_id:, body:, request_options: nil)
+      @client.resend_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
+    end
+
+    def request_email_campaign_review(campaign_id:, request_options: nil)
+      @client.request_email_campaign_review(campaign_id: campaign_id, request_options: request_options)
+    end
+
+    def schedule_email_campaign(campaign_id:, body:, request_options: nil)
+      @client.schedule_email_campaign(campaign_id: campaign_id, body: body, request_options: request_options)
+    end
+
+    def unschedule_email_campaign(campaign_id:, request_options: nil)
+      @client.unschedule_email_campaign(campaign_id: campaign_id, request_options: request_options)
+    end
+
     def list_email_contacts(limit: nil, request_options: nil)
       @client.list_email_contacts(limit: limit, request_options: request_options)
     end
@@ -47,6 +95,14 @@ module RelevateSdk
 
     def update_email_contact(id:, body:, request_options: nil)
       @client.update_email_contact(id: id, body: body, request_options: request_options)
+    end
+
+    def list_email_contact_topics(id:, request_options: nil)
+      @client.list_email_contact_topics(id: id, request_options: request_options)
+    end
+
+    def update_email_contact_topics(id:, body:, request_options: nil)
+      @client.update_email_contact_topics(id: id, body: body, request_options: request_options)
     end
 
     def list_email_domains(limit: nil, request_options: nil)
@@ -139,6 +195,14 @@ module RelevateSdk
 
     def get_email_inbox(inbox_id:, request_options: nil)
       @client.get_email_inbox(inbox_id: inbox_id, request_options: request_options)
+    end
+
+    def add_email_inbox_alias(inbox_id:, body:, request_options: nil)
+      @client.add_email_inbox_alias(inbox_id: inbox_id, body: body, request_options: request_options)
+    end
+
+    def remove_email_inbox_alias(inbox_id:, alias_id:, request_options: nil)
+      @client.remove_email_inbox_alias(inbox_id: inbox_id, alias_id: alias_id, request_options: request_options)
     end
 
     def send_email_inbox_message(inbox_id:, body:, request_options: nil)
@@ -245,40 +309,24 @@ module RelevateSdk
       @client.mark_email_thread_read(thread_id: thread_id, request_options: request_options)
     end
 
+    def list_email_topics(include_archived: nil, request_options: nil)
+      @client.list_email_topics(include_archived: include_archived, request_options: request_options)
+    end
+
+    def create_email_topic(body:, request_options: nil)
+      @client.create_email_topic(body: body, request_options: request_options)
+    end
+
+    def get_email_topic(id:, request_options: nil)
+      @client.get_email_topic(id: id, request_options: request_options)
+    end
+
+    def update_email_topic(id:, body:, request_options: nil)
+      @client.update_email_topic(id: id, body: body, request_options: request_options)
+    end
+
     def get_email_usage(request_options: nil)
       @client.get_email_usage(request_options: request_options)
-    end
-
-    def list_email_webhooks(request_options: nil)
-      @client.list_email_webhooks(request_options: request_options)
-    end
-
-    def create_email_webhook(body:, request_options: nil)
-      @client.create_email_webhook(body: body, request_options: request_options)
-    end
-
-    def delete_email_webhook(webhook_id:, request_options: nil)
-      @client.delete_email_webhook(webhook_id: webhook_id, request_options: request_options)
-    end
-
-    def update_email_webhook(webhook_id:, body:, request_options: nil)
-      @client.update_email_webhook(webhook_id: webhook_id, body: body, request_options: request_options)
-    end
-
-    def list_email_webhook_deliveries(webhook_id:, limit: nil, request_options: nil)
-      @client.list_email_webhook_deliveries(webhook_id: webhook_id, limit: limit, request_options: request_options)
-    end
-
-    def replay_email_webhook_delivery(webhook_id:, delivery_id:, request_options: nil)
-      @client.replay_email_webhook_delivery(webhook_id: webhook_id, delivery_id: delivery_id, request_options: request_options)
-    end
-
-    def replay_email_webhook_range(webhook_id:, body:, request_options: nil)
-      @client.replay_email_webhook_range(webhook_id: webhook_id, body: body, request_options: request_options)
-    end
-
-    def rotate_email_webhook_secret(webhook_id:, request_options: nil)
-      @client.rotate_email_webhook_secret(webhook_id: webhook_id, request_options: request_options)
     end
 
   end

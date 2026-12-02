@@ -22,7 +22,7 @@ class ScheduleHostBookingList:
     def from_dict(cls, value: dict[str, Any]) -> "ScheduleHostBookingList":
         instance = cls(
             api_version=value["api_version"],
-            data=decode_model_value(value["data"], ("object", {"hasMore": None, "items": ("array", ("ref", "ScheduleHostBooking")), "page": None})),
+            data=decode_model_value(value["data"], ("object", {"hasMore": None, "items": ("array", ("ref", "ScheduleHostBooking")), "nextCursor": None})),
             additional_properties={key: item for key, item in value.items() if key not in ["api_version", "data"]},
         )
         instance._poolster_present_fields = frozenset(value)

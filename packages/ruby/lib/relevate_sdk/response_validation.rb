@@ -98,4 +98,5 @@ module RelevateSdk
   ResponseShapes = {"refs" => {}, "operations" => {}}
 end
 require_relative "response_shapes/refs_0000"
+require_relative "response_shapes/refs_0001"
 require_relative "response_shapes/operations_0000"

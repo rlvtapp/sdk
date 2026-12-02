@@ -12,8 +12,6 @@ if TYPE_CHECKING:
 class ScheduleNotificationSettingsInput:
     enabled: bool
     project_id: str = _poolster_field(metadata={"wire_name": "projectId"})
-    reminder1h: bool
-    reminder24h: bool
     sender_identity_id: str = _poolster_field(metadata={"wire_name": "senderIdentityId"})
     notify_host: bool | None = _poolster_field(default=None, metadata={"wire_name": "notifyHost"})
     _poolster_present_fields: frozenset[str] | None = _poolster_field(default=None, init=False, repr=False, compare=False, metadata={"internal": True, "present_fields": True})
@@ -24,8 +22,6 @@ class ScheduleNotificationSettingsInput:
             enabled=value["enabled"],
             notify_host=value.get("notifyHost"),
             project_id=value["projectId"],
-            reminder1h=value["reminder1h"],
-            reminder24h=value["reminder24h"],
             sender_identity_id=value["senderIdentityId"],
         )
         instance._poolster_present_fields = frozenset(value)

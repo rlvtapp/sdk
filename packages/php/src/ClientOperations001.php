@@ -6,12 +6,24 @@ namespace Relevate\Sdk;
 
 use Relevate\Sdk\Exceptions\ApiException;
 use Psr\Http\Message\StreamInterface;
-use Relevate\Sdk\Models\CreateWebhookResponse;
+use Relevate\Sdk\Models\CreateTemplateRequest;
+use Relevate\Sdk\Models\CreateTopic;
+use Relevate\Sdk\Models\DuplicateTemplateRequest;
 use Relevate\Sdk\Models\ErrorResponse;
-use Relevate\Sdk\Models\HookCreate;
-use Relevate\Sdk\Models\HookUpdate;
+use Relevate\Sdk\Models\LabelInput;
+use Relevate\Sdk\Models\NewSuppression;
 use Relevate\Sdk\Models\NoteInput;
-use Relevate\Sdk\Models\ReplayRange;
+use Relevate\Sdk\Models\PagesApiError;
+use Relevate\Sdk\Models\PagesComment;
+use Relevate\Sdk\Models\PagesCommentCreate;
+use Relevate\Sdk\Models\PagesPage;
+use Relevate\Sdk\Models\PagesPageCreate;
+use Relevate\Sdk\Models\PagesPageInfo;
+use Relevate\Sdk\Models\PagesPageMarkdown;
+use Relevate\Sdk\Models\PagesPageMove;
+use Relevate\Sdk\Models\PagesPageUpdate;
+use Relevate\Sdk\Models\PagesSearchRequest;
+use Relevate\Sdk\Models\RenderRequest;
 use Relevate\Sdk\Models\ScheduleApiError;
 use Relevate\Sdk\Models\ScheduleAvailabilityCreate;
 use Relevate\Sdk\Models\ScheduleAvailabilityDelete;
@@ -20,30 +32,23 @@ use Relevate\Sdk\Models\ScheduleAvailabilityDiagnosticResponse;
 use Relevate\Sdk\Models\ScheduleAvailabilityItem;
 use Relevate\Sdk\Models\ScheduleAvailabilityList;
 use Relevate\Sdk\Models\ScheduleAvailabilityUpdate;
-use Relevate\Sdk\Models\ScheduleConfiguration;
+use Relevate\Sdk\Models\ScheduleConfigurationResponse;
+use Relevate\Sdk\Models\ScheduleDeleteResult;
 use Relevate\Sdk\Models\ScheduleEventTypeCreate;
 use Relevate\Sdk\Models\ScheduleEventTypeItem;
 use Relevate\Sdk\Models\ScheduleEventTypeList;
 use Relevate\Sdk\Models\ScheduleEventTypeUpdate;
-use Relevate\Sdk\Models\ScheduleFeedbackInput;
-use Relevate\Sdk\Models\ScheduleFeedbackResponse;
-use Relevate\Sdk\Models\ScheduleFeedbackSavedResponse;
 use Relevate\Sdk\Models\ScheduleHostAttendanceInput;
 use Relevate\Sdk\Models\ScheduleHostAttendanceResult;
 use Relevate\Sdk\Models\ScheduleHostBookingDetail;
 use Relevate\Sdk\Models\ScheduleHostBookingList;
 use Relevate\Sdk\Models\ScheduleHostCancelInput;
 use Relevate\Sdk\Models\ScheduleHostCancelResult;
-use Relevate\Sdk\Models\ScheduleHostCapacityPolicy;
 use Relevate\Sdk\Models\ScheduleHostCapacityPolicyInput;
 use Relevate\Sdk\Models\ScheduleHostCapacityPolicyRead;
+use Relevate\Sdk\Models\ScheduleHostCapacityPolicyResponse;
 use Relevate\Sdk\Models\ScheduleHostManagementLink;
 use Relevate\Sdk\Models\ScheduleInsightReport;
-use Relevate\Sdk\Models\ScheduleManagedBookingResponse;
-use Relevate\Sdk\Models\ScheduleManagedCancelResponse;
-use Relevate\Sdk\Models\ScheduleManagedRescheduleInput;
-use Relevate\Sdk\Models\ScheduleManagedRescheduleResponse;
-use Relevate\Sdk\Models\ScheduleManagedSlotsResponse;
 use Relevate\Sdk\Models\ScheduleNotificationHistoryResponse;
 use Relevate\Sdk\Models\ScheduleNotificationSenderListResponse;
 use Relevate\Sdk\Models\ScheduleNotificationSettingsInput;
@@ -52,31 +57,239 @@ use Relevate\Sdk\Models\SchedulePrivateLinkIssue;
 use Relevate\Sdk\Models\SchedulePrivateLinkIssued;
 use Relevate\Sdk\Models\SchedulePrivateLinkList;
 use Relevate\Sdk\Models\SchedulePrivateLinkRevoked;
-use Relevate\Sdk\Models\SchedulePublicBookingCreate;
-use Relevate\Sdk\Models\SchedulePublicBookingCreated;
-use Relevate\Sdk\Models\SchedulePublicBookingStatus;
-use Relevate\Sdk\Models\SchedulePublicEvent;
-use Relevate\Sdk\Models\SchedulePublicSlots;
-use Relevate\Sdk\Models\ScheduleSaveResult;
-use Relevate\Sdk\Models\ScheduleWebhookCreate;
-use Relevate\Sdk\Models\ScheduleWebhookCreateResponse;
-use Relevate\Sdk\Models\ScheduleWebhookDeliveryListResponse;
-use Relevate\Sdk\Models\ScheduleWebhookListResponse;
-use Relevate\Sdk\Models\ScheduleWebhookResponse;
-use Relevate\Sdk\Models\ScheduleWebhookRotateResponse;
-use Relevate\Sdk\Models\ScheduleWebhookUpdate;
-use Relevate\Sdk\Models\ScheduleWorkflowListResponse;
-use Relevate\Sdk\Models\ScheduleWorkflowResponse;
-use Relevate\Sdk\Models\ScheduleWorkflowStateInput;
+use Relevate\Sdk\Models\SegmentListResponse;
+use Relevate\Sdk\Models\SegmentResponse;
+use Relevate\Sdk\Models\SenderIdentityListResponse;
+use Relevate\Sdk\Models\SenderIdentityResponse;
+use Relevate\Sdk\Models\SuppressionBatchRequest;
+use Relevate\Sdk\Models\SuppressionBatchResponse;
+use Relevate\Sdk\Models\SuppressionListResponse;
+use Relevate\Sdk\Models\SuppressionRemovalResponse;
+use Relevate\Sdk\Models\SuppressionResponse;
+use Relevate\Sdk\Models\ThreadResponse;
+use Relevate\Sdk\Models\ThreadUpdate;
+use Relevate\Sdk\Models\TopicListResponse;
+use Relevate\Sdk\Models\TopicResponse;
+use Relevate\Sdk\Models\UpdateTemplateRequest;
+use Relevate\Sdk\Models\UpdateTopic;
+use Relevate\Sdk\Models\WebhookApiError;
+use Relevate\Sdk\Models\WebhookCreate;
+use Relevate\Sdk\Models\WebhookDeleteResponse;
 use Relevate\Sdk\Models\WebhookDeliveryListResponse;
+use Relevate\Sdk\Models\WebhookDeliveryResponse;
 use Relevate\Sdk\Models\WebhookListResponse;
+use Relevate\Sdk\Models\WebhookReplay;
+use Relevate\Sdk\Models\WebhookReplayResponse;
 use Relevate\Sdk\Models\WebhookResponse;
+use Relevate\Sdk\Models\WebhookSecretResponse;
+use Relevate\Sdk\Models\WebhookTestResponse;
+use Relevate\Sdk\Models\WebhookUpdate;
 
 // Generated by Poolster. Do not edit.
 
 /** Bounded generated operation slice; composed into Client. */
 trait ClientOperations001
 {
+    public function createEmailLabel(LabelInput $body): void
+    {
+        $path = '/email/labels';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        return;
+    }
+
+    public function deleteEmailLabel(string $labelId): void
+    {
+        $path = '/email/labels/{label_id}';
+        $path = str_replace('{label_id}', rawurlencode((string) $labelId), $path);
+        $contents = $this->request('DELETE', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        return;
+    }
+
+    public function listEmailSegments(?int $limit = null): SegmentListResponse
+    {
+        $path = '/email/segments';
+        $contents = $this->request('GET', $path, ['limit' => $limit], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SegmentListResponse::fromArray($data);
+    }
+
+    public function getEmailSegment(string $id): SegmentResponse
+    {
+        $path = '/email/segments/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SegmentResponse::fromArray($data);
+    }
+
+    public function listEmailSenderIdentities(?int $limit = null): SenderIdentityListResponse
+    {
+        $path = '/email/sender-identities';
+        $contents = $this->request('GET', $path, ['limit' => $limit], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SenderIdentityListResponse::fromArray($data);
+    }
+
+    public function getEmailSenderIdentity(string $id): SenderIdentityResponse
+    {
+        $path = '/email/sender-identities/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SenderIdentityResponse::fromArray($data);
+    }
+
+    public function listEmailSuppressions(?int $limit = null, ?int $offset = null, ?string $reason = null, ?string $scope = null, ?string $address = null, ?string $status = null): SuppressionListResponse
+    {
+        $path = '/email/suppressions';
+        $contents = $this->request('GET', $path, ['limit' => $limit, 'offset' => $offset, 'reason' => $reason, 'scope' => $scope, 'address' => $address, 'status' => $status], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SuppressionListResponse::fromArray($data);
+    }
+
+    public function createEmailSuppression(NewSuppression $body): SuppressionResponse
+    {
+        $path = '/email/suppressions';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SuppressionResponse::fromArray($data);
+    }
+
+    public function createEmailSuppressionBatch(SuppressionBatchRequest $body): SuppressionBatchResponse
+    {
+        $path = '/email/suppressions/batch';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SuppressionBatchResponse::fromArray($data);
+    }
+
+    public function deleteEmailSuppression(string $address): SuppressionRemovalResponse
+    {
+        $path = '/email/suppressions/{address}';
+        $path = str_replace('{address}', rawurlencode((string) $address), $path);
+        $contents = $this->request('DELETE', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SuppressionRemovalResponse::fromArray($data);
+    }
+
+    public function getEmailSuppression(string $address): SuppressionResponse
+    {
+        $path = '/email/suppressions/{address}';
+        $path = str_replace('{address}', rawurlencode((string) $address), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return SuppressionResponse::fromArray($data);
+    }
+
+    public function listEmailTemplates(): void
+    {
+        $path = '/email/templates';
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        return;
+    }
+
+    public function createEmailTemplate(CreateTemplateRequest $body): void
+    {
+        $path = '/email/templates';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        return;
+    }
+
+    public function deleteEmailTemplate(string $template): void
+    {
+        $path = '/email/templates/{template}';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('DELETE', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        return;
+    }
+
+    public function getEmailTemplate(string $template, ?int $version = null, ?bool $draft = null): void
+    {
+        $path = '/email/templates/{template}';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('GET', $path, ['version' => $version, 'draft' => $draft], ['Accept' => 'application/json'], null, "json", true, null, null);
+        return;
+    }
+
+    public function updateEmailTemplate(string $template, UpdateTemplateRequest $body): void
+    {
+        $path = '/email/templates/{template}';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('PATCH', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
+        return;
+    }
+
+    public function duplicateEmailTemplate(string $template, mixed $body = null): void
+    {
+        $path = '/email/templates/{template}/duplicate';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        return;
+    }
+
+    public function publishEmailTemplate(string $template): void
+    {
+        $path = '/email/templates/{template}/publish';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
+        return;
+    }
+
+    public function renderEmailTemplate(string $template, RenderRequest $body): void
+    {
+        $path = '/email/templates/{template}/render';
+        $path = str_replace('{template}', rawurlencode((string) $template), $path);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        return;
+    }
+
+    public function getEmailThread(string $threadId, ?int $limit = null, ?string $before = null): ThreadResponse
+    {
+        $path = '/email/threads/{thread_id}';
+        $path = str_replace('{thread_id}', rawurlencode((string) $threadId), $path);
+        $contents = $this->request('GET', $path, ['limit' => $limit, 'before' => $before], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return ThreadResponse::fromArray($data);
+    }
+
+    public function updateEmailThread(string $threadId, ThreadUpdate $body): void
+    {
+        $path = '/email/threads/{thread_id}';
+        $path = str_replace('{thread_id}', rawurlencode((string) $threadId), $path);
+        $contents = $this->request('PATCH', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
+        return;
+    }
+
     public function addEmailThreadNote(string $threadId, NoteInput $body): void
     {
         $path = '/email/threads/{thread_id}/notes';
@@ -93,6 +306,52 @@ trait ClientOperations001
         return;
     }
 
+    public function listEmailTopics(?bool $includeArchived = null): TopicListResponse
+    {
+        $path = '/email/topics';
+        $contents = $this->request('GET', $path, ['include_archived' => $includeArchived], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return TopicListResponse::fromArray($data);
+    }
+
+    public function createEmailTopic(CreateTopic $body): TopicResponse
+    {
+        $path = '/email/topics';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return TopicResponse::fromArray($data);
+    }
+
+    public function getEmailTopic(string $id): TopicResponse
+    {
+        $path = '/email/topics/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return TopicResponse::fromArray($data);
+    }
+
+    public function updateEmailTopic(string $id, UpdateTopic $body): TopicResponse
+    {
+        $path = '/email/topics/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('PATCH', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return TopicResponse::fromArray($data);
+    }
+
     public function getEmailUsage(): void
     {
         $path = '/email/usage';
@@ -100,102 +359,102 @@ trait ClientOperations001
         return;
     }
 
-    public function listEmailWebhooks(): WebhookListResponse
+    public function createPage(PagesPageCreate $body, ?string $idempotencyKey = null): array
     {
-        $path = '/email/webhooks';
+        $path = '/pages';
+        $contents = $this->request('POST', $path, [], array_merge(['Accept' => 'application/json'], ['Idempotency-Key' => $idempotencyKey]), $body, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return $data;
+    }
+
+    public function listPageComments(string $blockId, ?int $limit = null, ?string $after = null): array
+    {
+        $path = '/pages/comments';
+        $contents = $this->request('GET', $path, ['block_id' => $blockId, 'limit' => $limit, 'after' => $after], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return $data;
+    }
+
+    public function createPageComment(PagesCommentCreate $body, ?string $idempotencyKey = null): array
+    {
+        $path = '/pages/comments';
+        $contents = $this->request('POST', $path, [], array_merge(['Accept' => 'application/json'], ['Idempotency-Key' => $idempotencyKey]), $body, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return $data;
+    }
+
+    public function searchPages(PagesSearchRequest $body): array
+    {
+        $path = '/pages/search';
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return $data;
+    }
+
+    public function getPage(string $pageId): array
+    {
+        $path = '/pages/{page_id}';
+        $path = str_replace('{page_id}', rawurlencode((string) $pageId), $path);
         $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return WebhookListResponse::fromArray($data);
+        return $data;
     }
 
-    public function createEmailWebhook(HookCreate $body): CreateWebhookResponse
+    public function updatePage(string $pageId, PagesPageUpdate $body): array
     {
-        $path = '/email/webhooks';
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return CreateWebhookResponse::fromArray($data);
-    }
-
-    public function deleteEmailWebhook(string $webhookId): void
-    {
-        $path = '/email/webhooks/{webhook_id}';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
-        $contents = $this->request('DELETE', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
-        return;
-    }
-
-    public function updateEmailWebhook(string $webhookId, HookUpdate $body): WebhookResponse
-    {
-        $path = '/email/webhooks/{webhook_id}';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
+        $path = '/pages/{page_id}';
+        $path = str_replace('{page_id}', rawurlencode((string) $pageId), $path);
         $contents = $this->request('PATCH', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return WebhookResponse::fromArray($data);
+        return $data;
     }
 
-    public function listEmailWebhookDeliveries(string $webhookId, ?int $limit = null): WebhookDeliveryListResponse
+    public function getPageMarkdown(string $pageId): array
     {
-        $path = '/email/webhooks/{webhook_id}/deliveries';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
-        $contents = $this->request('GET', $path, ['limit' => $limit], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $path = '/pages/{page_id}/markdown';
+        $path = str_replace('{page_id}', rawurlencode((string) $pageId), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return WebhookDeliveryListResponse::fromArray($data);
+        return $data;
     }
 
-    public function replayEmailWebhookDelivery(string $webhookId, string $deliveryId): void
+    public function movePage(string $pageId, PagesPageMove $body): array
     {
-        $path = '/email/webhooks/{webhook_id}/deliveries/{delivery_id}/replay';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
-        $path = str_replace('{delivery_id}', rawurlencode((string) $deliveryId), $path);
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
-        return;
-    }
-
-    public function replayEmailWebhookRange(string $webhookId, ReplayRange $body): void
-    {
-        $path = '/email/webhooks/{webhook_id}/replay';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
+        $path = '/pages/{page_id}/move';
+        $path = str_replace('{page_id}', rawurlencode((string) $pageId), $path);
         $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
-        return;
-    }
-
-    public function rotateEmailWebhookSecret(string $webhookId): void
-    {
-        $path = '/email/webhooks/{webhook_id}/rotate-secret';
-        $path = str_replace('{webhook_id}', rawurlencode((string) $webhookId), $path);
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
-        return;
-    }
-
-    public function getScheduleBookingPage(string $workspace, string $event, ?string $invite = null): SchedulePublicEvent
-    {
-        $path = '/schedule/booking-pages/{workspace}/{event}';
-        $path = str_replace('{workspace}', rawurlencode((string) $workspace), $path);
-        $path = str_replace('{event}', rawurlencode((string) $event), $path);
-        $contents = $this->request('GET', $path, ['invite' => $invite], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return SchedulePublicEvent::fromArray($data);
+        return $data;
     }
 
-    public function listScheduleBookings(?string $hostId = null, ?string $period = null, ?string $state = null, ?int $page = null): ScheduleHostBookingList
+    public function listScheduleBookings(?string $hostId = null, ?string $period = null, ?string $state = null, ?int $limit = null, ?string $after = null): ScheduleHostBookingList
     {
         $path = '/schedule/bookings';
-        $contents = $this->request('GET', $path, ['host_id' => $hostId, 'period' => $period, 'state' => $state, 'page' => $page], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $contents = $this->request('GET', $path, ['host_id' => $hostId, 'period' => $period, 'state' => $state, 'limit' => $limit, 'after' => $after], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
@@ -203,18 +462,7 @@ trait ClientOperations001
         return ScheduleHostBookingList::fromArray($data);
     }
 
-    public function createScheduleBooking(string $idempotencyKey, SchedulePublicBookingCreate $body): SchedulePublicBookingCreated
-    {
-        $path = '/schedule/bookings';
-        $contents = $this->request('POST', $path, [], array_merge(['Accept' => 'application/json'], ['Idempotency-Key' => $idempotencyKey]), $body, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return SchedulePublicBookingCreated::fromArray($data);
-    }
-
-    public function getScheduleBooking(string $id): mixed
+    public function getScheduleBooking(string $id): ScheduleHostBookingDetail
     {
         $path = '/schedule/bookings/{id}';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
@@ -223,7 +471,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return $data;
+        return ScheduleHostBookingDetail::fromArray($data);
     }
 
     public function markScheduleBookingAttendance(string $id, ScheduleHostAttendanceInput $body): ScheduleHostAttendanceResult
@@ -238,7 +486,7 @@ trait ClientOperations001
         return ScheduleHostAttendanceResult::fromArray($data);
     }
 
-    public function cancelScheduleBooking(string $id, ScheduleHostCancelInput $body): mixed
+    public function cancelScheduleBooking(string $id, ScheduleHostCancelInput $body): ScheduleHostCancelResult
     {
         $path = '/schedule/bookings/{id}/cancel';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
@@ -247,31 +495,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return $data;
-    }
-
-    public function getScheduleBookingFeedback(string $id): ScheduleFeedbackResponse
-    {
-        $path = '/schedule/bookings/{id}/feedback';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleFeedbackResponse::fromArray($data);
-    }
-
-    public function rateScheduleBooking(string $id, ScheduleFeedbackInput $body): ScheduleFeedbackSavedResponse
-    {
-        $path = '/schedule/bookings/{id}/feedback';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleFeedbackSavedResponse::fromArray($data);
+        return ScheduleHostCancelResult::fromArray($data);
     }
 
     public function createScheduleBookingManagementLink(string $id): ScheduleHostManagementLink
@@ -286,46 +510,10 @@ trait ClientOperations001
         return ScheduleHostManagementLink::fromArray($data);
     }
 
-    public function rescheduleScheduleBooking(string $id, ScheduleManagedRescheduleInput $body): ScheduleManagedRescheduleResponse
-    {
-        $path = '/schedule/bookings/{id}/reschedule';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleManagedRescheduleResponse::fromArray($data);
-    }
-
-    public function listScheduleBookingSlots(string $id, string $date): ScheduleManagedSlotsResponse
-    {
-        $path = '/schedule/bookings/{id}/slots';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('GET', $path, ['date' => $date], ['Accept' => 'application/json'], null, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleManagedSlotsResponse::fromArray($data);
-    }
-
-    public function getScheduleBookingStatus(string $id, string $workspace, string $event): SchedulePublicBookingStatus
-    {
-        $path = '/schedule/bookings/{id}/status';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('GET', $path, ['workspace' => $workspace, 'event' => $event], ['Accept' => 'application/json'], null, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return SchedulePublicBookingStatus::fromArray($data);
-    }
-
-    public function listScheduleEventTypes(?string $hostId = null): ScheduleEventTypeList
+    public function listScheduleEventTypes(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleEventTypeList
     {
         $path = '/schedule/event-types';
-        $contents = $this->request('GET', $path, ['host_id' => $hostId], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $contents = $this->request('GET', $path, ['host_id' => $hostId, 'limit' => $limit, 'after' => $after], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
@@ -333,7 +521,7 @@ trait ClientOperations001
         return ScheduleEventTypeList::fromArray($data);
     }
 
-    public function createScheduleEventType(ScheduleEventTypeCreate $body): ScheduleSaveResult
+    public function createScheduleEventType(ScheduleEventTypeCreate $body): ScheduleEventTypeItem
     {
         $path = '/schedule/event-types';
         $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
@@ -341,7 +529,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleSaveResult::fromArray($data);
+        return ScheduleEventTypeItem::fromArray($data);
     }
 
     public function getScheduleEventType(string $id): ScheduleEventTypeItem
@@ -356,7 +544,7 @@ trait ClientOperations001
         return ScheduleEventTypeItem::fromArray($data);
     }
 
-    public function replaceScheduleEventType(string $id, ScheduleEventTypeUpdate $body): ScheduleSaveResult
+    public function replaceScheduleEventType(string $id, ScheduleEventTypeUpdate $body): ScheduleEventTypeItem
     {
         $path = '/schedule/event-types/{id}';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
@@ -365,7 +553,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleSaveResult::fromArray($data);
+        return ScheduleEventTypeItem::fromArray($data);
     }
 
     public function listSchedulePrivateLinks(string $id): SchedulePrivateLinkList
@@ -405,7 +593,7 @@ trait ClientOperations001
         return SchedulePrivateLinkRevoked::fromArray($data);
     }
 
-    public function getScheduleHost(string $actor): ScheduleConfiguration
+    public function getScheduleHost(string $actor): ScheduleConfigurationResponse
     {
         $path = '/schedule/hosts/{actor}';
         $path = str_replace('{actor}', rawurlencode((string) $actor), $path);
@@ -414,7 +602,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleConfiguration::fromArray($data);
+        return ScheduleConfigurationResponse::fromArray($data);
     }
 
     public function getScheduleHostBookingLimits(string $actor): ScheduleHostCapacityPolicyRead
@@ -426,10 +614,10 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleHostCapacityPolicyRead::from($data);
+        return ScheduleHostCapacityPolicyRead::fromArray($data);
     }
 
-    public function updateScheduleHostBookingLimits(string $actor, ScheduleHostCapacityPolicyInput $body): ScheduleHostCapacityPolicy
+    public function updateScheduleHostBookingLimits(string $actor, ScheduleHostCapacityPolicyInput $body): ScheduleHostCapacityPolicyResponse
     {
         $path = '/schedule/hosts/{actor}/booking-limits';
         $path = str_replace('{actor}', rawurlencode((string) $actor), $path);
@@ -438,7 +626,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleHostCapacityPolicy::fromArray($data);
+        return ScheduleHostCapacityPolicyResponse::fromArray($data);
     }
 
     public function getScheduleHostInsights(string $actor, string $from, string $to): ScheduleInsightReport
@@ -509,10 +697,10 @@ trait ClientOperations001
         return ScheduleNotificationSettingsResponse::fromArray($data);
     }
 
-    public function listScheduleSchedules(?string $hostId = null): ScheduleAvailabilityList
+    public function listScheduleSchedules(?string $hostId = null, ?int $limit = null, ?string $after = null): ScheduleAvailabilityList
     {
         $path = '/schedule/schedules';
-        $contents = $this->request('GET', $path, ['host_id' => $hostId], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $contents = $this->request('GET', $path, ['host_id' => $hostId, 'limit' => $limit, 'after' => $after], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
@@ -520,7 +708,7 @@ trait ClientOperations001
         return ScheduleAvailabilityList::fromArray($data);
     }
 
-    public function createScheduleAvailability(ScheduleAvailabilityCreate $body): ScheduleSaveResult
+    public function createScheduleAvailability(ScheduleAvailabilityCreate $body): ScheduleAvailabilityItem
     {
         $path = '/schedule/schedules';
         $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
@@ -528,10 +716,10 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleSaveResult::fromArray($data);
+        return ScheduleAvailabilityItem::fromArray($data);
     }
 
-    public function deleteScheduleAvailability(string $id, ScheduleAvailabilityDelete $body): ScheduleSaveResult
+    public function deleteScheduleAvailability(string $id, ScheduleAvailabilityDelete $body): ScheduleDeleteResult
     {
         $path = '/schedule/schedules/{id}';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
@@ -540,7 +728,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleSaveResult::fromArray($data);
+        return ScheduleDeleteResult::fromArray($data);
     }
 
     public function getScheduleAvailability(string $id): ScheduleAvailabilityItem
@@ -555,7 +743,7 @@ trait ClientOperations001
         return ScheduleAvailabilityItem::fromArray($data);
     }
 
-    public function replaceScheduleAvailability(string $id, ScheduleAvailabilityUpdate $body): ScheduleSaveResult
+    public function replaceScheduleAvailability(string $id, ScheduleAvailabilityUpdate $body): ScheduleAvailabilityItem
     {
         $path = '/schedule/schedules/{id}';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
@@ -564,18 +752,7 @@ trait ClientOperations001
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleSaveResult::fromArray($data);
-    }
-
-    public function listScheduleSlots(string $workspace, string $event, string $date, string $timezone, ?string $invite = null): SchedulePublicSlots
-    {
-        $path = '/schedule/slots';
-        $contents = $this->request('GET', $path, ['workspace' => $workspace, 'event' => $event, 'date' => $date, 'timezone' => $timezone, 'invite' => $invite], ['Accept' => 'application/json'], null, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return SchedulePublicSlots::fromArray($data);
+        return ScheduleAvailabilityItem::fromArray($data);
     }
 
     public function diagnoseScheduleSlot(ScheduleAvailabilityDiagnosticInput $body): ScheduleAvailabilityDiagnosticResponse
@@ -589,97 +766,123 @@ trait ClientOperations001
         return ScheduleAvailabilityDiagnosticResponse::fromArray($data);
     }
 
-    public function listScheduleWebhooks(): ScheduleWebhookListResponse
+    public function listWebhooks(): WebhookListResponse
     {
-        $path = '/schedule/webhooks';
+        $path = '/webhooks';
         $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWebhookListResponse::fromArray($data);
+        return WebhookListResponse::fromArray($data);
     }
 
-    public function createScheduleWebhook(ScheduleWebhookCreate $body): ScheduleWebhookCreateResponse
+    public function createWebhook(WebhookCreate $body): WebhookSecretResponse
     {
-        $path = '/schedule/webhooks';
+        $path = '/webhooks';
         $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWebhookCreateResponse::fromArray($data);
+        return WebhookSecretResponse::fromArray($data);
     }
 
-    public function updateScheduleWebhook(string $id, ScheduleWebhookUpdate $body): ScheduleWebhookResponse
+    public function deleteWebhook(string $id): WebhookDeleteResponse
     {
-        $path = '/schedule/webhooks/{id}';
+        $path = '/webhooks/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('DELETE', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return WebhookDeleteResponse::fromArray($data);
+    }
+
+    public function getWebhook(string $id): WebhookResponse
+    {
+        $path = '/webhooks/{id}';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return WebhookResponse::fromArray($data);
+    }
+
+    public function updateWebhook(string $id, WebhookUpdate $body): WebhookResponse
+    {
+        $path = '/webhooks/{id}';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
         $contents = $this->request('PATCH', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWebhookResponse::fromArray($data);
+        return WebhookResponse::fromArray($data);
     }
 
-    public function listScheduleWebhookDeliveries(string $id): ScheduleWebhookDeliveryListResponse
+    public function listWebhookDeliveries(string $id, ?int $limit = null, ?string $before = null): WebhookDeliveryListResponse
     {
-        $path = '/schedule/webhooks/{id}/deliveries';
+        $path = '/webhooks/{id}/deliveries';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $contents = $this->request('GET', $path, ['limit' => $limit, 'before' => $before], ['Accept' => 'application/json'], null, "json", true, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWebhookDeliveryListResponse::fromArray($data);
+        return WebhookDeliveryListResponse::fromArray($data);
     }
 
-    public function rotateScheduleWebhookSecret(string $id): ScheduleWebhookRotateResponse
+    public function replayWebhookDelivery(string $id, string $deliveryId): WebhookDeliveryResponse
     {
-        $path = '/schedule/webhooks/{id}/rotate-secret';
+        $path = '/webhooks/{id}/deliveries/{delivery_id}/replay';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $path = str_replace('{delivery_id}', rawurlencode((string) $deliveryId), $path);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return WebhookDeliveryResponse::fromArray($data);
+    }
+
+    public function replayFailedWebhookDeliveries(string $id, ?WebhookReplay $body = null): WebhookReplayResponse
+    {
+        $path = '/webhooks/{id}/replay';
+        $path = str_replace('{id}', rawurlencode((string) $id), $path);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], $body, "json", false, null, null);
+        if ($contents === '') {
+            throw new \UnexpectedValueException('API response body was empty');
+        }
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        return WebhookReplayResponse::fromArray($data);
+    }
+
+    public function rotateWebhookSecret(string $id): WebhookSecretResponse
+    {
+        $path = '/webhooks/{id}/rotate-secret';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
         $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWebhookRotateResponse::fromArray($data);
+        return WebhookSecretResponse::fromArray($data);
     }
 
-    public function listScheduleWorkflows(): ScheduleWorkflowListResponse
+    public function sendWebhookTest(string $id): WebhookTestResponse
     {
-        $path = '/schedule/workflows';
-        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWorkflowListResponse::fromArray($data);
-    }
-
-    public function getScheduleWorkflow(string $id): ScheduleWorkflowResponse
-    {
-        $path = '/schedule/workflows/{id}';
+        $path = '/webhooks/{id}/test';
         $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('GET', $path, [], ['Accept' => 'application/json'], null, "json", true, null, null);
+        $contents = $this->request('POST', $path, [], ['Accept' => 'application/json'], null, "json", false, null, null);
         if ($contents === '') {
             throw new \UnexpectedValueException('API response body was empty');
         }
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWorkflowResponse::fromArray($data);
-    }
-
-    public function changeScheduleWorkflowState(string $id, ScheduleWorkflowStateInput $body): ScheduleWorkflowResponse
-    {
-        $path = '/schedule/workflows/{id}/state';
-        $path = str_replace('{id}', rawurlencode((string) $id), $path);
-        $contents = $this->request('PUT', $path, [], ['Accept' => 'application/json'], $body, "json", true, null, null);
-        if ($contents === '') {
-            throw new \UnexpectedValueException('API response body was empty');
-        }
-        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        return ScheduleWorkflowResponse::fromArray($data);
+        return WebhookTestResponse::fromArray($data);
     }
 
 }
