@@ -92,5 +92,10 @@ jobs:
           mkdir "$RUNNER_TEMP/consumer"
           cd "$RUNNER_TEMP/consumer"
           npm init --yes
-          npm install --ignore-scripts --registry=https://registry.npmjs.org "@relevate/sdk@$version"
-          node --input-type=module -e "import { Relevate } from '@relevate/sdk'; const sdk = new Relevate({baseUrl:'https://example.com'}); if (!sdk.crm || !sdk.sends) throw Error('Missing SDK resources');"
+          # The registry can take a minute to serve a version it just accepted.
+          for attempt in 1 2 3 4 5 6; do
+            npm install --ignore-scripts --registry=https://registry.npmjs.org "@relevate/sdk@$version" && break
+            test "$attempt" -lt 6 || exit 1
+            sleep 20
+          done
+          node --input-type=module -e "import { Relevate } from '@relevate/sdk'; const sdk = new Relevate({baseUrl:'https://example.com'}); if (!sdk.crm?.objects || !sdk.email?.sends) throw Error('Missing SDK resources');"
